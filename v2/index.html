@@ -1,42 +1,229 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101010">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AURAKIYA® — Strength Deserves Care</title>
-  <meta name="description" content="Premium men's skincare for the men who rarely put themselves first. Join the AURAKIYA Founders' Club for priority access and founding-member recognition.">
-  <meta property="og:title" content="AURAKIYA® — Strength Deserves Care">
-  <meta property="og:description" content="A considered approach to men's skincare. Join the first circle.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="Premium men’s skincare for the men who rarely put themselves first. Join the AURAKIYA Founders’ Club for priority launch access." />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="AURAKIYA® — Strength Deserves Care" />
+  <meta property="og:description" content="Premium men’s skincare for the men who rarely put themselves first." />
+  <meta property="og:image" content="https://ayushbeyond.github.io/aurakiya/img/hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter+Tight:wght@400;500&family=Montserrat:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../js/lenis.css" />
+  <script src="../js/lenis.min.js" defer></script>
   <style>
-    :root{--obsidian:#101010;--basalt:#292929;--ivory:#F1E8DC;--mineral:#8A8580;--copper:#B87950;--line:rgba(241,232,220,.14);--muted:rgba(241,232,220,.68);--display:'Archivo',Arial,sans-serif;--body:'Inter',Arial,sans-serif}
-    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}\n    *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--obsidian)}body{margin:0;background:var(--obsidian);color:var(--ivory);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}::selection{background:var(--copper);color:var(--obsidian)}
-    .wrap{width:min(1320px,calc(100% - 64px));margin:auto}.eyebrow{font:600 10px var(--body);letter-spacing:.28em;text-transform:uppercase;color:var(--copper)}.display{font-family:var(--display);font-weight:700;letter-spacing:-.055em;text-transform:uppercase}.muted{color:var(--muted)}.rule{height:1px;background:var(--line)}
-    .site-header{height:82px;position:absolute;z-index:20;inset:0 0 auto;border-bottom:1px solid rgba(241,232,220,.12)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:28px}.brand-logo{display:block;width:174px;height:auto}.nav-links{display:flex;align-items:center;gap:34px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,232,220,.78)}.nav-links a{transition:color .2s}.nav-links a:hover{color:var(--copper)}.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:46px;padding:0 21px;border:1px solid var(--copper);color:var(--ivory);font:600 10px var(--body);letter-spacing:.14em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}.nav-cta:hover,.button:hover{background:var(--copper);color:var(--obsidian)}.menu-toggle{display:none;background:none;border:0;color:var(--ivory);font-size:22px}
-    .hero{min-height:760px;height:min(920px,100svh);position:relative;display:flex;align-items:center;overflow:hidden;background:#111}.hero-image{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(16,16,16,.98) 0%,rgba(16,16,16,.88) 28%,rgba(16,16,16,.32) 64%,rgba(16,16,16,.18) 100%),linear-gradient(0deg,#101010 0%,transparent 28%),url('../img/hero.webp');background-size:cover;background-position:center 35%;filter:grayscale(1);transform:scale(1.015)}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 78% 38%,transparent 0%,rgba(16,16,16,.12) 52%,rgba(16,16,16,.55) 100%)}.hero-content{position:relative;z-index:2;padding-top:80px;max-width:650px}.hero-kicker{display:flex;align-items:center;gap:13px;margin-bottom:28px}.hero-kicker:before{content:"";width:34px;height:1px;background:var(--copper)}.hero h1{font-size:clamp(56px,8vw,112px);line-height:.91;margin:0 0 27px;max-width:690px}.hero h1 span{display:block}.hero h1 .accent{color:var(--copper)}.hero-copy{max-width:390px;font-size:15px;line-height:1.75;color:rgba(241,232,220,.78);margin:0 0 32px}.signup{display:flex;width:min(100%,540px);border:1px solid rgba(241,232,220,.35);background:rgba(16,16,16,.58);backdrop-filter:blur(10px)}.signup input{min-width:0;flex:1;height:54px;padding:0 17px;background:transparent;border:0;outline:0;color:var(--ivory);font-size:14px}.signup input::placeholder{color:rgba(241,232,220,.55)}.signup button{border:0;background:var(--copper);color:var(--obsidian);padding:0 22px;font:700 10px var(--body);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap}.signup button:disabled{opacity:.6;cursor:wait}.form-note{min-height:18px;margin:10px 0 0;color:var(--muted);font-size:11px;line-height:1.5}.benefits{display:flex;gap:0;margin-top:34px;max-width:550px}.benefit{padding:0 22px;border-left:1px solid var(--line);font-size:9px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:rgba(241,232,220,.8)}.benefit:first-child{padding-left:0;border-left:0}.benefit strong{display:block;color:var(--copper);font-size:16px;font-weight:400;margin-bottom:5px}
-    .manifesto{padding:125px 0 135px;background:var(--ivory);color:var(--obsidian)}.manifesto-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:9vw;align-items:start}.manifesto .eyebrow{color:#80563C}.manifesto h2{font-size:clamp(38px,5.5vw,76px);line-height:.98;margin:22px 0 0;max-width:560px}.manifesto-copy{padding-top:36px;max-width:490px}.manifesto-copy p{font-size:17px;line-height:1.85;color:#4B4642;margin:0 0 24px}.manifesto-signature{font:600 10px var(--body);letter-spacing:.22em;text-transform:uppercase;color:#80563C}
-    .story{padding:120px 0;display:grid;grid-template-columns:1fr 1fr;gap:9vw;align-items:center}.story-visual{min-height:590px;position:relative;overflow:hidden;background:#1b1b1b}.story-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:70% 35%;filter:grayscale(1) contrast(1.04)}.story-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,16,16,.48),transparent 45%),linear-gradient(90deg,rgba(16,16,16,.1),transparent)}.story-copy{max-width:530px}.story-copy h2{font-size:clamp(42px,5.7vw,76px);line-height:.96;margin:24px 0}.story-copy p{max-width:440px;color:var(--muted);font-size:15px;line-height:1.9}.text-link{display:inline-flex;align-items:center;gap:12px;margin-top:22px;color:var(--copper);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
-    .making{padding:105px 0 115px;background:var(--basalt);position:relative;overflow:hidden}.making:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(41,41,41,.98),rgba(41,41,41,.84) 48%,rgba(41,41,41,.35)),url('../img/teaser-far.jpg') center/cover;opacity:.42;pointer-events:none}.making-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr .8fr;gap:8vw;align-items:end}.making h2{font-size:clamp(48px,7vw,90px);line-height:.92;margin:22px 0}.making p{max-width:400px;color:rgba(241,232,220,.76);font-size:14px;line-height:1.8}.making-note{border-left:1px solid var(--copper);padding:5px 0 5px 22px;color:var(--ivory);font-size:12px;line-height:1.8;max-width:350px}
-    .club{padding:125px 0 130px}.club-top{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:55px}.club h2{font-size:clamp(42px,6vw,78px);line-height:.95;margin:18px 0 0}.club-intro{max-width:360px;color:var(--muted);font-size:14px;line-height:1.8}.club-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.club-card{min-height:340px;padding:36px;position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,#222 0%,#141414 62%,#211912 100%)}.club-card:after{content:"";position:absolute;width:320px;height:320px;border:1px solid rgba(184,121,80,.25);border-radius:50%;right:-80px;bottom:-170px;box-shadow:0 0 0 24px rgba(184,121,80,.025),0 0 0 50px rgba(184,121,80,.02)}.club-card .number{font:11px var(--body);letter-spacing:.18em;color:var(--copper)}.club-card h3{font:700 29px var(--display);letter-spacing:-.035em;text-transform:uppercase;margin:58px 0 12px}.club-card p{max-width:360px;color:var(--muted);font-size:13px;line-height:1.8}.membership{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#282421,#111 70%);border-color:rgba(184,121,80,.4)}.membership-mark{width:45px;height:45px;color:var(--copper)}.membership h3{font-size:22px;letter-spacing:.12em}.membership .edition{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--copper)}
-    .final-cta{padding:100px 0;background:linear-gradient(0deg,rgba(16,16,16,.35),rgba(16,16,16,.92)),url('../img/teaser-near.jpg') center/cover}.final-inner{max-width:720px;margin:auto;text-align:center}.final-cta h2{font-size:clamp(38px,5.5vw,68px);line-height:.98;margin:18px 0}.final-cta p{color:var(--muted);font-size:14px;line-height:1.8;margin:0 auto 30px;max-width:440px}.final-cta .signup{margin:auto;text-align:left}
-    footer{padding:38px 0 24px;border-top:1px solid var(--line)}.footer-main{display:flex;justify-content:space-between;align-items:center;gap:30px;padding-bottom:35px}.footer-logo{width:160px}.footer-links{display:flex;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:10px;letter-spacing:.08em}.footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:20px;border-top:1px solid var(--line);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(241,232,220,.48)}.socials{display:flex;gap:16px}.socials a:hover,.footer-links a:hover{color:var(--copper)}
-    :focus-visible{outline:2px solid var(--copper);outline-offset:3px}\n    .cookie{position:fixed;z-index:50;left:24px;right:24px;bottom:20px;max-width:560px;margin-left:auto;padding:20px;background:#1b1b1b;border:1px solid rgba(184,121,80,.4);box-shadow:0 18px 60px rgba(0,0,0,.45);display:none}.cookie.show{display:block}.cookie p{font-size:12px;line-height:1.65;color:var(--muted);margin:8px 0 16px}.cookie-actions{display:flex;gap:10px}.cookie-actions button{padding:10px 14px;border:1px solid var(--line);background:transparent;color:var(--ivory);font-size:9px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.cookie-actions .accept{background:var(--copper);color:var(--obsidian);border-color:var(--copper)}
-    .privacy-panel{display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);padding:20px;align-items:center;justify-content:center}.privacy-panel.open{display:flex}.privacy-box{max-width:620px;max-height:80vh;overflow:auto;padding:32px;background:#1b1b1b;border:1px solid var(--line)}.privacy-box h2{font:700 28px var(--display);text-transform:uppercase}.privacy-box p{font-size:13px;line-height:1.8;color:var(--muted)}.privacy-box button{margin-top:10px;background:transparent;border:1px solid var(--copper);padding:12px 18px;color:var(--ivory);text-transform:uppercase;font-size:10px;letter-spacing:.12em}
-    @media(max-width:900px){.wrap{width:min(100% - 44px,720px)}.nav-links{gap:18px}.nav-cta{padding:0 14px}.hero{min-height:740px;height:90svh}.hero-image{background-position:61% center}.manifesto-grid,.story,.making-inner{grid-template-columns:1fr;gap:38px}.manifesto-copy{padding-top:0}.story-visual{min-height:480px;order:2}.story-copy{order:1}.club-top{display:block}.club-intro{margin-top:24px}.club-grid{gap:14px}.club-card{padding:26px}}
-    @media(max-width:640px){.wrap{width:calc(100% - 36px)}.site-header{height:70px}.brand-logo{width:142px}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;padding:22px 20px;background:#101010;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav-links.open{display:flex}.nav-cta{min-height:39px;padding:0 12px;font-size:8px}.menu-toggle{display:block}.hero{height:auto;min-height:820px;align-items:flex-end;padding:170px 0 70px}.hero-image{background-image:linear-gradient(0deg,rgba(16,16,16,.99) 0%,rgba(16,16,16,.86) 43%,rgba(16,16,16,.18) 100%),url('../img/hero.webp');background-position:63% top}.hero-content{padding-top:0}.hero h1{font-size:clamp(53px,15vw,82px)}.hero-copy{font-size:14px}.signup{display:block;background:rgba(16,16,16,.76)}.signup input{width:100%;height:52px}.signup button{width:100%;height:48px}.benefits{margin-top:24px}.benefit{padding:0 10px;font-size:8px}.benefit strong{font-size:14px}.manifesto{padding:85px 0}.manifesto h2{font-size:48px}.manifesto-copy p{font-size:15px}.story{padding:82px 0}.story-visual{min-height:390px}.story-copy h2{font-size:48px}.making{padding:80px 0}.making h2{font-size:58px}.club{padding:85px 0}.club-top{margin-bottom:34px}.club h2{font-size:48px}.club-grid{grid-template-columns:1fr}.club-card{min-height:290px}.membership{min-height:270px}.final-cta{padding:80px 0}.final-cta h2{font-size:43px}.footer-main,.footer-bottom{align-items:flex-start;flex-direction:column}.footer-links{gap:16px}.cookie{left:12px;right:12px;bottom:12px;padding:16px}.cookie-actions{flex-wrap:wrap}.privacy-box{padding:24px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    /* ── Tokens: v2 restraint (obsidian, ivory, burnished copper) ── */
+    :root {
+      --bg: #0A0A0A; --bg-2: #0F0F0F; --surface: #151414; --ink: #F1E8DC; --ink-hi: #FDF8F0; --muted: #8A8580;
+      --cu: #B87950; --cu-deep: #8B5636; --cu-hi: #D8A27A;
+      --line: rgba(241, 232, 220, 0.09); --line-cu: rgba(184, 121, 80, 0.32);
+      --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif; --body: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1); --max: 1240px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+    body { overflow-x: clip; }
+    ::selection { background: var(--cu); color: var(--bg); }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    @media (min-width: 768px) { .wrap { padding: 0 40px; } }
+
+    /* type */
+    .display { font-family: var(--display); font-stretch: 112%; font-weight: 700; text-transform: uppercase; letter-spacing: -0.015em; line-height: 1.02; color: var(--ink-hi); }
+    .cu { color: var(--cu); } .muted { color: var(--muted); }
+    .idx { font: 500 11px/1 var(--display); font-stretch: 112%; letter-spacing: 0.24em; color: var(--cu); display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+    .idx::after { content: ''; width: 36px; height: 1px; background: var(--line-cu); }
+    .label { font: 500 11px/1.4 var(--display); font-stretch: 112%; letter-spacing: 0.2em; text-transform: uppercase; }
+    .h2 { font-size: clamp(1.75rem, 4vw, 3rem); }
+    .lead { font-size: clamp(16px, 1.6vw, 19px); color: var(--muted); max-width: 470px; }
+
+    /* reveal (no-JS safe) */
+    html.motion .rv { opacity: 0; transform: translateY(18px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+    html.motion .rv.in { opacity: 1; transform: none; }
+    html.motion .rv.d2 { transition-delay: 0.1s; } html.motion .rv.d3 { transition-delay: 0.2s; }
+
+    /* header */
+    .hdr { position: fixed; inset: 0 0 auto 0; z-index: 50; background: rgba(10, 10, 10, 0.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    .hdr .wrap { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .hdr .logo svg { height: 30px; width: auto; }
+    .hdr .status { display: none; color: var(--muted); }
+    @media (min-width: 900px) { .hdr .wrap { height: 80px; } .hdr .status { display: flex; align-items: center; gap: 10px; } }
+    .dot { width: 6px; height: 6px; background: var(--cu); border-radius: 50%; box-shadow: 0 0 0 0 rgba(184,121,80,.6); animation: pulse 2.6s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(184,121,80,0); } 100% { box-shadow: 0 0 0 0 rgba(184,121,80,0); } }
+    .btn-line { background: transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 18px; border: 1px solid var(--line-cu); border-radius: 2px; font: 600 11px var(--display); font-stretch: 112%; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); transition: background 0.3s, color 0.3s, border-color 0.3s; }
+    .btn-line:hover { background: var(--cu); border-color: var(--cu); color: var(--bg); }
+
+    /* buttons + form */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 2px; cursor: pointer; white-space: nowrap;
+      font: 600 11px var(--display); font-stretch: 112%; letter-spacing: 0.16em; text-transform: uppercase; color: #120B07;
+      background: linear-gradient(180deg, #DDA67E 0%, #B87950 46%, #9C6240 54%, #8B5636 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 238, 222, 0.55), inset 0 -1px 0 rgba(0, 0, 0, 0.3); transition: filter 0.3s, translate 0.4s var(--ease); }
+    .btn:hover { filter: brightness(1.08); }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .form { width: 100%; max-width: 500px; }
+    .row { display: flex; flex-direction: column; gap: 8px; }
+    @media (min-width: 560px) { .row { flex-direction: row; gap: 0; padding: 4px; border: 1px solid var(--line); background: rgba(21, 20, 20, 0.7); border-radius: 2px; transition: border-color 0.3s; } .row:focus-within { border-color: var(--cu); } }
+    .input { width: 100%; min-height: 52px; padding: 0 16px; font-size: 16px; color: var(--ink-hi); background: var(--surface); border: 1px solid var(--line); border-radius: 2px; outline: none; }
+    .input::placeholder { color: var(--muted); }
+    @media (min-width: 560px) { .input { background: transparent; border: 0; } }
+    .fine { margin-top: 12px; font-size: 12px; line-height: 1.5; color: var(--muted); max-width: 480px; }
+    .fine button { background: none; border: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font-size: inherit; }
+    .msg { display: none; margin-top: 10px; font-size: 13px; color: var(--cu-hi); }
+    .msg.on { display: block; }
+    .done { display: none; max-width: 500px; padding: 20px 22px; border: 1px solid var(--line-cu); background: var(--surface); border-radius: 2px; text-align: left; }
+    .done.on { display: block; animation: fi 0.7s var(--ease) both; }
+    @keyframes fi { from { opacity: 0; transform: translateY(8px); } }
+    .done .label { color: var(--cu); margin-bottom: 8px; }
+    .done p { font-size: 14px; color: var(--muted); }
+    .done strong { color: var(--ink-hi); font-weight: 500; }
+
+    /* ── 01 hero ── */
+    .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 112px 0 72px; overflow: hidden;
+      background: radial-gradient(ellipse 60% 55% at 75% 52%, rgba(184, 121, 80, 0.12), rgba(10, 10, 10, 0) 70%), radial-gradient(ellipse 90% 40% at 50% 110%, rgba(184, 121, 80, 0.16), rgba(10, 10, 10, 0) 70%), var(--bg); }
+    .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--line-cu), transparent); }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; width: 100%; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 48px; } }
+    .h1 { font-size: clamp(2.5rem, 6.4vw, 4.6rem); line-height: 0.98; margin-bottom: 22px; }
+    .h1 .ln { display: block; overflow: hidden; padding-bottom: 0.04em; }
+    .h1 .ln > span { display: block; }
+    html.motion .h1 .ln > span { transform: translateY(105%); animation: rise 1.2s var(--ease) forwards; }
+    html.motion .h1 .ln:nth-child(2) > span { animation-delay: 0.1s; } html.motion .h1 .ln:nth-child(3) > span { animation-delay: 0.2s; }
+    @keyframes rise { to { transform: none; } }
+    .hero .lead { margin-bottom: 30px; color: #B9B2AB; }
+    .micro { margin-top: 18px; color: var(--muted); }
+
+    /* monogram: glossy titanium + burnished copper, layered into real CSS depth */
+    .mono-stage { order: -1; display: flex; justify-content: center; perspective: 1000px; }
+    @media (min-width: 960px) { .mono-stage { order: 0; } }
+    .mono-3d { position: relative; width: min(78vw, 440px); aspect-ratio: 290 / 206; transform-style: preserve-3d; will-change: transform; }
+    .mono-3d svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .mono-3d .face .mp { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); fill-opacity: 0; stroke-width: 1.2;
+      transition: stroke-dashoffset 1.5s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s), fill-opacity 0.9s ease calc(var(--d, 0s) + 1.1s), stroke-width 0.6s ease calc(var(--d, 0s) + 1.4s); }
+    .mono-3d.on .face .mp { stroke-dashoffset: 0; fill-opacity: 1; stroke-width: 0; }
+    .mono-3d .layer { opacity: 0; transition: opacity 1.2s ease 1.8s; }
+    .mono-3d.on .layer { opacity: 1; }
+    .mono-3d .gloss, .mono-3d .sheen { opacity: 0; transition: opacity 1s ease 2.2s; }
+    .mono-3d.on .gloss, .mono-3d.on .sheen { opacity: 1; }
+    .mono-3d .layer.last { filter: drop-shadow(0 40px 40px rgba(0, 0, 0, 0.75)); }
+    .mono-floor { position: absolute; left: 10%; right: 10%; bottom: -14%; height: 18%; background: radial-gradient(closest-side, rgba(184, 121, 80, 0.28), rgba(184, 121, 80, 0)); filter: blur(8px); transform: translateZ(-60px) rotateX(70deg); }
+
+    /* sections */
+    .sec { padding: 96px 0; position: relative; }
+    @media (min-width: 960px) { .sec { padding: 136px 0; } }
+    .sec + .sec { border-top: 1px solid var(--line); }
+
+    /* ── 02 purpose ── */
+    .p-grid { display: grid; grid-template-columns: 1fr; gap: 44px; align-items: center; }
+    @media (min-width: 960px) { .p-grid { grid-template-columns: 0.9fr 1.1fr; gap: 72px; } }
+    .portrait { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #000; border: 1px solid var(--line); border-radius: 2px; max-width: 480px; width: 100%; }
+    .portrait img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: 70% 30%; filter: grayscale(1) contrast(1.12); will-change: transform; }
+    .portrait::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 75% at 55% 42%, transparent 45%, rgba(10, 10, 10, 0.9) 100%), linear-gradient(0deg, rgba(184, 121, 80, 0.16), transparent 40%); mix-blend-mode: normal; }
+    .portrait .cap { position: absolute; left: 18px; bottom: 16px; z-index: 2; color: var(--ink); }
+    .reminder { margin-top: 30px; display: flex; align-items: center; gap: 14px; color: var(--cu); }
+    .reminder::before { content: ''; width: 36px; height: 1px; background: var(--cu); }
+    .strip { margin-top: 88px; padding-top: 40px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr; gap: 28px; }
+    @media (min-width: 768px) { .strip { grid-template-columns: repeat(3, 1fr); gap: 0; } .strip > div { padding: 0 28px; border-left: 1px solid var(--line); } .strip > div:first-child { padding-left: 0; border-left: 0; } }
+    .strip h3 { font: 600 13px/1.3 var(--display); font-stretch: 112%; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-hi); margin-bottom: 8px; }
+    .strip h3 span { color: var(--cu); margin-right: 8px; }
+    .strip p { font-size: 14px; color: var(--muted); }
+
+    /* ── 03 making ── */
+    .making { background: var(--bg-2); }
+    .m-grid { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; }
+    @media (min-width: 960px) { .m-grid { grid-template-columns: 1.05fr 0.95fr; gap: 72px; } }
+    .sealed { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; }
+    .frame { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 2px; background: #0C0C0C; aspect-ratio: 4 / 5.4; }
+    .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.6s var(--ease); }
+    .frame.lineup img { object-position: 62% 50%; }
+    .frame:hover img { transform: scale(1.02); }
+    .frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 10, 10, 0.2) 0%, rgba(10, 10, 10, 0) 45%, rgba(10, 10, 10, 0.85) 100%); }
+    .frame .tag { position: absolute; left: 14px; top: 14px; z-index: 2; padding: 7px 11px; border: 1px solid var(--line-cu); background: rgba(10, 10, 10, 0.75); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--ink); font-size: 10px; }
+    .ledger { list-style: none; margin-top: 34px; border-top: 1px solid var(--line); }
+    .ledger li { display: flex; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .ledger .k { color: var(--ink-hi); } .ledger .v { color: var(--cu); text-align: right; }
+
+    /* ── 04 founders ── */
+    .f-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 40px; }
+    .gift { position: relative; display: grid; grid-template-columns: 1fr; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; background: var(--surface); margin-bottom: 12px; }
+    @media (min-width: 860px) { .gift { grid-template-columns: 1.2fr 0.8fr; min-height: 360px; } }
+    .gift-copy { position: relative; z-index: 2; padding: 40px 28px; display: flex; flex-direction: column; justify-content: center; background: radial-gradient(ellipse 70% 90% at 0% 100%, rgba(184, 121, 80, 0.14), transparent 70%); }
+    @media (min-width: 768px) { .gift-copy { padding: 56px 48px; } }
+    .gift-copy .tagline { display: inline-flex; align-self: flex-start; padding: 6px 11px; border: 1px solid var(--line-cu); color: var(--cu); margin-bottom: 18px; }
+    .gift-copy h3 { font-size: clamp(1.4rem, 3vw, 2.1rem); margin-bottom: 10px; }
+    .gift-copy p { color: var(--muted); font-size: 14px; max-width: 420px; }
+    .gift-img { position: relative; min-height: 280px; }
+    .gift-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+    .gift-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--surface) 0%, rgba(21, 20, 20, 0) 40%); }
+    @media (max-width: 859px) { .gift-img::after { background: linear-gradient(180deg, var(--surface) 0%, rgba(21, 20, 20, 0) 35%); } .gift-img { order: -1; } }
+    .privs { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+    @media (min-width: 768px) { .privs { grid-template-columns: repeat(3, 1fr); } }
+    .priv { padding: 26px 24px; border: 1px solid var(--line); border-radius: 2px; background: linear-gradient(160deg, #161515 0%, #0E0E0E 100%); border-top-color: var(--line-cu); }
+    .priv .label { color: var(--cu); margin-bottom: 26px; display: block; }
+    .priv h4 { font: 600 13px/1.35 var(--display); font-stretch: 112%; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-hi); margin-bottom: 8px; }
+    .priv p { font-size: 14px; color: var(--muted); }
+    .card-stage { display: flex; justify-content: center; padding: 48px 20px; border: 1px solid var(--line); border-radius: 2px; background: var(--bg); perspective: 1100px; }
+    .card { width: 100%; max-width: 430px; aspect-ratio: 1.62 / 1; padding: 24px 26px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line-cu); border-radius: 10px;
+      background: radial-gradient(circle at 86% 16%, rgba(184, 121, 80, 0.2), transparent 60%), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 3px), linear-gradient(135deg, #1D1B1A 0%, #111010 55%, #191513 100%);
+      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06); transition: transform 0.5s var(--ease); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .card-title { font-size: clamp(1.15rem, 3vw, 1.5rem); line-height: 1.1; }
+    .card-foot { display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--line); }
+
+    /* ── 05 final ── */
+    .final { text-align: center; background: radial-gradient(ellipse 60% 70% at 50% 115%, rgba(184, 121, 80, 0.18), transparent 70%), var(--bg-2); }
+    .final .wrap { display: flex; flex-direction: column; align-items: center; }
+    .final .form, .final .done { margin: 30px auto 0; text-align: left; }
+    .final .fine { margin-left: auto; margin-right: auto; text-align: center; }
+
+    /* footer */
+    .ftr { border-top: 1px solid var(--line); padding: 56px 0 36px; }
+    .ftr-top { display: flex; flex-direction: column; gap: 24px; padding-bottom: 30px; border-bottom: 1px solid var(--line); }
+    @media (min-width: 768px) { .ftr-top { flex-direction: row; justify-content: space-between; align-items: center; } }
+    .ftr .logo svg { height: 30px; width: auto; margin-bottom: 12px; }
+    .ftr .mail { color: var(--muted); font-size: 13px; transition: color 0.3s; } .ftr .mail:hover { color: var(--cu); }
+    .socials { display: none; gap: 22px; color: var(--muted); } .socials.on { display: flex; } .socials a:hover { color: var(--cu); }
+    .ftr-bot { padding-top: 22px; display: flex; flex-direction: column; gap: 14px; color: var(--muted); font-size: 12px; }
+    @media (min-width: 768px) { .ftr-bot { flex-direction: row; justify-content: space-between; } }
+    .ftr-bot nav { display: flex; flex-wrap: wrap; gap: 20px; }
+    .ftr-bot button { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 12px; } .ftr-bot button:hover { color: var(--cu); }
+
+    /* consent + modal */
+    .consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60; max-width: 720px; margin: 0 auto; padding: 16px 18px; border: 1px solid var(--line-cu); border-radius: 2px; background: rgba(16, 15, 15, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: none; flex-direction: column; gap: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7); }
+    .consent.on { display: flex; animation: fi 0.6s var(--ease) both; }
+    @media (min-width: 720px) { .consent { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .consent p { font-size: 13px; color: var(--muted); } .consent strong { color: var(--ink); font-weight: 500; }
+    .consent .acts { display: flex; gap: 8px; flex-shrink: 0; }
+    .consent .btn, .consent .btn-line { min-height: 38px; padding: 0 16px; }
+    .modal { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(5, 5, 5, 0.86); backdrop-filter: blur(10px); }
+    .modal.on { display: flex; }
+    .panel { position: relative; width: 100%; max-width: 560px; max-height: 86vh; overflow-y: auto; padding: 32px 28px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); }
+    .panel .x { position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border: 1px solid var(--line); background: none; cursor: pointer; }
+    .panel h3 { font: 700 18px var(--display); font-stretch: 112%; text-transform: uppercase; margin-bottom: 16px; color: var(--ink-hi); }
+    .panel p { font-size: 14px; color: var(--muted); margin-bottom: 12px; } .panel strong { color: var(--ink); }
+    .pref { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; border: 1px solid var(--line); margin-bottom: 10px; }
+    .pref input { accent-color: var(--cu); width: 16px; height: 16px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .mono-3d .face .mp { stroke-dashoffset: 0; fill-opacity: 1; stroke-width: 0; }
+      .mono-3d .layer, .mono-3d .gloss { opacity: 1; } .mono-3d .sheen { display: none; }
+    }
   </style>
+  <script>document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'motion');</script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap nav">
-      <a href="#top" aria-label="AURAKIYA home"><svg viewBox="140 296 1350 295" xmlns="http://www.w3.org/2000/svg" class="brand-logo" role="img" aria-label="AURAKIYA Men's Skincare">
-          <g fill="#F1E8DC">
+  <header class="hdr">
+    <div class="wrap">
+      <a href="#top" class="logo" aria-label="AURAKIYA home"><svg viewBox="140 296 1350 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AURAKIYA Men's Skincare">
+          <g fill="#FDF8F0">
             <path d="M 285 306 L 418 492 L 372 492 L 285 370 L 198 492 L 152 492 Z" />
             <path d="M 206 492 L 241 446 L 253 459 L 269 440 L 282 454 L 308 416 L 370 492 L 357 492 L 310 441 L 305 455 L 298 448 L 283 473 L 269 462 L 253 474 L 241 464 L 213 492 Z" />
             <path d="M 404 353 L 441 353 L 441 422 A 40.5 35 0 0 0 522 422 L 522 353 L 559 353 L 559 422 A 77.5 70 0 0 1 404 422 Z" />
@@ -47,58 +234,176 @@
             <path d="M 1089 353 L 1126 353 L 1126 492 L 1089 492 Z" />
             <path d="M 1134 353 L 1178 353 L 1225 411 L 1272 353 L 1316 353 L 1244 438 L 1244 492 L 1206 492 L 1206 438 Z" />
             <path fill-rule="evenodd" d="M 1340 353 L 1376 353 L 1448 492 L 1408 492 L 1393 462 L 1323 462 L 1308 492 L 1268 492 Z M 1358 387 L 1380 434 L 1336 434 Z" />
-            <circle cx="1455" cy="358" r="22.5" fill="none" stroke="#F1E8DC" stroke-width="4.2" />
+            <circle cx="1455" cy="358" r="22.5" fill="none" stroke="#FDF8F0" stroke-width="4.2" />
             <path fill-rule="evenodd" d="M 1446 346 L 1456.8 346 A 7.2 7.2 0 0 1 1459.4 359.8 L 1465.2 370 L 1459.8 370 L 1454.6 360.5 L 1450.8 360.5 L 1450.8 370 L 1446 370 Z M 1450.8 350.2 L 1456.2 350.2 A 3.1 3.1 0 0 1 1456.2 356.4 L 1450.8 356.4 Z" />
           </g>
           <rect x="194" y="558.5" width="124" height="11" fill="#B87950" />
-          <text x="808" y="580" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="46" letter-spacing="0.36em">MEN’S&#160;&#160;SKINCARE</text>
+          <text x="808" y="580" text-anchor="middle" fill="#FDF8F0" font-family="Montserrat, sans-serif" font-weight="500" font-size="46" letter-spacing="0.36em">MEN’S&#160;&#160;SKINCARE</text>
           <rect x="1282" y="558.5" width="124" height="11" fill="#B87950" />
         </svg></a>
-      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
-        <a href="#story">The brand</a><a href="#philosophy">Our philosophy</a><a href="#founders">Founders' Club</a>
-      </nav>
-      <div style="display:flex;align-items:center;gap:14px"><a class="nav-cta" href="#signup">Request early access <span aria-hidden="true">→</span></a><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+      <div class="status label"><span class="dot" aria-hidden="true"></span>Coming soon</div>
+      <a href="#join" class="btn-line">Request access</a>
     </div>
   </header>
+
   <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-image" role="img" aria-label="Black and white editorial portrait of a man"></div>
-      <div class="wrap"><div class="hero-content">
-        <div class="hero-kicker eyebrow">A considered approach to men's skincare</div>
-        <h1 class="display" id="hero-title"><span>Strength</span><span>deserves</span><span class="accent">care.</span></h1>
-        <p class="hero-copy">Premium men's skincare for the men who rarely put themselves first.</p>
-        <form class="signup" data-signup>
-          <label class="sr-only" for="hero-email">Email address</label><input id="hero-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required>
-          <button type="submit">Request early access <span aria-hidden="true">→</span></button>
-        </form><p class="form-note" aria-live="polite" data-form-note>Priority access. Founding-member recognition. No launch discounts.</p>
-        <div class="benefits"><div class="benefit"><strong>01</strong>Priority<br>access</div><div class="benefit"><strong>02</strong>Founding<br>recognition</div><div class="benefit"><strong>03</strong>Exclusive<br>founders' gift*</div></div>
-      </div></div>
-    </section>
-    <section class="manifesto" id="philosophy">
-      <div class="wrap manifesto-grid"><div><div class="eyebrow">The standard of care</div><h2 class="display">More than skincare.</h2></div><div class="manifesto-copy"><p>AURAKIYA is being built around a simple belief: looking after yourself should have a place in the lives of men who spend so much time showing up for everyone else.</p><p>Not another performance. Not another thing to prove. Just considered care, made to fit real lives and real responsibilities.</p><div class="manifesto-signature">Strength deserves care.</div></div></div>
-    </section>
-    <section class="story wrap" id="story">
-      <div class="story-visual"><img src="../img/hero.webp" alt="A thoughtful male portrait in monochrome editorial light" loading="lazy"></div>
-      <div class="story-copy"><div class="eyebrow">The human story</div><h2 class="display">For the men who carry more than they show.</h2><p>You show up for everyone else. You carry the work, the expectations and the responsibilities. Somewhere in all of that, looking after yourself can become the thing that waits.</p><p>AURAKIYA is a reminder that care belongs in your routine, too.</p><a class="text-link" href="#signup">Make room for care <span aria-hidden="true">→</span></a></div>
-    </section>
-    <section class="making">
-      <div class="wrap making-inner"><div><div class="eyebrow">In development · Edition 001</div><h2 class="display">The making.</h2><p>A focused range is taking shape. Thoughtfully considered, carefully developed and made for the realities of everyday life.</p></div><div class="making-note">The details are still being refined with our manufacturing partners. We will share more when the work is ready. Until then, some things are better left undisclosed.</div></div>
-    </section>
-    <section class="club wrap" id="founders">
-      <div class="club-top"><div><div class="eyebrow">An invitation to the first circle</div><h2 class="display">The Founders' Club.</h2></div><p class="club-intro">For those who choose to be here from the beginning. A quieter kind of early access, with recognition that lasts beyond launch.</p></div>
-      <div class="club-grid">
-        <article class="club-card"><div class="number">01 / THE FIRST CIRCLE</div><h3>Be among the first.</h3><p>Join the private pre-launch list for priority access when AURAKIYA opens. No discount-led promotions. Just a considered first invitation.</p></article>
-        <article class="club-card membership"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="number">AURAKIYA · FOUNDERS' CLUB</div><svg class="membership-mark" viewBox="0 0 60 60" fill="none" aria-hidden="true"><path d="M7 46 30 10l23 36H40L30 29 20 46H7Z" stroke="currentColor" stroke-width="2.2"/><path d="m19 43 7-10 4 4 5-7 7 13" stroke="currentColor" stroke-width="2"/></svg></div><div><h3>Founding member.</h3><p>Priority launch access, founding-member recognition and an exclusive complimentary gift with qualifying purchases, subject to final launch terms.</p></div><div class="edition">Edition 001 · Awaiting entry</div></article>
+    <!-- 01 · Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <h1 class="display h1">
+              <span class="ln"><span>Strength</span></span>
+              <span class="ln"><span>deserves</span></span>
+              <span class="ln"><span class="cu">care.</span></span>
+            </h1>
+            <p class="lead rv d2">Premium men’s skincare for the men who rarely put themselves first.</p>
+            <form class="form rv d3" data-form="hero" novalidate>
+              <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+              <div class="row">
+                <label for="hero-email" class="sr-only">Email address</label>
+                <input id="hero-email" class="input" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="Your email address" />
+                <button class="btn" type="submit"><span>Request early access</span><span aria-hidden="true">→</span></button>
+              </div>
+              <p class="msg" role="alert"></p>
+              <p class="fine">By signing up you agree to receive AURAKIYA launch emails. Unsubscribe anytime. <button type="button" data-modal="privacy">Privacy Policy</button></p>
+            </form>
+            <div class="done" data-done></div>
+            <p class="micro label rv d3">Priority access · A founding gift · No discounts</p>
+          </div>
+
+          <div class="mono-stage" aria-hidden="true">
+            <div class="mono-3d" id="mono">
+              <div class="mono-floor"></div>
+              <svg class="face" viewBox="140 296 290 206" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="ti" x1="0" y1="306" x2="0" y2="492" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#6E6863"/><stop offset=".3" stop-color="#2B2826"/><stop offset=".5" stop-color="#151413"/><stop offset=".54" stop-color="#8F8780"/><stop offset=".62" stop-color="#2A2725"/><stop offset="1" stop-color="#0D0C0C"/>
+                  </linearGradient>
+                  <linearGradient id="cuG" x1="0" y1="416" x2="0" y2="492" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#F2C9A6"/><stop offset=".4" stop-color="#C98A5E"/><stop offset=".6" stop-color="#8B5636"/><stop offset="1" stop-color="#5E3520"/>
+                  </linearGradient>
+                  <linearGradient id="gl" x1="0" y1="306" x2="0" y2="410" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF" stop-opacity=".28"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+                  <linearGradient id="sh" gradientUnits="userSpaceOnUse" x1="0" y1="296" x2="120" y2="502"><stop offset="0" stop-color="#FFF" stop-opacity="0"/><stop offset=".46" stop-color="#FFF" stop-opacity="0"/><stop offset=".5" stop-color="#FFF4EA" stop-opacity=".55"/><stop offset=".54" stop-color="#FFF" stop-opacity="0"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="-260 0;-260 0;420 0" keyTimes="0;.6;1" dur="8s" repeatCount="indefinite"/></linearGradient>
+                  <mask id="mm" maskUnits="userSpaceOnUse" x="140" y="296" width="290" height="206"><path fill="#fff" d="M 285 306 L 418 492 L 372 492 L 285 370 L 198 492 L 152 492 Z"/><path fill="#fff" d="M 206 492 L 241 446 L 253 459 L 269 440 L 282 454 L 308 416 L 370 492 L 357 492 L 310 441 L 305 455 L 298 448 L 283 473 L 269 462 L 253 474 L 241 464 L 213 492 Z"/></mask>
+                </defs>
+                <path class="mp" stroke="#D8A27A" fill="url(#ti)" d="M 285 306 L 418 492 L 372 492 L 285 370 L 198 492 L 152 492 Z"/>
+                <path class="mp" stroke="#D8A27A" fill="url(#cuG)" d="M 206 492 L 241 446 L 253 459 L 269 440 L 282 454 L 308 416 L 370 492 L 357 492 L 310 441 L 305 455 L 298 448 L 283 473 L 269 462 L 253 474 L 241 464 L 213 492 Z"/>
+                <path class="gloss" fill="url(#gl)" mask="url(#mm)" d="M 140 296 H 430 V 388 Q 285 356 140 400 Z"/>
+                <rect class="sheen" x="140" y="296" width="290" height="206" fill="url(#sh)" mask="url(#mm)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="final-cta" id="signup">
-      <div class="wrap final-inner"><div class="eyebrow">The beginning of something considered</div><h2 class="display">Join the first circle.</h2><p>Be among the first to hear when AURAKIYA is ready. No noise. No launch discounts. Just priority access and a place at the beginning.</p>
-        <form class="signup" data-signup><label class="sr-only" for="footer-email">Email address</label><input id="footer-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required><button type="submit">Request early access →</button></form><p class="form-note" aria-live="polite" data-form-note>By joining, you agree to receive AURAKIYA launch updates. Unsubscribe at any time.</p>
+
+    <!-- 02 · Purpose -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="p-grid">
+          <figure class="portrait rv">
+            <picture><source type="image/webp" srcset="../img/hero.webp" /><img id="portrait" src="../img/hero.jpg" alt="Black and white profile portrait of a bearded man, looking ahead" loading="lazy" /></picture>
+            <figcaption class="cap label">Strength deserves care.</figcaption>
+          </figure>
+          <div>
+            <p class="idx rv">01</p>
+            <h2 class="display h2 rv d2">For the men who carry more <span class="muted">than they show.</span></h2>
+            <p class="lead rv d2" style="margin-top:22px">You show up for everyone else. When did you last show up for yourself?</p>
+            <p class="reminder label rv d3">This is your reminder.</p>
+          </div>
+        </div>
+        <div class="strip rv">
+          <div><h3><span>01</span>Quiet discipline</h3><p>Daily care built for standards, not vanity.</p></div>
+          <div><h3><span>02</span>Considered, not rushed</h3><p>Nothing is released until it’s right.</p></div>
+          <div><h3><span>03</span>No noise</h3><p>No hype. No discount cycles.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · The making -->
+    <section class="sec making">
+      <div class="wrap">
+        <div class="m-grid">
+          <div class="sealed rv">
+            <div class="frame"><picture><source type="image/webp" srcset="../img/gift-blur.webp" /><img src="../img/gift-blur.jpg" alt="A sealed AURAKIYA vessel, blurred until launch" loading="lazy" /></picture><span class="tag label">Sealed</span></div>
+            <div class="frame lineup" style="margin-top:48px"><picture><source type="image/webp" srcset="../img/teaser-far.webp" /><img src="../img/teaser-far.jpg" alt="" loading="lazy" /></picture></div>
+          </div>
+          <div>
+            <p class="idx rv">02</p>
+            <h2 class="display h2 rv d2">Engineered <span class="muted">in silence.</span></h2>
+            <p class="lead rv d2" style="margin-top:22px">Every detail stays sealed until it’s ready.</p>
+            <ul class="ledger label rv d3">
+              <li><span class="k">Formulation</span><span class="v">In development</span></li>
+              <li><span class="k">Packaging</span><span class="v">Being finalised</span></li>
+              <li><span class="k">Release</span><span class="v">Founders first</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Founders' Club -->
+    <section class="sec" id="club">
+      <div class="wrap">
+        <div class="f-head">
+          <div><p class="idx rv">03</p><h2 class="display h2 rv d2">The first <span class="cu">circle.</span></h2></div>
+          <p class="lead rv d2" style="max-width:340px">The AURAKIYA Founders’ Club. No discounts. Just first access.</p>
+        </div>
+
+        <article class="gift rv">
+          <div class="gift-copy">
+            <span class="tagline label">Sealed</span>
+            <h3 class="display">The founding gift</h3>
+            <p>A complimentary gift with qualifying launch orders. Terms shared at launch.</p>
+          </div>
+          <div class="gift-img"><picture><source type="image/webp" srcset="../img/teaser-near.webp" /><img src="../img/teaser-near.jpg" alt="A blurred first glimpse of the range" loading="lazy" /></picture></div>
+        </article>
+
+        <div class="privs">
+          <div class="priv rv"><span class="label">01</span><h4>Priority launch access</h4><p>First invitation, ahead of public release.</p></div>
+          <div class="priv rv d2"><span class="label">02</span><h4>Founding-member recognition</h4><p>Part of the first circle, from day one.</p></div>
+          <div class="priv rv d3"><span class="label">03</span><h4>First word. Zero noise.</h4><p>We only write when it’s worth it.</p></div>
+        </div>
+
+        <div class="card-stage rv">
+          <div class="card" id="card">
+            <div class="card-top">
+              <span class="label cu">AURAKIYA Founders’ Club</span>
+              <svg viewBox="145 298 280 202" width="42" height="30" aria-hidden="true"><path fill="url(#ti)" d="M 285 306 L 418 492 L 372 492 L 285 370 L 198 492 L 152 492 Z"/><path fill="url(#cuG)" d="M 206 492 L 241 446 L 253 459 L 269 440 L 282 454 L 308 416 L 370 492 L 357 492 L 310 441 L 305 455 L 298 448 L 283 473 L 269 462 L 253 474 L 241 464 L 213 492 Z"/></svg>
+            </div>
+            <div class="display card-title">Founding<br />member</div>
+            <div class="card-foot label"><span class="cu" id="card-status">Awaiting entry</span><span class="muted">Edition 001</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Final -->
+    <section class="sec final" id="join">
+      <div class="wrap">
+        <p class="idx rv" style="justify-content:center">04</p>
+        <h2 class="display h2 rv d2">Your place <span class="cu">starts here.</span></h2>
+        <form class="form rv d3" data-form="final" novalidate>
+          <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          <div class="row">
+            <label for="final-email" class="sr-only">Email address</label>
+            <input id="final-email" class="input" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="Your email address" />
+            <button class="btn" type="submit"><span>Request access</span><span aria-hidden="true">→</span></button>
+          </div>
+          <p class="msg" role="alert"></p>
+          <p class="fine">Launch emails only. Unsubscribe anytime.</p>
+        </form>
+        <div class="done" data-done></div>
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><div class="footer-main"><a href="#top" aria-label="AURAKIYA home" class="footer-logo"><svg viewBox="140 296 1350 295" xmlns="http://www.w3.org/2000/svg" class="brand-logo" role="img" aria-label="AURAKIYA Men's Skincare">
-          <g fill="#F1E8DC">
+
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr-top">
+        <div><div class="logo"><svg viewBox="140 296 1350 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AURAKIYA Men's Skincare">
+          <g fill="#FDF8F0">
             <path d="M 285 306 L 418 492 L 372 492 L 285 370 L 198 492 L 152 492 Z" />
             <path d="M 206 492 L 241 446 L 253 459 L 269 440 L 282 454 L 308 416 L 370 492 L 357 492 L 310 441 L 305 455 L 298 448 L 283 473 L 269 462 L 253 474 L 241 464 L 213 492 Z" />
             <path d="M 404 353 L 441 353 L 441 422 A 40.5 35 0 0 0 522 422 L 522 353 L 559 353 L 559 422 A 77.5 70 0 0 1 404 422 Z" />
@@ -109,65 +414,164 @@
             <path d="M 1089 353 L 1126 353 L 1126 492 L 1089 492 Z" />
             <path d="M 1134 353 L 1178 353 L 1225 411 L 1272 353 L 1316 353 L 1244 438 L 1244 492 L 1206 492 L 1206 438 Z" />
             <path fill-rule="evenodd" d="M 1340 353 L 1376 353 L 1448 492 L 1408 492 L 1393 462 L 1323 462 L 1308 492 L 1268 492 Z M 1358 387 L 1380 434 L 1336 434 Z" />
-            <circle cx="1455" cy="358" r="22.5" fill="none" stroke="#F1E8DC" stroke-width="4.2" />
+            <circle cx="1455" cy="358" r="22.5" fill="none" stroke="#FDF8F0" stroke-width="4.2" />
             <path fill-rule="evenodd" d="M 1446 346 L 1456.8 346 A 7.2 7.2 0 0 1 1459.4 359.8 L 1465.2 370 L 1459.8 370 L 1454.6 360.5 L 1450.8 360.5 L 1450.8 370 L 1446 370 Z M 1450.8 350.2 L 1456.2 350.2 A 3.1 3.1 0 0 1 1456.2 356.4 L 1450.8 356.4 Z" />
           </g>
           <rect x="194" y="558.5" width="124" height="11" fill="#B87950" />
-          <text x="808" y="580" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="46" letter-spacing="0.36em">MEN’S&#160;&#160;SKINCARE</text>
+          <text x="808" y="580" text-anchor="middle" fill="#FDF8F0" font-family="Montserrat, sans-serif" font-weight="500" font-size="46" letter-spacing="0.36em">MEN’S&#160;&#160;SKINCARE</text>
           <rect x="1282" y="558.5" width="124" height="11" fill="#B87950" />
-        </svg></a><nav class="footer-links" aria-label="Footer"><a href="#philosophy">Our philosophy</a><a href="#founders">Founders' Club</a><a href="mailto:admin@aurakiya.com">Contact</a><a href="#" id="privacy-open">Privacy policy</a><a href="#" id="cookie-open">Cookie settings</a></nav><div class="socials"><a href="#" data-social="instagram" aria-label="Instagram" hidden>IG</a><a href="#" data-social="youtube" aria-label="YouTube" hidden>YT</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> AURAKIYA. All rights reserved.</span><span>Strength deserves care.</span></div></div></footer>
-  <div class="cookie" id="cookie-banner" role="dialog" aria-label="Cookie preferences"><div class="eyebrow">Your privacy matters</div><p>We use optional analytics and advertising cookies only if you allow them. Essential site functions remain active.</p><div class="cookie-actions"><button class="accept" id="accept-cookies">Accept optional cookies</button><button id="reject-cookies">Reject optional cookies</button><button id="cookie-details">Privacy details</button></div></div>
-  <div class="privacy-panel" id="privacy-panel" role="dialog" aria-modal="true" aria-labelledby="privacy-title"><div class="privacy-box"><div class="eyebrow">Data & preferences</div><h2 id="privacy-title">Privacy & cookies</h2><p>When you join the AURAKIYA pre-launch list, your email address will be used to send launch updates and Founders' Club information. You can unsubscribe at any time using the link in an email. Optional analytics and advertising technologies should only be enabled after your consent. Before launch, replace this summary with a legally reviewed privacy policy identifying the responsible business, processors, retention periods and contact details.</p><p>Cookie preferences are stored on this device. You can change your choice at any time using Cookie settings in the footer.</p><button id="privacy-close">Close</button></div></div>
+        </svg></div><a class="mail" href="mailto:admin@aurakiya.com">admin@aurakiya.com</a></div>
+        <nav class="socials label" id="socials" aria-label="Social media"></nav>
+      </div>
+      <div class="ftr-bot">
+        <span>© <span id="yr">2026</span> AURAKIYA. All rights reserved.</span>
+        <nav><button type="button" data-modal="privacy">Privacy Policy</button><button type="button" data-modal="terms">Terms</button><button type="button" data-modal="cookies">Cookie preferences</button></nav>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="consent" id="consent" role="dialog" aria-label="Cookie preferences">
+    <p><strong>Your privacy.</strong> Optional analytics and advertising cookies load only if you allow them.</p>
+    <div class="acts"><button type="button" class="btn-line" id="c-no">Essential only</button><button type="button" class="btn" id="c-yes">Accept</button></div>
+  </aside>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="panel"><button type="button" class="x" id="modal-x" aria-label="Close">✕</button><div id="modal-body"></div></div></div>
+
   <script>
-    /* Add the Klaviyo public company ID and list ID after the account/list are created.
-       Public IDs are intended for browser use. Never place a private API key here. */
-    const AURAKIYA = { klaviyoCompanyId: '', klaviyoListId: '', ga4Id: '', metaPixelId: '' };
-    const CONSENT_KEY = 'aurakiya-consent-v2';
-    const consent = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null');
-    const banner = document.getElementById('cookie-banner');
-    if (!consent) banner.classList.add('show');
-    document.getElementById('year').textContent = new Date().getFullYear();
+  (() => {
+    /* ── Launch configuration: fill in before paid traffic. Blank = off. ── */
+    const CONFIG = {
+      klaviyoCompanyId: '', klaviyoListId: '',
+      fallbackEmailEndpoint: 'https://formsubmit.co/ajax/admin@aurakiya.com', // until Klaviyo is live (one-time activation email to admin@)
+      ga4MeasurementId: '', metaPixelId: '',
+      socials: { instagram: '', tiktok: '', youtube: '', x: '' }
+    };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    document.getElementById('yr').textContent = new Date().getFullYear();
 
-    function loadAnalytics() {
-      if (consent && consent.analytics && AURAKIYA.ga4Id && !window.__aurakiyaGA) {
-        window.__aurakiyaGA = true;
-        const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(AURAKIYA.ga4Id); document.head.appendChild(s);
-        window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', AURAKIYA.ga4Id);
-      }
-      if (consent && consent.marketing && AURAKIYA.metaPixelId && !window.__aurakiyaMeta) {
-        window.__aurakiyaMeta = true; !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', AURAKIYA.metaPixelId); fbq('track','PageView');
-      }
+    /* reveal */
+    const rvs = document.querySelectorAll('.rv');
+    if ('IntersectionObserver' in window && !reduce) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+      rvs.forEach((el) => io.observe(el));
+      setTimeout(() => rvs.forEach((el) => el.classList.add('in')), 3500);
+    } else rvs.forEach((el) => el.classList.add('in'));
+
+    /* attribution */
+    const utm = {}; const qs = new URLSearchParams(location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'].forEach((k) => { if (qs.get(k)) utm[k] = qs.get(k); });
+
+    /* consent-first tracking */
+    const KEY = 'aurakiya_consent_v2';
+    let consent = null; try { consent = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    const gpc = navigator.globalPrivacyControl === true;
+    let gaOn = false, fbOn = false;
+    function loadGA() { if (gaOn || !CONFIG.ga4MeasurementId) return; gaOn = true; window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', CONFIG.ga4MeasurementId); const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + CONFIG.ga4MeasurementId; document.head.appendChild(s); }
+    function loadFB() { if (fbOn || !CONFIG.metaPixelId) return; fbOn = true; !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', CONFIG.metaPixelId); fbq('track', 'PageView'); }
+    function setConsent(c) { consent = { analytics: !!c.analytics, marketing: !!c.marketing }; try { localStorage.setItem(KEY, JSON.stringify(consent)); } catch (e) {} if (consent.analytics) loadGA(); if (consent.marketing) loadFB(); document.getElementById('consent').classList.remove('on'); }
+    if (consent) setConsent(consent); else if (gpc) consent = { analytics: false, marketing: false }; else setTimeout(() => document.getElementById('consent').classList.add('on'), reduce ? 0 : 3000);
+    document.getElementById('c-yes').onclick = () => setConsent({ analytics: true, marketing: true });
+    document.getElementById('c-no').onclick = () => setConsent({ analytics: false, marketing: false });
+    function trackLead(source, id) {
+      (window.dataLayer = window.dataLayer || []).push({ event: 'founders_club_signup', signup_source: source, event_id: id });
+      if (consent && consent.analytics && window.gtag) gtag('event', 'generate_lead', { form_location: source, event_id: id });
+      if (consent && consent.marketing && window.fbq) fbq('track', 'Lead', { content_name: 'Founders Club' }, { eventID: id });
     }
-    loadAnalytics();
-    function saveConsent(value){localStorage.setItem(CONSENT_KEY,JSON.stringify(value));banner.classList.remove('show');location.reload();}
-    document.getElementById('accept-cookies').addEventListener('click',()=>saveConsent({analytics:true,marketing:true}));
-    document.getElementById('reject-cookies').addEventListener('click',()=>saveConsent({analytics:false,marketing:false}));
-    document.getElementById('cookie-details').addEventListener('click',()=>document.getElementById('privacy-panel').classList.add('open'));
-    document.getElementById('cookie-open').addEventListener('click',e=>{e.preventDefault();banner.classList.add('show')});
-    document.getElementById('privacy-open').addEventListener('click',e=>{e.preventDefault();document.getElementById('privacy-panel').classList.add('open')});
-    document.getElementById('privacy-close').addEventListener('click',()=>document.getElementById('privacy-panel').classList.remove('open'));
-    document.getElementById('privacy-panel').addEventListener('click',e=>{if(e.target.id==='privacy-panel')e.currentTarget.classList.remove('open')});
-    const menuButton=document.getElementById('menu-toggle'),nav=document.getElementById('nav-links');
-    menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');menuButton.textContent=open?'×':'☰'});
-    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰'}));
 
-    async function subscribe(email) {
-      if (!AURAKIYA.klaviyoCompanyId || !AURAKIYA.klaviyoListId) throw new Error('The early-access list is not connected yet. Please check back soon.');
-      const response = await fetch('https://a.klaviyo.com/client/subscriptions/?company_id=' + encodeURIComponent(AURAKIYA.klaviyoCompanyId), {
-        method:'POST', headers:{'content-type':'application/vnd.api+json',accept:'application/vnd.api+json',revision:'2026-10-15'},
-        body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:'AURAKIYA Coming Soon',profile:{data:{type:'profile',attributes:{email:email}}}},relationships:{list:{data:{type:'list',id:AURAKIYA.klaviyoListId}}}}})
+    /* socials (only real URLs) */
+    const soc = Object.entries(CONFIG.socials).filter(([, u]) => u && u.trim());
+    if (soc.length) { const n = document.getElementById('socials'); n.innerHTML = soc.map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${k}</a>`).join(''); n.classList.add('on'); }
+
+    /* signup: Klaviyo → FormSubmit fallback; success only after delivery */
+    async function deliver(email, source, id) {
+      const props = { signup_source: 'Coming soon v2 · ' + source, signed_up_at: new Date().toISOString(), landing_page: location.href.split('?')[0], referrer: document.referrer || 'direct', event_id: id, ...utm };
+      if (CONFIG.klaviyoCompanyId && CONFIG.klaviyoListId) {
+        try {
+          const r = await fetch('https://a.klaviyo.com/client/subscriptions?company_id=' + encodeURIComponent(CONFIG.klaviyoCompanyId), { method: 'POST', headers: { 'content-type': 'application/vnd.api+json', accept: 'application/vnd.api+json', revision: '2026-10-15' },
+            body: JSON.stringify({ data: { type: 'subscription', attributes: { custom_source: 'AURAKIYA coming soon', profile: { data: { type: 'profile', attributes: { email, properties: props } } } }, relationships: { list: { data: { type: 'list', id: CONFIG.klaviyoListId } } } } }) });
+          if (r.ok) return true;
+        } catch (e) {}
+      }
+      const body = { _subject: 'AURAKIYA Founders’ Club: ' + email, _replyto: email, _template: 'table', _captcha: 'false', email, ...props };
+      const r = await fetch(CONFIG.fallbackEmailEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      return r.ok && (j.success === true || j.success === 'true');
+    }
+    let sent = false;
+    document.querySelectorAll('[data-form]').forEach((form) => {
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const msg = form.querySelector('.msg'), btn = form.querySelector('button[type=submit]');
+        if (form.company_website.value) return;
+        const email = form.email.value.trim();
+        msg.classList.remove('on');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = 'Please enter a valid email address.'; msg.classList.add('on'); return; }
+        btn.disabled = true;
+        const id = 'lead_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        try {
+          if (!(await deliver(email, form.dataset.form, id))) throw 0;
+          if (!sent) { sent = true; trackLead(form.dataset.form, id); }
+          document.getElementById('card-status').textContent = 'On the list';
+          document.querySelectorAll('[data-form]').forEach((f) => { f.style.display = 'none'; });
+          document.querySelectorAll('[data-done]').forEach((d) => { d.innerHTML = `<p class="label">You’re on the list</p><p>Welcome to the beginning. A note is on its way to <strong>${email.replace(/[<>&"]/g, '')}</strong>.</p>`; d.classList.add('on'); });
+        } catch (e) { msg.textContent = 'We couldn’t add you just yet. Please try again.'; msg.classList.add('on'); }
+        finally { btn.disabled = false; }
       });
-      if (!response.ok) throw new Error('We could not complete your request. Please try again in a moment.');
-      if (window.gtag && consent && consent.analytics) gtag('event','generate_lead',{method:'email'});
-      if (window.fbq && consent && consent.marketing) fbq('track','Lead');
+    });
+
+    /* modals */
+    const modal = document.getElementById('modal'), mb = document.getElementById('modal-body');
+    const PAGES = {
+      privacy: `<h3>Privacy Policy</h3><p><strong>What we collect.</strong> Your email address, when and where you signed up, and campaign tags from the link you followed.</p><p><strong>Why.</strong> To send AURAKIYA launch emails, including Founders’ Club access. We never sell your information.</p><p><strong>Cookies.</strong> Analytics (Google Analytics) and advertising (Meta Pixel) load only if you allow them. Your browser’s Global Privacy Control signal is honoured.</p><p><strong>Your rights.</strong> Unsubscribe from any email, or ask for access or deletion at <a href="mailto:admin@aurakiya.com" style="color:var(--cu)">admin@aurakiya.com</a>.</p><p style="font-size:12px">Pre-launch draft: registered company details to be added before public launch.</p>`,
+      terms: `<h3>Terms</h3><p>Joining the Founders’ Club gives priority launch notification and eligibility for a complimentary gift with qualifying launch orders, subject to terms shared at launch. No purchase obligation, no permanent discounts.</p><p>© AURAKIYA. All rights reserved.</p>`,
+      cookies: () => `<h3>Cookie preferences</h3><label class="pref"><span><strong>Analytics</strong><br><span class="muted" style="font-size:12px">Google Analytics, page performance</span></span><input id="p-a" type="checkbox" ${consent && consent.analytics ? 'checked' : ''}></label><label class="pref"><span><strong>Advertising</strong><br><span class="muted" style="font-size:12px">Meta Pixel, campaign measurement</span></span><input id="p-m" type="checkbox" ${consent && consent.marketing ? 'checked' : ''}></label><button class="btn" id="p-save" style="width:100%;margin-top:6px">Save</button>`
+    };
+    function open(k) { const p = PAGES[k]; mb.innerHTML = typeof p === 'function' ? p() : p; modal.classList.add('on'); const s = document.getElementById('p-save'); if (s) s.onclick = () => { setConsent({ analytics: document.getElementById('p-a').checked, marketing: document.getElementById('p-m').checked }); modal.classList.remove('on'); }; }
+    document.querySelectorAll('[data-modal]').forEach((b) => b.addEventListener('click', () => open(b.dataset.modal)));
+    document.getElementById('modal-x').onclick = () => modal.classList.remove('on');
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('on'); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('on'); });
+
+    /* monogram: draw-in, then layered depth */
+    const mono = document.getElementById('mono'), face = mono.querySelector('.face');
+    face.querySelectorAll('.mp').forEach((p, i) => { let L = 1200; try { L = Math.ceil(p.getTotalLength()); } catch (e) {} p.style.setProperty('--len', L); p.style.setProperty('--d', i * 0.4 + 's'); });
+    const NS = 'http://www.w3.org/2000/svg', paths = [...face.querySelectorAll('.mp')].map((p) => p.getAttribute('d')), DEPTH = 14;
+    for (let i = DEPTH; i >= 1; i--) {
+      const t = (i - 1) / (DEPTH - 1), v = Math.round(46 - 38 * t);
+      const col = i === 1 ? '#8B5636' : `rgb(${v},${Math.round(v * 0.95)},${Math.round(v * 0.92)})`;
+      const l = document.createElementNS(NS, 'svg'); l.setAttribute('viewBox', '140 296 290 206'); l.setAttribute('class', 'layer' + (i === DEPTH ? ' last' : ''));
+      l.innerHTML = paths.map((d) => `<path fill="${col}" d="${d}"/>`).join(''); l.style.transform = `translateZ(${-i * 1.9}px)`;
+      mono.insertBefore(l, face);
     }
-    document.querySelectorAll('[data-signup]').forEach(form=>form.addEventListener('submit',async e=>{
-      e.preventDefault(); const input=form.querySelector('input[type=email]'),button=form.querySelector('button'),note=form.parentElement.querySelector('[data-form-note]')||document.querySelector('[data-form-note]'); const email=input.value.trim();
-      if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)){note.textContent='Please enter a valid email address.';return}
-      button.disabled=true;button.textContent='Submitting…';note.textContent='Submitting your request securely…';
-      try{await subscribe(email);note.textContent='You’re on the list. Watch your inbox for a confirmation.';form.reset();button.textContent='Request received';}
-      catch(err){note.textContent=err.message;button.disabled=false;button.textContent='Request early access →';}
-    }));
+    requestAnimationFrame(() => requestAnimationFrame(() => mono.classList.add('on')));
+
+    /* card tilt */
+    const card = document.getElementById('card');
+    if (fine && !reduce) { card.addEventListener('pointermove', (e) => { const r = card.getBoundingClientRect(); card.style.transform = `rotateX(${(0.5 - (e.clientY - r.top) / r.height) * 10}deg) rotateY(${((e.clientX - r.left) / r.width - 0.5) * 12}deg)`; }); card.addEventListener('pointerleave', () => { card.style.transform = ''; }); }
+
+    /* Lenis + subtle motion loop */
+    addEventListener('DOMContentLoaded', () => {
+      let lenis = null;
+      if (!reduce && window.Lenis) {
+        lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+        document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -80, duration: 1.4 }); } }));
+      }
+      const portrait = document.getElementById('portrait');
+      let px = 0, py = 0, rx = 0, ry = 0;
+      if (fine) addEventListener('pointermove', (e) => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+      function frame(time) {
+        if (lenis) lenis.raf(time);
+        if (!reduce) {
+          const t = time / 1000, vh = innerHeight;
+          if (scrollY < vh * 1.2) { const tx = -10 * Math.sin(t * 0.35) + px * 14, ty = 5 * Math.cos(t * 0.3) - py * 9; ry += (tx - ry) * 0.05; rx += (ty - rx) * 0.05; mono.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`; }
+          if (portrait) { const r = portrait.parentElement.parentElement.getBoundingClientRect(); const k = (r.top + r.height / 2 - vh / 2) / vh; portrait.style.transform = `translate3d(0, ${(k * 36).toFixed(1)}px, 0)`; }
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  })();
   </script>
 </body>
 </html>

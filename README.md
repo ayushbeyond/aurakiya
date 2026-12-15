@@ -2,6 +2,10 @@
 
 Pre-launch page for AURAKIYA, premium men’s skincare. Static site (no build step), hosted on GitHub Pages.
 
+- **v1** (ember, bold) → `/` → https://ayushbeyond.github.io/aurakiya/
+- **v2** (minimal, copper & ivory, consent-first) → `/v2/` → https://ayushbeyond.github.io/aurakiya/v2/
+  Config for v2 lives in `CONFIG` at the bottom of `v2/index.html`.
+
 ## Go-live checklist
 All switches live in `AURAKIYA_CONFIG` near the bottom of `index.html`. Anything left blank stays off.
 
