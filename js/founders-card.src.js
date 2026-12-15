@@ -23,10 +23,12 @@ const P = {
 // Finishes. ember = backlit orange (V1). copper = muted brushed copper (V2).
 const FINISHES = {
   ember:  { base: '#E2632A', edge: '#FF9A62', etch: 'dark',  metalness: 0.55, roughness: 0.42, clearcoat: 0.55, glow: '#FF6D29', tone: 1.0, env: 1.25 },
+  bronze: { base: '#5E4630', edge: '#9C7B55', etch: 'bone', metalness: 0.82, roughness: 0.58, clearcoat: 0.0, glow: '#8C6A45', tone: 1.18, env: 1.7, patina: true },
   copper: { base: '#C08458', edge: '#E3B48E', etch: 'light', metalness: 0.9, roughness: 0.3, clearcoat: 0.12, glow: '#D8A27A', tone: 1.22, env: 2.1 }
 };
 const ETCH = {
   light: { ink: '#F4ECE2', soft: 'rgba(244,236,226,0.62)', faint: 'rgba(244,236,226,0.38)', rough: '#DADADA', bump: '#9A9A9A', dot: 'rgba(10,8,6,0.62)' },
+  bone:  { ink: '#E7E1D8', soft: 'rgba(231,225,216,0.66)', faint: 'rgba(231,225,216,0.40)', rough: '#E2E2E2', bump: '#9C9C9C', dot: 'rgba(8,6,4,0.55)' },
   dark:  { ink: '#2A0E04', soft: 'rgba(42,14,4,0.72)',     faint: 'rgba(42,14,4,0.46)',     rough: '#C8C8C8', bump: '#6A6A6A', dot: 'rgba(40,10,0,0.42)' }
 };
 const DISPLAY = "'Archivo', 'Helvetica Neue', Arial, sans-serif";
@@ -73,7 +75,7 @@ function mark(ctx, x, y, width, col) {
   ctx.fill(new Path2D(P.outerA)); ctx.fill(new Path2D(P.ridge)); ctx.restore();
 }
 
-function faceTextures(side, fin, status, base, W, H, aniso) {
+function faceTextures(side, fin, status, base, W, H, aniso, member) {
   const f = FINISHES[fin], e = ETCH[f.etch];
   const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
   const cc = mk(), rc = mk(), bc = mk(), c = cc.getContext('2d'), r = rc.getContext('2d'), b = bc.getContext('2d');
@@ -83,11 +85,40 @@ function faceTextures(side, fin, status, base, W, H, aniso) {
   const g = c.createLinearGradient(0, 0, W, H);
   g.addColorStop(0, 'rgba(255,248,240,0.14)'); g.addColorStop(0.55, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.22)');
   c.fillStyle = g; c.fillRect(0, 0, W, H);
+  if (f.patina) { // aged bronze: soft dark patina clouds + worn highlights
+    for (let i = 0; i < 46; i++) {
+      const x = Math.random() * W, y = Math.random() * H, rad = (40 + Math.random() * 180) * (W / 2048);
+      const pg = c.createRadialGradient(x, y, 0, x, y, rad);
+      const dark = Math.random() < 0.65;
+      pg.addColorStop(0, dark ? 'rgba(18,14,10,0.08)' : 'rgba(196,160,118,0.05)'); pg.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = pg; c.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+    }
+  }
   const k = W / 2048, pad = 136 * k;
 
   const draw = (ctx, ink, soft, faint, pass) => {
     ctx.textBaseline = 'middle';
-    if (side === 'front') {
+    if (side === 'front' && member) {
+      // Personalised founder card: AURAKIYA / FOUNDERS' CLUB / NAME / MEMBER Nº / EDITION 001
+      const px0 = W * 0.74, step = 38 * k, rad = 8 * k;
+      for (let y = 70 * k; y < H - 60 * k; y += step) for (let x = px0; x < W - 54 * k; x += step) {
+        ctx.globalAlpha = 0.25 + 0.75 * Math.min(1, (x - px0) / (W * 0.08));
+        ctx.fillStyle = pass === 'color' ? e.dot : pass === 'rough' ? '#F0F0F0' : '#2A2A2A';
+        ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      wordmark(ctx, pad, 120 * k, 430 * k, ink);
+      setFont(ctx, 600, 30 * k); ctx.fillStyle = faint; tracked(ctx, 'FOUNDERS’ CLUB', pad, 300 * k, 9 * k);
+      // name, shrunk to fit the free width
+      const name = (member.name || 'FOUNDING MEMBER').toUpperCase(), maxW = px0 - pad - 60 * k;
+      let size = 118 * k; setFont(ctx, 700, size);
+      while (size > 52 * k && tracked({ measureText: (t) => ctx.measureText(t), fillText() {} }, name, 0, 0, -1 * k) > maxW) { size -= 4 * k; setFont(ctx, 700, size); }
+      ctx.fillStyle = ink; tracked(ctx, name, pad, H * 0.52, -1 * k);
+      setFont(ctx, 300, 66 * k); ctx.fillStyle = soft;
+      tracked(ctx, `MEMBER Nº ${member.number || '————'}`, pad, H * 0.52 + 118 * k, 3 * k);
+      setFont(ctx, 600, 32 * k); ctx.fillStyle = soft; const sw = tracked(ctx, 'EDITION 001', pad, H - 128 * k, 8 * k);
+      ctx.fillStyle = faint; tracked(ctx, '·  ' + status.toUpperCase(), pad + sw + 30 * k, H - 128 * k, 8 * k);
+    } else if (side === 'front') {
       // Perforated panel (FoundersCard): right third, dot grid that fades in toward the type
       const px0 = W * 0.665, step = 38 * k, rad = 9.5 * k;
       for (let y = 70 * k; y < H - 60 * k; y += step) {
@@ -141,9 +172,10 @@ function roundedRect(w, h, rad) {
 export async function mountFoundersCard(container, opts = {}) {
   const fin = FINISHES[opts.finish] ? opts.finish : 'copper';
   let status = opts.status || 'Awaiting entry';
+  let member = opts.member ? { ...opts.member } : null;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = matchMedia('(max-width: 768px)').matches;
-  try { await Promise.all(['700 150px Archivo', '300 150px Archivo', '600 34px Archivo', '500 28px Archivo'].map((f) => document.fonts.load(f))); } catch (e) {}
+  try { await Promise.all(['700 150px Archivo', '300 150px Archivo', '600 34px Archivo', '500 28px Archivo', '300 66px Archivo'].map((f) => document.fonts.load(f))); } catch (e) {}
 
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!opts.preserve });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 2));
@@ -190,7 +222,7 @@ export async function mountFoundersCard(container, opts = {}) {
   const dispose = (s) => s && Object.values(s).forEach((t) => t.dispose());
   function paint() {
     dispose(ft); dispose(bt);
-    ft = faceTextures('front', fin, status, base, TW, TH, aniso); bt = faceTextures('back', fin, status, base, TW, TH, aniso);
+    ft = faceTextures('front', fin, status, base, TW, TH, aniso, member); bt = faceTextures('back', fin, status, base, TW, TH, aniso, member);
     Object.assign(frontMat, ft); Object.assign(backMat, bt); frontMat.needsUpdate = backMat.needsUpdate = true;
   }
   paint();
@@ -260,6 +292,7 @@ export async function mountFoundersCard(container, opts = {}) {
 
   return {
     setStatus(text) { status = String(text || status); paint(); if (reduce) render(performance.now()); },
+    setMember(m) { member = { ...(member || {}), ...m }; if (m.status) status = m.status; paint(); if (reduce) render(performance.now()); },
     celebrate() { spin += Math.PI * 2; targetY = Math.round(targetY / (Math.PI * 2)) * Math.PI * 2; },
     flip() { targetY += Math.PI; },
     renderNow() { render(performance.now()); },
