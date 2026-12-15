@@ -4,7 +4,7 @@ This is a parallel V2 implementation. The existing `index.html` remains unchange
 
 ## Preview
 
-Open `v2.html` on the `v2/premium-refinement` branch, or deploy the branch as a Vercel/GitHub Pages preview. The page reuses the existing approved logo SVG geometry and image assets from `img/`.
+The V2 homepage now lives at `v2/index.html`, so the GitHub Pages URL is `/v2/` once this branch is merged/deployed. The standalone `v2.html` preview file is also retained. The page reuses the existing approved logo SVG geometry and image assets from `img/`.
 
 ## Direction
 
