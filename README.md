@@ -25,3 +25,7 @@ All switches live in `AURAKIYA_CONFIG` near the bottom of `index.html`. Anything
 
 ## Stack
 Tailwind (Play CDN), Lenis smooth scroll (`js/`, self-hosted), vanilla JS. No 3D library: the monogram depth is CSS 3D.
+
+## Founding member card (both versions)
+`js/founders-card.js` (built from `js/founders-card.src.js`, Three.js r170 tree-shaken, ~135 KB gzipped, loaded only when the Founders' Club section approaches). V1 uses the `ember` finish and V2 the `copper` finish. It reveals with a flip, tilts when the pointer is near, drags to turn, taps to flip, and spins once after a successful signup as its status changes to "On the list". The flat CSS card stays as the fallback (no WebGL, or before load). Rebuild after edits:
+`npm i three@0.170.0 esbuild && npx esbuild js/founders-card.src.js --bundle --minify --format=esm --outfile=js/founders-card.js`

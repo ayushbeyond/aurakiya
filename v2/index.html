@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter+Tight:wght@400;500&family=Montserrat:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Inter+Tight:wght@400;500&family=Montserrat:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../js/lenis.css" />
   <script src="../js/lenis.min.js" defer></script>
   <style>
@@ -169,7 +169,7 @@
     .priv .label { color: var(--cu); margin-bottom: 26px; display: block; }
     .priv h4 { font: 600 13px/1.35 var(--display); font-stretch: 112%; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-hi); margin-bottom: 8px; }
     .priv p { font-size: 14px; color: var(--muted); }
-    .card-stage { display: flex; justify-content: center; padding: 48px 20px; border: 1px solid var(--line); border-radius: 2px; background: var(--bg); perspective: 1100px; }
+    .card-stage { display: flex; justify-content: center; padding: 36px 12px 44px; border: 1px solid var(--line); border-radius: 2px; background: var(--bg); perspective: 1100px; }
     .card { width: 100%; max-width: 430px; aspect-ratio: 1.62 / 1; padding: 24px 26px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line-cu); border-radius: 10px;
       background: radial-gradient(circle at 86% 16%, rgba(184, 121, 80, 0.2), transparent 60%), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 3px), linear-gradient(135deg, #1D1B1A 0%, #111010 55%, #191513 100%);
       box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06); transition: transform 0.5s var(--ease); }
@@ -216,6 +216,13 @@
       .mono-3d .face .mp { stroke-dashoffset: 0; fill-opacity: 1; stroke-width: 0; }
       .mono-3d .layer, .mono-3d .gloss { opacity: 1; } .mono-3d .sheen { display: none; }
     }
+
+    /* 3D founding member card */
+    .fc3d { position: relative; width: 100%; max-width: 580px; aspect-ratio: 16 / 10.5; display: flex; align-items: center; justify-content: center; }
+    .fc3d .fc-fallback { transition: opacity 0.8s ease; }
+    .fc3d.is-3d .fc-fallback { opacity: 0; pointer-events: none; position: absolute; }
+    .fc3d .fc-hint { position: absolute; left: 0; right: 0; bottom: -6px; text-align: center; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); opacity: 0; transition: opacity 0.8s ease 1.6s; pointer-events: none; }
+    .fc3d.is-3d .fc-hint { opacity: 1; }
   </style>
   <script>document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'motion');</script>
 </head>
@@ -367,6 +374,8 @@
         </div>
 
         <div class="card-stage rv">
+          <div id="founders-card" class="fc3d" aria-label="AURAKIYA founding member card. Drag to turn, tap to flip.">
+            <div class="fc-fallback" style="width:100%;display:flex;justify-content:center">
           <div class="card" id="card">
             <div class="card-top">
               <span class="label cu">AURAKIYA Founders’ Club</span>
@@ -374,6 +383,9 @@
             </div>
             <div class="display card-title">Founding<br />member</div>
             <div class="card-foot label"><span class="cu" id="card-status">Awaiting entry</span><span class="muted">Edition 001</span></div>
+          </div>
+            </div>
+            <span class="fc-hint">Drag to turn · Tap to flip</span>
           </div>
         </div>
       </div>
@@ -513,6 +525,8 @@
           if (!(await deliver(email, form.dataset.form, id))) throw 0;
           if (!sent) { sent = true; trackLead(form.dataset.form, id); }
           document.getElementById('card-status').textContent = 'On the list';
+          window.__akCardStatus = 'On the list';
+          if (window.__foundersCard) { window.__foundersCard.setStatus('On the list'); window.__foundersCard.celebrate(); }
           document.querySelectorAll('[data-form]').forEach((f) => { f.style.display = 'none'; });
           document.querySelectorAll('[data-done]').forEach((d) => { d.innerHTML = `<p class="label">You’re on the list</p><p>Welcome to the beginning. A note is on its way to <strong>${email.replace(/[<>&"]/g, '')}</strong>.</p>`; d.classList.add('on'); });
         } catch (e) { msg.textContent = 'We couldn’t add you just yet. Please try again.'; msg.classList.add('on'); }
@@ -573,5 +587,19 @@
     });
   })();
   </script>
+<script type="module">
+  // Founding member card: 3D, lazy-loaded when its section approaches; the flat card stays as the fallback
+  const host = document.getElementById('founders-card');
+  if (host) {
+    const io = new IntersectionObserver(async (es) => {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      try {
+        const m = await import('../js/founders-card.js');
+        window.__foundersCard = await m.mountFoundersCard(host, { finish: 'copper', status: window.__akCardStatus || 'Awaiting entry' });
+      } catch (e) { /* keep flat card */ }
+    }, { rootMargin: '600px 0px' });
+    io.observe(host);
+  }
+</script>
 </body>
 </html>

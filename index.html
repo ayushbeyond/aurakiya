@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter+Tight:wght@400;500;600&family=Montserrat:wght@500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Inter+Tight:wght@400;500;600&family=Montserrat:wght@500;600&display=swap"
     rel="stylesheet"
   />
 
@@ -342,6 +342,13 @@
     input[type="email"] {
       font-size: 16px;
     }
+  
+    /* 3D founding member card */
+    .fc3d { position: relative; width: 100%; max-width: 580px; aspect-ratio: 16 / 10.5; display: flex; align-items: center; justify-content: center; }
+    .fc3d .fc-fallback { transition: opacity 0.8s ease; }
+    .fc3d.is-3d .fc-fallback { opacity: 0; pointer-events: none; position: absolute; }
+    .fc3d .fc-hint { position: absolute; left: 0; right: 0; bottom: -6px; text-align: center; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); opacity: 0; transition: opacity 0.8s ease 1.6s; pointer-events: none; }
+    .fc3d.is-3d .fc-hint { opacity: 1; }
   </style>
 </head>
 
@@ -595,6 +602,8 @@
 
             <!-- Founders' pass (tilts with the cursor) -->
             <div class="flex-1 rounded-3xl bg-charcoal/70 border border-white/[0.08] p-6 sm:p-8 flex items-center justify-center founders-pass-wrap">
+              <div id="founders-card" class="fc3d" aria-label="AURAKIYA founding member card. Drag to turn, tap to flip.">
+  <div class="fc-fallback w-full flex justify-center">
               <div id="founders-pass" class="founders-pass relative w-full max-w-[440px] aspect-[1.62/1] rounded-2xl p-6 sm:p-7 flex flex-col justify-between overflow-hidden">
                 <div class="founders-pass-glare"></div>
                 <div class="flex items-start justify-between relative z-10">
@@ -610,6 +619,9 @@
                   <div id="pass-member-state" class="text-[11px] font-mono uppercase tracking-[0.16em] text-ember">AWAITING ENTRY</div>
                   <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-white/70">EDITION 001</div>
                 </div>
+              </div>
+  </div>
+                <span class="fc-hint">Drag to turn · Tap to flip</span>
               </div>
             </div>
           </div>
@@ -946,6 +958,8 @@
     function renderConfirmedState(subscriber) {
       // Update Digital Pass
       document.getElementById('pass-member-state').textContent = 'ON THE LIST';
+      window.__akCardStatus = 'On the list';
+      if (window.__foundersCard) { window.__foundersCard.setStatus('On the list'); if (!subscriber.__restored) window.__foundersCard.celebrate(); }
 
       const html = `
         <div class="rounded-2xl bg-[#151214]/95 border border-ember/45 p-5 text-left shadow-xl">
@@ -1300,5 +1314,19 @@
       }
     });
   </script>
+<script type="module">
+  // Founding member card: 3D, lazy-loaded when its section approaches; the flat card stays as the fallback
+  const host = document.getElementById('founders-card');
+  if (host) {
+    const io = new IntersectionObserver(async (es) => {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      try {
+        const m = await import('./js/founders-card.js');
+        window.__foundersCard = await m.mountFoundersCard(host, { finish: 'ember', status: window.__akCardStatus || 'Awaiting entry' });
+      } catch (e) { /* keep flat card */ }
+    }, { rootMargin: '600px 0px' });
+    io.observe(host);
+  }
+</script>
 </body>
 </html>
