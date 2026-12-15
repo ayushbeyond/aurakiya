@@ -1,0 +1,23 @@
+# AURAKIYA® — Coming Soon
+
+Pre-launch page for AURAKIYA, premium men’s skincare. Static site (no build step), hosted on GitHub Pages.
+
+## Go-live checklist
+All switches live in `AURAKIYA_CONFIG` near the bottom of `index.html`. Anything left blank stays off.
+
+| What | Field | Notes |
+|---|---|---|
+| Klaviyo list | `klaviyoPublicApiKey`, `klaviyoListId` | Signups join the Founders’ Club list and trigger the welcome flow (`email/welcome.html`). |
+| Fallback | `fallbackEmailEndpoint` | Until Klaviyo is set, signups are emailed to **admin@aurakiya.com** via FormSubmit. The first signup sends a one-time activation email there: click it. |
+| GA4 | `ga4MeasurementId` | `generate_lead` fires after a successful signup. |
+| Meta Pixel | `metaPixelId` | `Lead` fires after a successful signup, with an event ID for CAPI de-duplication. |
+
+## Before launch
+- [ ] Add the verified Instagram / TikTok / X / YouTube URLs in the footer (they show greyed out until then).
+- [ ] Have the Privacy Policy and Terms modals reviewed.
+- [ ] Decide cookie consent: tracking is currently on by default (fine for a US-first launch; UK/EU visitors need opt-in).
+- [ ] Approve the founding-gift terms.
+- [ ] Product imagery is blurred on purpose (`img/teaser-*`, `img/gift-blur.*`). Swap in final shots only at reveal.
+
+## Stack
+Tailwind (Play CDN), Lenis smooth scroll (`js/`, self-hosted), vanilla JS. No 3D library: the monogram depth is CSS 3D.
