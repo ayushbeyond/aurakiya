@@ -1,4 +1,4 @@
-// AURAKIYA® Founding Member Card — reusable 3D card (built from Ayush's brushed-copper card studio).
+// AURAKIYA Founding Member Card — reusable 3D card (built from Ayush's brushed-copper card studio).
 // Build:  npx esbuild js/founders-card.src.js --bundle --minify --format=esm --outfile=js/founders-card.js
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Shape, ExtrudeGeometry, ShapeGeometry,
@@ -24,14 +24,16 @@ const P = {
 const FINISHES = {
   ember:  { base: '#E2632A', edge: '#FF9A62', etch: 'dark',  metalness: 0.55, roughness: 0.42, clearcoat: 0.55, glow: '#FF6D29', tone: 1.0, env: 1.25 },
   bronze: { base: '#4A3828', edge: '#7E6449', etch: 'bone', metalness: 0.8, roughness: 0.62, clearcoat: 0.0, glow: '#6B513A', tone: 1.16, env: 1.6, patina: true },
+  aged:   { base: '#6A3A1E', edge: '#9C5A2E', etch: 'bone', metalness: 0.74, roughness: 0.5, clearcoat: 0.0, glow: '#B56129', tone: 1.14, env: 1.65, patina: true },
   copper: { base: '#C08458', edge: '#E3B48E', etch: 'light', metalness: 0.9, roughness: 0.3, clearcoat: 0.12, glow: '#D8A27A', tone: 1.22, env: 2.1 }
 };
 const ETCH = {
   light: { ink: '#F4ECE2', soft: 'rgba(244,236,226,0.62)', faint: 'rgba(244,236,226,0.38)', rough: '#DADADA', bump: '#9A9A9A', dot: 'rgba(10,8,6,0.62)' },
-  bone:  { ink: '#E7E1D8', soft: 'rgba(231,225,216,0.66)', faint: 'rgba(231,225,216,0.40)', rough: '#E2E2E2', bump: '#9C9C9C', dot: 'rgba(8,6,4,0.55)' },
+  bone:  { ink: '#E6D8C0', soft: 'rgba(230,216,192,0.7)', faint: 'rgba(230,216,192,0.44)', rough: '#E2E2E2', bump: '#9C9C9C', dot: 'rgba(8,6,4,0.55)' },
   dark:  { ink: '#2A0E04', soft: 'rgba(42,14,4,0.72)',     faint: 'rgba(42,14,4,0.46)',     rough: '#C8C8C8', bump: '#6A6A6A', dot: 'rgba(40,10,0,0.42)' }
 };
-const DISPLAY = "'Archivo', 'Helvetica Neue', Arial, sans-serif";
+let DISPLAY = "'Archivo', 'Helvetica Neue', Arial, sans-serif";
+let EXPANDED = true, BOLD = 700, LIGHT = 300, SHOW_REG = true;
 
 function brushed(w, h) {
   const mk = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -59,14 +61,14 @@ function tracked(ctx, text, x, y, track, align = 'left') {
 }
 function setFont(ctx, weight, size) {
   ctx.font = `${weight} ${size}px ${DISPLAY}`;
-  if ('fontStretch' in ctx) ctx.fontStretch = 'expanded';
+  if ('fontStretch' in ctx) ctx.fontStretch = EXPANDED ? 'expanded' : 'normal';
 }
 function wordmark(ctx, x, y, width, col) {
   const s = width / (1480 - 152);
   ctx.save(); ctx.translate(x - 152 * s, y - 306 * s); ctx.scale(s, s); ctx.fillStyle = col; ctx.strokeStyle = col;
   ['outerA', 'ridge', 'U', 'RBar', 'K', 'I', 'Y'].forEach((k) => ctx.fill(new Path2D(P[k])));
-  ['R', 'A2', 'A3', 'regR'].forEach((k) => ctx.fill(new Path2D(P[k]), 'evenodd'));
-  ctx.lineWidth = 4.2; ctx.beginPath(); ctx.arc(1455, 358, 22.5, 0, Math.PI * 2); ctx.stroke();
+  ['R', 'A2', 'A3'].forEach((k) => ctx.fill(new Path2D(P[k]), 'evenodd'));
+  if (SHOW_REG) { ctx.fill(new Path2D(P.regR), 'evenodd'); ctx.lineWidth = 4.2; ctx.beginPath(); ctx.arc(1455, 358, 22.5, 0, Math.PI * 2); ctx.stroke(); }
   ctx.restore();
 }
 function mark(ctx, x, y, width, col) {
@@ -111,10 +113,10 @@ function faceTextures(side, fin, status, base, W, H, aniso, member) {
       setFont(ctx, 600, 30 * k); ctx.fillStyle = faint; tracked(ctx, 'FOUNDERS’ CLUB', pad, 300 * k, 9 * k);
       // name, shrunk to fit the free width
       const name = (member.name || 'FOUNDING MEMBER').toUpperCase(), maxW = px0 - pad - 60 * k;
-      let size = 118 * k; setFont(ctx, 700, size);
-      while (size > 52 * k && tracked({ measureText: (t) => ctx.measureText(t), fillText() {} }, name, 0, 0, -1 * k) > maxW) { size -= 4 * k; setFont(ctx, 700, size); }
+      let size = 118 * k; setFont(ctx, BOLD, size);
+      while (size > 52 * k && tracked({ measureText: (t) => ctx.measureText(t), fillText() {} }, name, 0, 0, -1 * k) > maxW) { size -= 4 * k; setFont(ctx, BOLD, size); }
       ctx.fillStyle = ink; tracked(ctx, name, pad, H * 0.52, -1 * k);
-      setFont(ctx, 300, 66 * k); ctx.fillStyle = soft;
+      setFont(ctx, LIGHT, 66 * k); ctx.fillStyle = soft;
       tracked(ctx, `MEMBER Nº ${member.number || '————'}`, pad, H * 0.52 + 118 * k, 3 * k);
       setFont(ctx, 600, 32 * k); ctx.fillStyle = soft; const sw = tracked(ctx, 'EDITION 001', pad, H - 128 * k, 8 * k);
       ctx.fillStyle = faint; tracked(ctx, '·  ' + status.toUpperCase(), pad + sw + 30 * k, H - 128 * k, 8 * k);
@@ -132,8 +134,8 @@ function faceTextures(side, fin, status, base, W, H, aniso, member) {
       ctx.globalAlpha = 1;
       wordmark(ctx, pad, 120 * k, 430 * k, ink);
       // FOUNDING (bold) / MEMBER (light) — FoundersCard + Pocket stacking
-      setFont(ctx, 700, 150 * k); ctx.fillStyle = ink; tracked(ctx, 'FOUNDING', pad, H * 0.53, -2 * k);
-      setFont(ctx, 300, 150 * k); ctx.fillStyle = ink; tracked(ctx, 'MEMBER', pad, H * 0.53 + 150 * k, -2 * k);
+      setFont(ctx, BOLD, 150 * k); ctx.fillStyle = ink; tracked(ctx, 'FOUNDING', pad, H * 0.53, -2 * k);
+      setFont(ctx, LIGHT, 150 * k); ctx.fillStyle = ink; tracked(ctx, 'MEMBER', pad, H * 0.53 + 150 * k, -2 * k);
       // bottom line: live status · edition
       setFont(ctx, 600, 34 * k); ctx.fillStyle = soft;
       const sw = tracked(ctx, status.toUpperCase(), pad, H - 128 * k, 7 * k);
@@ -145,12 +147,12 @@ function faceTextures(side, fin, status, base, W, H, aniso, member) {
       ctx.fillStyle = pass === 'color' ? '#121010' : pass === 'rough' ? '#B4B4B4' : '#7A7A7A';
       ctx.fillRect(0, 180 * k, W, 220 * k);
       // big thin brand line (Pocket "Community")
-      setFont(ctx, 300, 112 * k); ctx.fillStyle = soft; tracked(ctx, 'STRENGTH', pad, 560 * k, -1 * k);
-      setFont(ctx, 700, 112 * k); ctx.fillStyle = ink; tracked(ctx, 'DESERVES CARE.', pad, 690 * k, -1 * k);
+      setFont(ctx, LIGHT, 112 * k); ctx.fillStyle = soft; tracked(ctx, 'STRENGTH', pad, 560 * k, -1 * k);
+      setFont(ctx, BOLD, 112 * k); ctx.fillStyle = ink; tracked(ctx, 'DESERVES CARE.', pad, 690 * k, -1 * k);
       setFont(ctx, 500, 28 * k); ctx.fillStyle = faint;
       tracked(ctx, 'This card recognises a founding member of AURAKIYA.', pad, H - 150 * k, 2 * k);
       mark(ctx, W - pad - 150 * k, H - 300 * k, 150 * k, ink);
-      setFont(ctx, 700, 30 * k); ctx.fillStyle = ink;
+      setFont(ctx, BOLD, 30 * k); ctx.fillStyle = ink;
       tracked(ctx, 'MEMBER', W - pad, H - 150 * k, 4 * k, 'right'); tracked(ctx, 'CARD', W - pad, H - 112 * k, 4 * k, 'right');
     }
   };
@@ -159,6 +161,34 @@ function faceTextures(side, fin, status, base, W, H, aniso, member) {
   draw(b, e.bump, e.bump, e.bump, 'bump');
   const t = (cv, srgb) => { const x = new CanvasTexture(cv); if (srgb) x.colorSpace = SRGBColorSpace; x.anisotropy = aniso; return x; };
   return { map: t(cc, true), roughnessMap: t(rc), bumpMap: t(bc) };
+}
+
+function applyType(opts) {
+  if (opts.font === 'montserrat') { DISPLAY = "'Montserrat', 'Helvetica Neue', Arial, sans-serif"; EXPANDED = false; BOLD = 800; LIGHT = 400; }
+  if (opts.reg === false) SHOW_REG = false;
+}
+async function loadFonts() {
+  const fam = DISPLAY.split(',')[0].replace(/'/g, '');
+  try { await Promise.all([`${BOLD} 150px ${fam}`, `${LIGHT} 150px ${fam}`, `600 34px ${fam}`, `500 28px ${fam}`].map((f) => document.fonts.load(f))); } catch (e) {}
+}
+
+// Flat, high-res PNG of the personalised card front (for "Save your card" and sharing).
+export async function renderCardImage(member, opts = {}) {
+  applyType(opts); await loadFonts();
+  const fin = FINISHES[opts.finish] ? opts.finish : 'aged';
+  const TW = 2048, TH = Math.round(2048 / 1.586);
+  const base = brushed(TW, TH / 2 | 0);
+  const tex = faceTextures('front', fin, member.status || 'Founding member', base, TW, TH, 1, member);
+  const out = document.createElement('canvas'); out.width = TW; out.height = TH;
+  const c = out.getContext('2d'), rad = 0.04 * TW;
+  c.beginPath(); c.roundRect(0, 0, TW, TH, rad); c.clip();
+  c.drawImage(tex.map.image, 0, 0);
+  c.globalCompositeOperation = 'soft-light'; c.globalAlpha = 0.55; c.drawImage(base.rc, 0, 0, TW, TH);
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  const g = c.createLinearGradient(0, 0, TW, TH); g.addColorStop(0, 'rgba(255,240,220,0.10)'); g.addColorStop(0.5, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.25)');
+  c.fillStyle = g; c.fillRect(0, 0, TW, TH);
+  [tex.map, tex.roughnessMap, tex.bumpMap].forEach((t) => t.dispose());
+  return out.toDataURL('image/png');
 }
 
 function roundedRect(w, h, rad) {
@@ -171,11 +201,12 @@ function roundedRect(w, h, rad) {
 
 export async function mountFoundersCard(container, opts = {}) {
   const fin = FINISHES[opts.finish] ? opts.finish : 'copper';
+  applyType(opts);
   let status = opts.status || 'Awaiting entry';
   let member = opts.member ? { ...opts.member } : null;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = matchMedia('(max-width: 768px)').matches;
-  try { await Promise.all(['700 150px Archivo', '300 150px Archivo', '600 34px Archivo', '500 28px Archivo', '300 66px Archivo'].map((f) => document.fonts.load(f))); } catch (e) {}
+  await loadFonts();
 
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!opts.preserve });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 2));

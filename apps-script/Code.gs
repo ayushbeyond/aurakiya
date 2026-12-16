@@ -11,9 +11,18 @@
  * 4. Deploy → New deployment → Web app → Execute as: Me · Who has access: Anyone → Deploy.
  * 5. Copy the web app URL into CONFIG.sheetEndpoint in v3/index.html.
  * Reserve Nº 0001 for Daud by signing him up first.
+ * FOUNDING_LIMIT is a real cap: past it, signups go to a Waitlist sheet with no number.
  */
+const FOUNDING_LIMIT = 500; // keep in step with CONFIG.foundingLimit on the page
 const SHEET = 'Founders';
-const HEAD = ['Member No', 'First name', 'Email', 'Signed up (UTC)', 'Source', 'Landing page', 'Referrer', 'UTM source', 'UTM medium', 'UTM campaign', 'Klaviyo'];
+const HEAD = ['Member No', 'First name', 'Email', 'Signed up (UTC)', 'Source', 'Landing page', 'Referrer', 'UTM source', 'UTM medium', 'UTM campaign', 'Klaviyo', 'Referred by (Nº)'];
+
+// GET ?count=1 → how many founding places are taken (for the live 'remaining' line)
+function doGet() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET);
+  const count = sh && sh.getLastRow() > 1 ? sh.getLastRow() - 1 : 0;
+  return out({ ok: true, count: count, limit: FOUNDING_LIMIT });
+}
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -33,12 +42,19 @@ function doPost(e) {
     const found = rows.find((r) => String(r[2]).toLowerCase() === email);
     if (found) return out({ ok: true, member_no: pad(found[0]), name: found[1], existing: true });
 
+    const p0 = d.properties || {};
+    if (rows.length >= FOUNDING_LIMIT) {
+      const wl = ss.getSheetByName('Waitlist') || ss.insertSheet('Waitlist');
+      if (wl.getLastRow() === 0) wl.appendRow(['First name', 'Email', 'Joined (UTC)', 'Referred by (Nº)']);
+      wl.appendRow([String(d.first_name || '').trim().slice(0, 40), email, new Date().toISOString(), p0.ref || '']);
+      return out({ ok: true, waitlist: true });
+    }
     const no = rows.length + 1;
     const name = String(d.first_name || '').trim().slice(0, 40);
     const p = d.properties || {};
     let klaviyo = '';
     try { klaviyo = toKlaviyo(email, name, no, p) || ''; } catch (err) { klaviyo = 'error'; }
-    sh.appendRow([no, name, email, new Date().toISOString(), p.signup_source || '', p.landing_page || '', p.referrer || '', p.utm_source || '', p.utm_medium || '', p.utm_campaign || '', klaviyo]);
+    sh.appendRow([no, name, email, new Date().toISOString(), p.signup_source || '', p.landing_page || '', p.referrer || '', p.utm_source || '', p.utm_medium || '', p.utm_campaign || '', klaviyo, p.ref || '']);
     return out({ ok: true, member_no: pad(no), name: name });
   } catch (err) {
     return out({ ok: false, error: 'server' });
