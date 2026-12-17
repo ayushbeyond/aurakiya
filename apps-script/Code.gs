@@ -11,9 +11,8 @@
  * 4. Deploy → New deployment → Web app → Execute as: Me · Who has access: Anyone → Deploy.
  * 5. Copy the web app URL into CONFIG.sheetEndpoint in v3/index.html.
  * Reserve Nº 0001 for Daud by signing him up first.
- * FOUNDING_LIMIT is a real cap: past it, signups go to a Waitlist sheet with no number.
+ * Membership is open to everyone (no cap). Founding gifts are limited by orders at launch, not here.
  */
-const FOUNDING_LIMIT = 500; // keep in step with CONFIG.foundingLimit on the page
 const SHEET = 'Founders';
 const HEAD = ['Member No', 'First name', 'Email', 'Signed up (UTC)', 'Source', 'Landing page', 'Referrer', 'UTM source', 'UTM medium', 'UTM campaign', 'Klaviyo', 'Referred by (Nº)'];
 
@@ -21,7 +20,7 @@ const HEAD = ['Member No', 'First name', 'Email', 'Signed up (UTC)', 'Source', '
 function doGet() {
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET);
   const count = sh && sh.getLastRow() > 1 ? sh.getLastRow() - 1 : 0;
-  return out({ ok: true, count: count, limit: FOUNDING_LIMIT });
+  return out({ ok: true, count: count });
 }
 
 function doPost(e) {
@@ -43,12 +42,6 @@ function doPost(e) {
     if (found) return out({ ok: true, member_no: pad(found[0]), name: found[1], existing: true });
 
     const p0 = d.properties || {};
-    if (rows.length >= FOUNDING_LIMIT) {
-      const wl = ss.getSheetByName('Waitlist') || ss.insertSheet('Waitlist');
-      if (wl.getLastRow() === 0) wl.appendRow(['First name', 'Email', 'Joined (UTC)', 'Referred by (Nº)']);
-      wl.appendRow([String(d.first_name || '').trim().slice(0, 40), email, new Date().toISOString(), p0.ref || '']);
-      return out({ ok: true, waitlist: true });
-    }
     const no = rows.length + 1;
     const name = String(d.first_name || '').trim().slice(0, 40);
     const p = d.properties || {};

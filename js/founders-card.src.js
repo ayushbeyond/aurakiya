@@ -24,7 +24,7 @@ const P = {
 const FINISHES = {
   ember:  { base: '#E2632A', edge: '#FF9A62', etch: 'dark',  metalness: 0.55, roughness: 0.42, clearcoat: 0.55, glow: '#FF6D29', tone: 1.0, env: 1.25 },
   bronze: { base: '#4A3828', edge: '#7E6449', etch: 'bone', metalness: 0.8, roughness: 0.62, clearcoat: 0.0, glow: '#6B513A', tone: 1.16, env: 1.6, patina: true },
-  aged:   { base: '#6A3A1E', edge: '#9C5A2E', etch: 'bone', metalness: 0.74, roughness: 0.5, clearcoat: 0.0, glow: '#B56129', tone: 1.14, env: 1.65, patina: true },
+  aged:   { base: '#583320', edge: '#8A5634', etch: 'bone', metalness: 0.74, roughness: 0.52, clearcoat: 0.0, glow: '#8A4E2B', tone: 1.14, env: 1.65, patina: true },
   copper: { base: '#C08458', edge: '#E3B48E', etch: 'light', metalness: 0.9, roughness: 0.3, clearcoat: 0.12, glow: '#D8A27A', tone: 1.22, env: 2.1 }
 };
 const ETCH = {

@@ -22,8 +22,8 @@
     :root {
       --bg: #141311; --bg-2: #1A1816; --char: #1D1B18; --graph: #26231F;
       --bone: #E6D8C0; --bone-hi: #EDE3CF; --muted: #BDB2A3; --dim: #8C8276;
-      --bz: #B56129; --bz-hi: #C46D32; --bz-lo: #8E4A1E;
-      --line: rgba(230, 216, 192, 0.09); --line-bz: rgba(181, 97, 41, 0.42);
+      --bz: #8A4E2B; --bz-hi: #B07A52; --bz-lo: #5E3420;
+      --line: rgba(230, 216, 192, 0.09); --line-bz: rgba(176, 122, 82, 0.38);
       --display: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; --body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
       --ease: cubic-bezier(0.16, 1, 0.3, 1); --slow: cubic-bezier(0.22, 0.61, 0.36, 1); --max: 1280px;
     }
@@ -68,13 +68,13 @@
     @media (max-width: 619px) { .hdr .wrap { height: 58px; } .hdr .logo svg { height: 20px; } .hdr .btn-line { min-height: 34px; padding: 0 11px; font-size: 9px; letter-spacing: 0.1em; } }
     .btn-line { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 18px; border: 1px solid var(--line-bz); background: transparent; cursor: pointer;
       font: 600 10.5px var(--display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--bone); transition: background 0.4s, color 0.4s, border-color 0.4s; }
-    .btn-line:hover { background: var(--bz-hi); border-color: var(--bz-hi); color: #141311; }
+    .btn-line:hover { background: var(--bz); border-color: var(--bz); color: var(--bone-hi); }
 
     /* buttons + form (matte copper) */
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 54px; padding: 0 26px; border: 0; cursor: pointer; white-space: nowrap;
-      font: 700 11px var(--display); letter-spacing: 0.18em; text-transform: uppercase; color: #141311; background: var(--bz-hi);
+      font: 700 11px var(--display); letter-spacing: 0.18em; text-transform: uppercase; color: var(--bone-hi); background: var(--bz);
       transition: background 0.4s, translate 0.4s var(--ease); }
-    .btn:hover { background: #D27A3E; }
+    .btn:hover { background: #9A5A33; }
     .btn:disabled { opacity: 0.6; cursor: wait; }
     .form { width: 100%; max-width: 660px; }
     .fields { display: grid; grid-template-columns: 1fr; gap: 8px; }
@@ -101,13 +101,21 @@
       linear-gradient(0deg, rgba(20,19,17,1) 0%, rgba(20,19,17,0) 34%),
       linear-gradient(180deg, rgba(20,19,17,0.7) 0%, rgba(20,19,17,0) 20%); }
     .hero .rake { position: absolute; inset: -20% -40%; z-index: 2; pointer-events: none; mix-blend-mode: soft-light;
-      background: linear-gradient(110deg, transparent 42%, rgba(196, 109, 50, 0.10) 50%, transparent 58%); animation: rake 14s var(--slow) infinite alternate; }
+      background: linear-gradient(110deg, transparent 42%, rgba(176, 122, 82, 0.10) 50%, transparent 58%); animation: rake 14s var(--slow) infinite alternate; }
     @keyframes rake { from { transform: translateX(-18%); } to { transform: translateX(18%); } }
     .hero-in { position: relative; z-index: 3; width: 100%; padding-top: 116px; padding-bottom: 44px; }
     .hero .func { margin: -18px 0 26px; color: var(--bz-hi); }
     .club-open { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--bone); }
-    .club-open i { width: 6px; height: 6px; border-radius: 50%; background: var(--bz-hi); box-shadow: 0 0 0 4px rgba(181,97,41,0.18); animation: pulse 2.8s var(--slow) infinite; }
-    @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(181,97,41,0); } }
+    .club-open i { width: 6px; height: 6px; border-radius: 50%; background: var(--bz-hi); box-shadow: 0 0 0 4px rgba(176,122,82,0.18); animation: pulse 2.8s var(--slow) infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(176,122,82,0); } }
+    .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 660px; }
+    .tier { padding: 14px 16px; border: 1px solid var(--line-bz); background: rgba(20, 19, 17, 0.72); }
+    .tier .t-k { font: 600 10px/1.3 var(--display); letter-spacing: 0.22em; text-transform: uppercase; color: var(--bz-hi); }
+    .tier .t-v { margin-top: 6px; font: 700 13.5px/1.3 var(--display); letter-spacing: 0.02em; text-transform: uppercase; color: var(--bone-hi); }
+    .tier .t-val { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+    .tier .t-val.set { color: var(--bone); }
+    .t-note { max-width: 660px; margin: 10px 0 18px; font-size: 12.5px; color: var(--muted); }
+    @media (max-width: 619px) { .tier { padding: 10px 12px; } .tier .t-v { font-size: 12px; } .tier .t-val { font-size: 11.5px; } .t-note { font-size: 11.5px; margin-bottom: 14px; } }
     .perks { list-style: none; display: grid; grid-template-columns: 1fr; gap: 0; max-width: 660px; margin-bottom: 18px; border-top: 1px solid var(--line); }
     .perks li { display: flex; gap: 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); font: 600 11.5px/1.35 var(--display); letter-spacing: 0.07em; text-transform: uppercase; color: var(--bone); }
     .perks li b { font-weight: 600; color: var(--bz-hi); min-width: 22px; letter-spacing: 0.1em; }
@@ -185,17 +193,25 @@
     @media (min-width: 1000px) { .f-grid { grid-template-columns: 0.95fr 1.05fr; gap: 72px; } }
     .founders h2 { font-size: clamp(2rem, 4.6vw, 3.8rem); }
     .privs { list-style: none; margin-top: 36px; border-top: 1px solid var(--line); }
-    .privs li { display: flex; gap: 22px; align-items: baseline; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .privs li { display: grid; gap: 4px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .privs li em { font-style: normal; font-size: 14px; color: var(--muted); }
+    .offer { margin-top: 26px; border: 1px solid var(--line-bz); }
+    .o-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 18px; }
+    .o-row + .o-row { border-top: 1px solid var(--line); }
+    .o-k { font: 600 10px var(--display); letter-spacing: 0.22em; text-transform: uppercase; color: var(--bz-hi); }
+    .o-v { margin-top: 5px; font: 700 14px/1.25 var(--display); text-transform: uppercase; color: var(--bone-hi); }
+    .o-val { font-size: 13px; color: var(--muted); text-align: right; }
+    .o-val.set { font: 700 15px var(--display); color: var(--bone-hi); }
     .privs li .label { color: var(--bz); min-width: 26px; }
-    .privs li span:last-child { font: 600 13px/1.35 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--bone); }
+    .privs li span { font: 600 13px/1.35 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--bone); }
     .gift { margin-top: 28px; display: flex; gap: 22px; align-items: center; padding: 20px; border: 1px solid var(--line); background: linear-gradient(135deg, #151412, #0C0B0A); }
-    .gift .box { position: relative; flex: none; width: 92px; height: 92px; background: linear-gradient(150deg, #C46D32, #7E3A15); display: grid; place-items: center; box-shadow: 0 14px 26px -12px rgba(0,0,0,0.8); }
+    .gift .box { position: relative; flex: none; width: 92px; height: 92px; background: linear-gradient(150deg, #9A5A33, #4E2A17); display: grid; place-items: center; box-shadow: 0 14px 26px -12px rgba(0,0,0,0.8); }
     .gift .box svg { width: 34px; height: auto; }
     .gift h3 { font: 700 15px/1.2 var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--bone-hi); margin-bottom: 6px; }
     .gift p { font-size: 13px; color: var(--muted); }
     .card-col { position: relative; }
     .fc3d { position: relative; width: 100%; max-width: 640px; aspect-ratio: 16 / 10.5; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
-    .fc3d::before { content: ''; position: absolute; left: 10%; right: 10%; bottom: 4%; height: 22%; background: radial-gradient(closest-side, rgba(181,97,41,0.3), transparent); filter: blur(12px); }
+    .fc3d::before { content: ''; position: absolute; left: 10%; right: 10%; bottom: 4%; height: 22%; background: radial-gradient(closest-side, rgba(176,122,82,0.3), transparent); filter: blur(12px); }
     .fc-fallback { position: relative; width: min(100%, 460px); aspect-ratio: 1.586; padding: 22px 24px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line-bz); border-radius: 12px;
       background: repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 3px), linear-gradient(135deg, #5E4630, #3F2F21 60%, #4F3B28); transition: opacity 0.9s; }
     .fc3d.is-3d .fc-fallback { opacity: 0; position: absolute; pointer-events: none; }
@@ -254,13 +270,21 @@
     .wl-card { position: relative; width: 100%; aspect-ratio: 1.586; margin: 0 auto; perspective: 900px; }
     .wl-card img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 3.5%; box-shadow: 0 30px 60px -24px rgba(0,0,0,0.9), 0 0 0 1px rgba(230,216,192,0.06); opacity: 0; transform: rotateX(18deg) translateY(16px); transition: opacity 0.9s var(--ease), transform 1.2s var(--ease); }
     .wl-card img.in { opacity: 1; transform: none; }
-    .wl-card .fc-fallback { width: 100%; height: 100%; background: linear-gradient(135deg, #6A3A1E, #4A2814 60%, #5E3219); }
+    .wl-card .fc-fallback { width: 100%; height: 100%; background: linear-gradient(135deg, #5E3620, #3E2416 60%, #4E2C1A); }
     .wl-card img.in + .fc-fallback { visibility: hidden; }
     .wl-no { margin-top: 18px; color: var(--muted); }
     .wl-acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
     .wl-acts > * { flex: 1 1 200px; }
     .wl-acts .btn-line { min-height: 54px; padding: 0 22px; justify-content: center; }
     .wl-copied { margin-top: 10px; font-size: 13px; color: var(--bz-hi); }
+    .wl-share { margin-top: 30px; padding: 22px 18px; border: 1px solid var(--line-bz); background: rgba(20, 19, 17, 0.6); }
+    .wl-share-sub { margin: 8px auto 16px; max-width: 400px; font-size: 13.5px; color: var(--muted); }
+    .wl-link { display: flex; border: 1px solid var(--line); }
+    .wl-link input { flex: 1; min-width: 0; padding: 0 12px; min-height: 46px; background: transparent; border: 0; color: var(--bone); font-size: 13px; outline: none; }
+    .wl-link .btn-line { min-height: 46px; border: 0; border-left: 1px solid var(--line); }
+    .wl-nets { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 12px; }
+    .wl-nets a, .wl-nets button { padding: 9px 14px; border: 1px solid var(--line); background: none; cursor: pointer; font: 600 10px var(--display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--bone); }
+    .wl-nets a:hover, .wl-nets button:hover { border-color: var(--bz-hi); color: var(--bz-hi); }
     .wl-next { list-style: none; margin-top: 34px; text-align: left; border-top: 1px solid var(--line); }
     .wl-next li { display: flex; gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
     .wl-next b { font: 600 11px/1.9 var(--display); letter-spacing: 0.2em; color: var(--bz-hi); }
@@ -285,9 +309,9 @@
             <path d="M 1134 353 L 1178 353 L 1225 411 L 1272 353 L 1316 353 L 1244 438 L 1244 492 L 1206 492 L 1206 438 Z" />
             <path fill-rule="evenodd" d="M 1340 353 L 1376 353 L 1448 492 L 1408 492 L 1393 462 L 1323 462 L 1308 492 L 1268 492 Z M 1358 387 L 1380 434 L 1336 434 Z" />
           </g>
-          <rect x="194" y="558.5" width="124" height="11" fill="#B56129" />
+          <rect x="194" y="558.5" width="124" height="11" fill="#A0663F" />
           <text x="808" y="580" text-anchor="middle" fill="#E6D8C0" font-family="Montserrat, sans-serif" font-weight="500" font-size="46" letter-spacing="0.36em">MEN’S&#160;&#160;SKINCARE</text>
-          <rect x="1282" y="558.5" width="124" height="11" fill="#B56129" />
+          <rect x="1282" y="558.5" width="124" height="11" fill="#A0663F" />
         </svg></a>
       <a href="#join" class="btn-line">Join the Founders’ Club</a>
     </div>
@@ -309,12 +333,12 @@
         </h1>
         <p class="lead rv d2">Premium skincare for men who rarely put themselves first.</p>
         <p class="func label rv d2">Three essentials · Two minutes · No unnecessary steps</p>
-        <p class="club-open label rv d3"><i aria-hidden="true"></i><span>Founders’ Club · Edition 001 · Limited to <span data-limit>500</span></span></p>
-        <ul class="perks rv d3">
-          <li><b>I</b><span>Priority launch access</span></li>
-          <li><b>II</b><span>Founding-member recognition</span></li>
-          <li><b>III</b><span>A complimentary founding gift with qualifying launch orders</span></li>
-        </ul>
+        <p class="club-open label rv d3"><i aria-hidden="true"></i><span>Founders’ Club · Members shop first</span></p>
+        <div class="tiers rv d3">
+          <div class="tier"><p class="t-k">First 100 orders</p><p class="t-v">Three exclusive founding gifts</p><p class="t-val" data-tier-value="first">Value revealed soon</p></div>
+          <div class="tier"><p class="t-k">Next 400 orders</p><p class="t-v">Two exclusive founding gifts</p><p class="t-val" data-tier-value="next">Value revealed soon</p></div>
+        </div>
+        <p class="t-note rv d3">Reserved for the first 500 orders of the complete ritual. Members get early access before the public.</p>
         <form class="form rv d3" data-form="hero" novalidate>
           <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
           <div class="fields">
@@ -351,9 +375,9 @@
           <p class="lead rv d2" style="max-width:340px">Three essentials. Two minutes. No unnecessary steps. Revealed at launch.</p>
         </div>
         <div class="steps" id="steps">
-          <article class="step rv"><picture><source type="image/webp" srcset="../img/ritual-1.webp" /><img src="../img/ritual-1.jpg" alt="Silhouette of a pump bottle in low copper light" loading="lazy" /></picture><span class="num">I</span><span class="seal label">Sealed</span><div class="cap"><h3>Cleanse</h3><p class="line">Wash off the day.</p><p class="ben">Clears sweat, oil and grime without stripping your skin.</p></div></article>
-          <article class="step rv d2"><picture><source type="image/webp" srcset="../img/ritual-2.webp" /><img src="../img/ritual-2.jpg" alt="Silhouette of a serum bottle in low copper light" loading="lazy" /></picture><span class="num">II</span><span class="seal label">Sealed</span><div class="cap"><h3>Balance</h3><p class="line">Bring it back to level.</p><p class="ben">Targets dullness and tired-looking skin.</p></div></article>
-          <article class="step rv d3"><picture><source type="image/webp" srcset="../img/ritual-3.webp" /><img src="../img/ritual-3.jpg" alt="Silhouette of a jar in low copper light" loading="lazy" /></picture><span class="num">III</span><span class="seal label">Sealed</span><div class="cap"><h3>Hydrate</h3><p class="line">Armour for tomorrow.</p><p class="ben">Lightweight, all-day hydration. No greasy finish.</p></div></article>
+          <article class="step rv"><picture><source type="image/webp" srcset="../img/ritual-1.webp" /><img src="../img/ritual-1.jpg" alt="Silhouette of a pump bottle in low copper light" loading="lazy" /></picture><span class="seal label">Sealed</span><div class="cap"><h3>Cleanse</h3><p class="line">Wash off the day.</p><p class="ben">Clears sweat, oil and grime without stripping your skin.</p></div></article>
+          <article class="step rv d2"><picture><source type="image/webp" srcset="../img/ritual-2.webp" /><img src="../img/ritual-2.jpg" alt="Silhouette of a serum bottle in low copper light" loading="lazy" /></picture><span class="seal label">Sealed</span><div class="cap"><h3>Balance</h3><p class="line">Bring it back to level.</p><p class="ben">Targets dullness and tired-looking skin.</p></div></article>
+          <article class="step rv d3"><picture><source type="image/webp" srcset="../img/ritual-3.webp" /><img src="../img/ritual-3.jpg" alt="Silhouette of a jar in low copper light" loading="lazy" /></picture><span class="seal label">Sealed</span><div class="cap"><h3>Hydrate</h3><p class="line">Armour for tomorrow.</p><p class="ben">Lightweight, all-day hydration. No greasy finish.</p></div></article>
         </div>
         <div class="swipe" aria-hidden="true"><span class="dots"><i class="on"></i><i></i><i></i></span><span class="label">Swipe to see all three <b>→</b></span></div>
         <ul class="benefits rv">
@@ -371,14 +395,17 @@
             <p class="label bz rv" style="margin-bottom:20px">AURAKIYA Founders’ Club</p>
             <h2 class="display rv d2">The first <span class="bz">circle.</span></h2>
             <ul class="privs rv d3">
-              <li><span class="label">I</span><span>Priority launch access</span></li>
-              <li><span class="label">II</span><span>Founding-member recognition</span></li>
-              <li><span class="label">III</span><span>Exclusive launch privileges</span></li>
-              <li><span class="label">IV</span><span>A complimentary gift with qualifying launch orders</span></li>
+              <li><span>Early access</span><em>Shop the launch before the public.</em></li>
+              <li><span>Your founding card</span><em>Your name and member number, issued the moment you join.</em></li>
+              <li><span>The founding offer</span><em>Exclusive founding gifts, reserved for the first 500 complete-ritual orders.</em></li>
             </ul>
+            <div class="offer rv d3">
+              <div class="o-row"><div><p class="o-k">First 100 orders</p><p class="o-v">Three exclusive founding gifts</p></div><p class="o-val" data-tier-value="first">Value revealed soon</p></div>
+              <div class="o-row"><div><p class="o-k">Next 400 orders</p><p class="o-v">Two exclusive founding gifts</p></div><p class="o-val" data-tier-value="next">Value revealed soon</p></div>
+            </div>
             <div class="gift rv d4">
               <div class="box" aria-hidden="true"><svg viewBox="145 300 280 200" aria-hidden="true"><path fill="#E6D8C0" d="M 285 306 L 418 492 L 372 492 L 285 370 L 198 492 L 152 492 Z"/><path fill="#E6D8C0" d="M 206 492 L 241 446 L 253 459 L 269 440 L 282 454 L 308 416 L 370 492 L 357 492 L 310 441 L 305 455 L 298 448 L 283 473 L 269 462 L 253 474 L 241 464 L 213 492 Z"/></svg></div>
-              <div><h3>The founding gift</h3><p>Sealed until launch.</p></div>
+              <div><h3>The founding gifts</h3><p>Sealed until launch. Revealed to members first.</p></div>
             </div>
           </div>
           <div class="card-col rv d2">
@@ -390,7 +417,7 @@
               </div>
             </div>
             <p class="fc-hint label">Your name. Your number. Edition 001.</p>
-            <p class="scarcity rv"><span data-limit>500</span> founding memberships, numbered 0001 to <span data-limit-pad>0500</span>. When they’re gone, Edition 001 closes.<span class="left" data-remaining hidden></span></p>
+            <p class="scarcity rv">Membership is open to everyone. The founding gifts are not: once 500 complete-ritual orders are placed, they’re gone.</p>
           </div>
         </div>
       </div>
@@ -436,9 +463,9 @@
             <path d="M 1134 353 L 1178 353 L 1225 411 L 1272 353 L 1316 353 L 1244 438 L 1244 492 L 1206 492 L 1206 438 Z" />
             <path fill-rule="evenodd" d="M 1340 353 L 1376 353 L 1448 492 L 1408 492 L 1393 462 L 1323 462 L 1308 492 L 1268 492 Z M 1358 387 L 1380 434 L 1336 434 Z" />
           </g>
-          <rect x="194" y="558.5" width="124" height="11" fill="#B56129" />
+          <rect x="194" y="558.5" width="124" height="11" fill="#A0663F" />
           <text x="808" y="580" text-anchor="middle" fill="#E6D8C0" font-family="Montserrat, sans-serif" font-weight="500" font-size="46" letter-spacing="0.36em">MEN’S&#160;&#160;SKINCARE</text>
-          <rect x="1282" y="558.5" width="124" height="11" fill="#B56129" />
+          <rect x="1282" y="558.5" width="124" height="11" fill="#A0663F" />
         </svg></div><p class="tag label">Strength deserves care.</p></div>
         <nav class="socials" aria-label="AURAKIYA on social media">
           <a href="https://www.instagram.com/shopaurakiya" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/></svg></a>
@@ -460,12 +487,24 @@
       <h2 class="display" id="wl-title"><span id="wl-name">You</span>, you’re in.</h2>
       <div class="wl-card"><img id="wl-img" alt="Your AURAKIYA founding member card" /><div class="fc-fallback" id="wl-fallback"><div class="label" style="color:var(--bone)">AURAKIYA · Founders’ Club</div><div><div class="nm" id="wl-fname">Founding member</div><div class="label" style="color:rgba(230,216,192,.75);margin-top:8px" id="wl-fno">Member Nº ————</div></div><div class="label" style="color:rgba(230,216,192,.6)">Edition 001</div></div></div>
       <p class="wl-no label" id="wl-no"></p>
-      <div class="wl-acts"><button type="button" class="btn" id="wl-save"><span>Save your card</span><span aria-hidden="true">↓</span></button><button type="button" class="btn-line" id="wl-invite">Invite a friend</button></div>
-      <p class="wl-copied" id="wl-copied" hidden>Invite link copied.</p>
+      <div class="wl-acts"><button type="button" class="btn" id="wl-save"><span>Save your card</span><span aria-hidden="true">↓</span></button></div>
+      <div class="wl-share">
+        <p class="label bz">Bring someone into the first circle</p>
+        <p class="wl-share-sub">The founding gifts go to the first 500 orders. Give the men you look out for the same head start.</p>
+        <div class="wl-link"><input id="wl-link" readonly aria-label="Your personal invite link" /><button type="button" class="btn-line" id="wl-copy">Copy</button></div>
+        <div class="wl-nets">
+          <a id="sh-wa" target="_blank" rel="noopener" data-net="whatsapp">WhatsApp</a>
+          <a id="sh-msg" data-net="sms">Message</a>
+          <a id="sh-x" target="_blank" rel="noopener" data-net="x">X</a>
+          <a id="sh-fb" target="_blank" rel="noopener" data-net="facebook">Facebook</a>
+          <button type="button" id="sh-more" data-net="native">More</button>
+        </div>
+        <p class="wl-copied" id="wl-copied" hidden>Invite link copied.</p>
+      </div>
       <ol class="wl-next">
         <li><b>01</b><span><strong>Check your inbox.</strong> Your welcome note and card are on their way.</span></li>
-        <li><b>02</b><span><strong>First to know.</strong> You’ll hear about the launch before anyone else.</span></li>
-        <li><b>03</b><span><strong>Your founding gift.</strong> Sealed until launch, with qualifying orders.</span></li>
+        <li><b>02</b><span><strong>Early access.</strong> You’ll be able to shop the launch before the public.</span></li>
+        <li><b>03</b><span><strong>The founding gifts.</strong> Reserved for the first 500 complete-ritual orders. Revealed to members first.</span></li>
       </ol>
     </div>
   </div>
@@ -484,19 +523,13 @@
       klaviyoCompanyId: '', klaviyoListId: '',   // direct Klaviyo signup (used if no sheet endpoint)
       fallbackEmailEndpoint: 'https://formsubmit.co/ajax/admin@aurakiya.com',
       contactEmail: 'admin@aurakiya.com',        // switch to concierge@aurakiya.com once the mailbox exists
-      foundingLimit: 500,                        // genuine cap on Edition 001 memberships (must match FOUNDING_LIMIT in Code.gs)
+      tierValues: { first: null, next: null },   // USD value of each founding tier: fill in once confirmed
+      shareText: 'I’ve joined the AURAKIYA Founders’ Club. Members get early access, and the first 500 complete-ritual orders receive exclusive founding gifts.',
       ga4MeasurementId: '', metaPixelId: ''
     };
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const pad4 = (n) => String(n).padStart(4, '0');
-    document.querySelectorAll('[data-limit]').forEach((e) => { e.textContent = CONFIG.foundingLimit; });
-    document.querySelectorAll('[data-limit-pad]').forEach((e) => { e.textContent = pad4(CONFIG.foundingLimit); });
-    // live count of remaining founding memberships (from the signup sheet, when connected)
-    if (CONFIG.sheetEndpoint) fetch(CONFIG.sheetEndpoint + '?count=1').then((r) => r.json()).then((j) => {
-      if (typeof j.count !== 'number') return;
-      const left = Math.max(0, CONFIG.foundingLimit - j.count);
-      document.querySelectorAll('[data-remaining]').forEach((e) => { e.textContent = left ? left + ' of ' + CONFIG.foundingLimit + ' remaining' : 'Edition 001 is full · waitlist open'; e.hidden = false; });
-    }).catch(() => {});
+    // tier values (USD): set once confirmed, e.g. first: 120, next: 80
+    ['first', 'next'].forEach((k) => { const v = CONFIG.tierValues[k]; if (v) document.querySelectorAll('[data-tier-value="' + k + '"]').forEach((e) => { e.textContent = 'Valued at US$' + v; e.classList.add('set'); }); });
     // swipe dots for the ritual cards (mobile)
     const steps = document.getElementById('steps'), dots = document.querySelectorAll('.swipe .dots i');
     if (steps) steps.addEventListener('scroll', () => {
@@ -534,10 +567,25 @@
     if (consent) setConsent(consent); else if (gpc) consent = { analytics: false, marketing: false }; else setTimeout(() => document.getElementById('consent').classList.add('on'), reduce ? 0 : 3500);
     document.getElementById('c-yes').onclick = () => setConsent({ analytics: true, marketing: true });
     document.getElementById('c-no').onclick = () => setConsent({ analytics: false, marketing: false });
+    // Funnel events → dataLayer (GTM), GA4 and Meta Pixel (each only with consent)
+    const META = { cta_click: 'ViewContent', form_start: null, share: 'Share', card_save: null, welcome_view: null, ritual_view: 'ViewContent', offer_view: null };
+    function track(name, params = {}) {
+      (window.dataLayer = window.dataLayer || []).push({ event: name, ...params });
+      if (consent && consent.analytics && window.gtag) gtag('event', name, params);
+      if (consent && consent.marketing && window.fbq) { const m = META[name]; if (m) fbq('track', m, params); else fbq('trackCustom', name, params); }
+    }
+    window.akTrack = track;
+    document.querySelectorAll('a[href="#join"], .btn[type=submit]').forEach((b) => b.addEventListener('click', () => track('cta_click', { location: b.closest('section, header')?.className || 'page' })));
+    document.querySelectorAll('[data-form]').forEach((f) => f.addEventListener('focusin', () => { if (!f.dataset.started) { f.dataset.started = 1; track('form_start', { form_location: f.dataset.form }); } }));
+    if ('IntersectionObserver' in window) {
+      const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { track(e.target.dataset.view); seen.unobserve(e.target); } }), { threshold: 0.4 });
+      [['#steps', 'ritual_view'], ['#club', 'offer_view'], ['#join', 'final_cta_view']].forEach(([q, n]) => { const el = document.querySelector(q); if (el) { el.dataset.view = n; seen.observe(el); } });
+    }
     function trackLead(source, id) {
       (window.dataLayer = window.dataLayer || []).push({ event: 'founders_club_signup', signup_source: source, event_id: id });
       if (consent && consent.analytics && window.gtag) gtag('event', 'generate_lead', { form_location: source, event_id: id });
-      if (consent && consent.marketing && window.fbq) fbq('track', 'Lead', { content_name: 'Founders Club' }, { eventID: id });
+      if (consent && consent.marketing && window.fbq) { fbq('track', 'Lead', { content_name: 'Founders Club' }, { eventID: id }); fbq('track', 'CompleteRegistration', { content_name: 'Founders Club', status: true }, { eventID: id + '_cr' }); }
+      if (consent && consent.analytics && window.gtag) gtag('event', 'sign_up', { method: 'founders_club', form_location: source });
     }
 
     /* signup: Google Sheet (founder numbers) → Klaviyo → email fallback. Success only after delivery. */
@@ -547,7 +595,7 @@
         try {
           const r = await fetch(CONFIG.sheetEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ email, first_name: name, properties: props }) });
           const j = await r.json();
-          if (j.ok) return { ok: true, number: j.member_no || null, name: j.name || name, waitlist: !!j.waitlist };
+          if (j.ok) return { ok: true, number: j.member_no || null, name: j.name || name };
         } catch (e) {}
       }
       if (CONFIG.klaviyoCompanyId && CONFIG.klaviyoListId) {
@@ -585,12 +633,10 @@
           if (window.__foundersCard) { window.__foundersCard.setMember(window.__akMember); window.__foundersCard.celebrate(); }
           document.querySelectorAll('[data-form]').forEach((f) => { f.style.display = 'none'; });
           document.querySelectorAll('[data-done]').forEach((d) => {
-            d.innerHTML = res.waitlist
-              ? `<p class="label">You’re on the waitlist</p><p>Edition 001 is full. We’ll write to <strong>${esc(email)}</strong> if a place opens.</p>`
-              : `<p class="label">You’re in${res.number ? ' · Member Nº ' + res.number : ''}</p><p>Welcome to the first circle${res.name ? ', <strong>' + esc(res.name) + '</strong>' : ''}. A note is on its way to <strong>${esc(email)}</strong>.</p>`;
+            d.innerHTML = `<p class="label">You’re in${res.number ? ' · Member Nº ' + res.number : ''}</p><p>Welcome to the first circle${res.name ? ', <strong>' + esc(res.name) + '</strong>' : ''}. A note is on its way to <strong>${esc(email)}</strong>.</p>`;
             d.classList.add('on');
           });
-          if (!res.waitlist) openWelcome(who, res.number);
+          openWelcome(who, res.number);
         } catch (e) { msg.textContent = 'We couldn’t add you just yet. Please try again in a moment.'; msg.classList.add('on'); }
         finally { btn.disabled = false; }
       });
@@ -612,14 +658,23 @@
         const img = document.getElementById('wl-img'); img.src = cardURL; requestAnimationFrame(() => requestAnimationFrame(() => img.classList.add('in')));
       } catch (e) { /* flat card stays */ }
       document.getElementById('wl-save').onclick = () => {
-        if (!cardURL) return; const a = document.createElement('a'); a.href = cardURL; a.download = 'AURAKIYA-Founders-Club' + (number ? '-' + number : '') + '.png'; a.click();
+        if (!cardURL) return; track('card_save', { member_no: number || '' }); const a = document.createElement('a'); a.href = cardURL; a.download = 'AURAKIYA-Founders-Club' + (number ? '-' + number : '') + '.png'; a.click();
       };
-      document.getElementById('wl-invite').onclick = async () => {
-        const link = location.origin + location.pathname + (number ? '?ref=' + number : '');
-        const text = 'I’ve joined the AURAKIYA Founders’ Club. Limited to ' + CONFIG.foundingLimit + ' founding members.';
-        try { if (navigator.share) { await navigator.share({ title: 'AURAKIYA Founders’ Club', text, url: link }); return; } } catch (e) { return; }
-        try { await navigator.clipboard.writeText(link); document.getElementById('wl-copied').hidden = false; } catch (e) {}
+      const link = location.origin + location.pathname + '?ref=' + (number || 'member') + '&utm_source=referral&utm_medium=member_share';
+      const msg = CONFIG.shareText + ' ' + link;
+      document.getElementById('wl-link').value = link;
+      document.getElementById('sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+      document.getElementById('sh-msg').href = 'sms:?&body=' + encodeURIComponent(msg);
+      document.getElementById('sh-x').href = 'https://x.com/intent/post?text=' + encodeURIComponent(CONFIG.shareText) + '&url=' + encodeURIComponent(link);
+      document.getElementById('sh-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link);
+      const more = document.getElementById('sh-more'); if (!navigator.share) more.hidden = true;
+      more.onclick = async () => { try { await navigator.share({ title: 'AURAKIYA Founders’ Club', text: CONFIG.shareText, url: link }); } catch (e) {} };
+      document.querySelectorAll('.wl-nets [data-net]').forEach((a) => a.addEventListener('click', () => track('share', { method: a.dataset.net, member_no: number || '' })));
+      document.getElementById('wl-copy').onclick = async () => {
+        try { await navigator.clipboard.writeText(link); } catch (e) { const f = document.getElementById('wl-link'); f.select(); document.execCommand && document.execCommand('copy'); }
+        document.getElementById('wl-copied').hidden = false; track('share', { method: 'copy_link', member_no: number || '' });
       };
+      track('welcome_view', { member_no: number || '' });
     }
     document.getElementById('wl-x').onclick = () => { wl.classList.remove('on'); document.documentElement.style.overflow = ''; };
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && wl.classList.contains('on')) document.getElementById('wl-x').click(); });
