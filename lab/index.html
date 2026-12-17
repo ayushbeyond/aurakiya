@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>AURAKIYA — Material lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* AURAKIYA material tokens: aged copper + obsidian glass (reusable across web, social, packaging mockups) */
+    :root {
+      --obsidian: #141311; --bone: #E6D8C0; --muted: #BDB2A3; --dim: #8C8276;
+      --cu-900: #3A1F12; --cu-700: #5E3420; --cu-500: #8A4E2B; --cu-400: #A5683F; --cu-300: #C08A60; --cu-hi: #E3B48A;
+      /* aged copper: deep, matte, with a soft warm highlight band (never yellow/gold) */
+      --copper: linear-gradient(100deg, var(--cu-900) 0%, var(--cu-700) 22%, var(--cu-500) 42%, var(--cu-400) 50%, var(--cu-500) 58%, var(--cu-700) 78%, var(--cu-900) 100%);
+      /* brushed grain laid over any copper surface */
+      --brush: repeating-linear-gradient(90deg, rgba(255,240,225,0.025) 0 1px, rgba(0,0,0,0.035) 1px 2px, transparent 2px 4px);
+      --display: 'Montserrat', Arial, sans-serif; --body: 'Inter', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--obsidian); color: var(--bone); font: 400 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 56px 24px 96px; }
+    .tag { font: 500 10.5px var(--display); letter-spacing: 0.3em; text-transform: uppercase; color: var(--cu-300); margin-bottom: 14px; }
+    h2.sec { font: 800 13px var(--display); letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); margin: 72px 0 22px; padding-top: 22px; border-top: 1px solid rgba(230,216,192,0.09); }
+    p.note { max-width: 560px; color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+    /* ── 1 · Copper sheen headline: matte copper type, a slow light passing across it ── */
+    .h1 { font: 800 clamp(3rem, 9vw, 7.2rem)/0.9 var(--display); text-transform: uppercase; letter-spacing: -0.03em; color: #EDE3CF; }
+    .sheen {
+      background: linear-gradient(100deg, var(--cu-500) 0%, var(--cu-400) 35%, var(--cu-hi) 47%, #F4D7BC 50%, var(--cu-hi) 53%, var(--cu-400) 65%, var(--cu-500) 100%), var(--brush);
+      background-size: 300% 100%, auto; background-position: 100% 0, 0 0; background-blend-mode: normal, overlay;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: sweep 7s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+    }
+    @keyframes sweep { 0%, 55% { background-position: 100% 0, 0 0; } 85%, 100% { background-position: 0% 0, 0 0; } }
+    /* bone variant: the sweep is barely there, like light catching paper */
+    .sheen-bone { background: linear-gradient(100deg, #D9CBB2 0%, #E6D8C0 40%, #FFF7EA 50%, #E6D8C0 60%, #D9CBB2 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sweep 7s 0.4s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
+
+    /* ── 2 · Aged copper surfaces ── */
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .cu { position: relative; height: 150px; padding: 16px; display: flex; align-items: flex-end; font: 600 10px var(--display); letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,240,225,0.8); overflow: hidden; }
+    .cu.a { background: var(--brush), var(--copper); }
+    .cu.b { background: var(--brush), linear-gradient(150deg, var(--cu-400), var(--cu-900)); }
+    .cu.c { background: var(--brush), radial-gradient(120% 90% at 20% 10%, var(--cu-400), var(--cu-700) 55%, #241309); }
+    .cu::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(255,232,210,0.18) 50%, transparent 60%); transform: translateX(-100%); transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    .cu:hover::after { transform: translateX(100%); }
+
+    .btn { position: relative; display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 28px; border: 0; cursor: pointer; overflow: hidden;
+      font: 700 11px var(--display); letter-spacing: 0.18em; text-transform: uppercase; color: #F6EDE0;
+      background: var(--brush), linear-gradient(180deg, var(--cu-400), var(--cu-500) 55%, var(--cu-700));
+      box-shadow: inset 0 1px 0 rgba(255,225,195,0.35), inset 0 -1px 0 rgba(0,0,0,0.35), 0 12px 24px -12px rgba(0,0,0,0.9); }
+    .btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,236,215,0.28) 50%, transparent 65%); transform: translateX(-110%); animation: btn 5.5s 1.5s ease-in-out infinite; }
+    @keyframes btn { 0%, 70% { transform: translateX(-110%); } 90%, 100% { transform: translateX(110%); } }
+    .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 18px; }
+    .btn-ghost { min-height: 56px; padding: 0 24px; background: none; border: 1px solid rgba(192,138,96,0.45); color: var(--bone); font: 600 11px var(--display); letter-spacing: 0.16em; text-transform: uppercase; }
+
+    /* ── 3 · Obsidian glass (liquid glass, dark and smoked) ── */
+    .stage { position: relative; min-height: 460px; padding: 40px 28px; overflow: hidden; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: 100%; gap: 18px; align-content: center; justify-content: start;
+      background: url('../img/basalt.jpg') center / cover; }
+    .stage::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 70% at 70% 40%, rgba(138,78,43,0.55), transparent 70%), linear-gradient(rgba(20,19,17,0.55), rgba(20,19,17,0.75)); }
+    .stage img.prod { position: absolute; right: 6%; top: 50%; width: 260px; transform: translateY(-50%); opacity: 0.9; }
+    .glass { position: relative; padding: 22px; border-radius: 18px; isolation: isolate;
+      background: linear-gradient(155deg, rgba(255,245,235,0.10), rgba(255,245,235,0.02) 40%, rgba(20,19,17,0.25));
+      backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+      box-shadow: inset 0 1px 0 rgba(255,240,225,0.22), inset 0 -1px 0 rgba(0,0,0,0.4), inset 0 0 0 1px rgba(230,216,192,0.07), 0 24px 50px -24px rgba(0,0,0,0.9); }
+    /* copper rim light on the glass edge */
+    .glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: -1;
+      background: linear-gradient(140deg, rgba(227,180,138,0.7), rgba(227,180,138,0) 35%, rgba(227,180,138,0) 70%, rgba(138,78,43,0.6));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+    /* specular that follows the pointer (desktop) */
+    .glass::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--o, 0); transition: opacity 0.4s;
+      background: radial-gradient(240px circle at var(--x, 50%) var(--y, 0%), rgba(255,236,215,0.14), transparent 60%); }
+    .glass .k { font: 600 10px var(--display); letter-spacing: 0.22em; text-transform: uppercase; color: var(--cu-hi); }
+    .glass .v { margin-top: 8px; font: 800 18px/1.2 var(--display); text-transform: uppercase; color: #F3EADB; }
+    .glass .s { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .boxes { display: flex; gap: 6px; margin-bottom: 14px; }
+    .boxes i { width: 22px; height: 22px; background: var(--brush), linear-gradient(150deg, var(--cu-400), var(--cu-700)); box-shadow: inset 0 1px 0 rgba(255,225,195,0.3); position: relative; }
+    .boxes i::before, .boxes i::after { content: ''; position: absolute; background: rgba(230,216,192,0.5); }
+    .boxes i::before { left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; } .boxes i::after { top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; }
+    .pill { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 12px; padding: 14px 20px; border-radius: 999px; font: 700 11px var(--display); letter-spacing: 0.16em; text-transform: uppercase; color: #F3EADB; }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="tag">AURAKIYA · Material lab · proposal</p>
+
+    <h2 class="sec">1 · Copper sheen on type</h2>
+    <h1 class="h1"><span class="sheen-bone">Strength</span><br /><span class="sheen-bone">deserves</span><br /><span class="sheen">care.</span></h1>
+    <p class="note">The type stays matte. Every 7 seconds a soft band of light crosses the copper word, like a light passing over brushed metal. One moving gradient: no extra load.</p>
+
+    <h2 class="sec">2 · Aged copper surfaces</h2>
+    <div class="swatches">
+      <div class="cu a">Brushed copper · bands, dividers</div>
+      <div class="cu b">Aged copper · gift box, card</div>
+      <div class="cu c">Lit copper · hero glow, campaign</div>
+    </div>
+    <div class="row">
+      <button class="btn"><span>Join the Founders’ Club</span><span aria-hidden="true">→</span></button>
+      <button class="btn-ghost">Secondary action</button>
+    </div>
+    <p class="note">Deep copper with a fine brushed grain and a soft top edge. The button gets a slow light pass every few seconds, which draws the eye to the call to action without shouting.</p>
+
+    <h2 class="sec">3 · Obsidian glass</h2>
+    <div class="stage" id="stage">
+      <div class="glass"><div class="boxes"><i></i><i></i><i></i></div><p class="k">First 100 orders</p><p class="v">Three exclusive founding gifts</p><p class="s">Value revealed soon</p></div>
+      <div class="glass"><div class="boxes"><i></i><i></i></div><p class="k">Next 400 orders</p><p class="v">Two exclusive founding gifts</p><p class="s">Value revealed soon</p></div>
+      <div class="glass pill">Founders’ Club · Members shop first</div>
+    </div>
+    <p class="note">Smoked dark glass with a copper rim light, over stone and product. Used for the offer cards, the header on scroll, the sticky button and the welcome screen. On desktop a soft highlight follows the pointer.</p>
+  </div>
+  <script>
+    document.querySelectorAll('.glass').forEach((g) => {
+      g.addEventListener('pointermove', (e) => { const r = g.getBoundingClientRect(); g.style.setProperty('--x', (e.clientX - r.left) + 'px'); g.style.setProperty('--y', (e.clientY - r.top) + 'px'); g.style.setProperty('--o', 1); });
+      g.addEventListener('pointerleave', () => g.style.setProperty('--o', 0));
+    });
+  </script>
+</body>
+</html>
