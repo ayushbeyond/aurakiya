@@ -1,0 +1,10 @@
+:root{--ak-copper-shadow:#5E3420;--ak-copper:#8A4E2B;--ak-copper-face:#B07A52;--ak-reflection:#D9B18B;--ak-bone:#EDE3CF;--ak-obsidian:#141311;--ak-graphite:#26231F;--ak-ease:cubic-bezier(.16,1,.3,1)}
+.ak-specular{color:var(--ak-copper-face);background:linear-gradient(115deg,#B07A52 15%,#D9B18B 42%,#EDE3CF 48%,#B07A52 55%,#B07A52 85%);background-size:250% 100%;background-position:100% 50%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.ak-specular.ak-play{animation:ak-sweep 1.4s .8s ease-out both}@keyframes ak-sweep{to{background-position:0% 50%}}
+.ak-metal,.btn{background:linear-gradient(165deg,#A96E47,#8A4E2B 45%,#693C26);color:#fff5e7;border:1px solid #B07A52;box-shadow:inset 0 1px 0 #D9B18B66;transition:transform .18s var(--ak-ease),background .18s}
+.ak-metal:active,.btn:active{transform:translateY(1px)}
+.ak-glass,.hdr.solid,.fields{background:rgba(20,19,17,.94);border:1px solid #B07A5244;box-shadow:inset 0 1px 0 #EDE3CF12}
+.ak-glass{border-radius:6px;padding:20px}
+@supports(backdrop-filter:blur(6px)){@media(min-width:900px) and (hover:hover){.ak-glass,.hdr.solid{background:rgba(20,19,17,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}}}
+:focus-visible{outline:2px solid #D9B18B;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.ak-specular.ak-play{animation:none}}
