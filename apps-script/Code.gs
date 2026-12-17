@@ -39,7 +39,12 @@ function doPost(e) {
     // Already a member? Return the same number.
     const rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 3).getValues() : [];
     const found = rows.find((r) => String(r[2]).toLowerCase() === email);
-    if (found) return out({ ok: true, member_no: pad(found[0]), name: found[1], existing: true });
+    if (found) {
+      // name added on the welcome screen after an email-only signup
+      const newName = String(d.first_name || '').trim().slice(0, 40);
+      if (newName && !found[1]) sh.getRange(rows.indexOf(found) + 2, 2).setValue(newName);
+      return out({ ok: true, member_no: pad(found[0]), name: found[1] || newName, existing: true });
+    }
 
     const p0 = d.properties || {};
     const no = rows.length + 1;

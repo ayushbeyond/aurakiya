@@ -78,7 +78,7 @@
     .btn:disabled { opacity: 0.6; cursor: wait; }
     .form { width: 100%; max-width: 660px; }
     .fields { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    @media (min-width: 620px) { .fields { grid-template-columns: 0.75fr 1.25fr auto; gap: 0; border: 1px solid var(--line); background: rgba(29, 27, 24, 0.75); padding: 4px; transition: border-color 0.4s; } .fields:focus-within { border-color: var(--bz); } }
+    @media (min-width: 620px) { .fields { grid-template-columns: 1fr auto; gap: 0; border: 1px solid var(--line); background: rgba(29, 27, 24, 0.75); padding: 4px; transition: border-color 0.4s; } .fields:focus-within { border-color: var(--bz); } }
     .input { width: 100%; min-height: 54px; padding: 0 16px; font-size: 16px; color: var(--bone-hi); background: var(--char); border: 1px solid var(--line); outline: none; }
     .input::placeholder { color: var(--dim); }
     @media (min-width: 620px) { .input { background: transparent; border: 0; } .input + .input { border-left: 1px solid var(--line); } }
@@ -94,8 +94,9 @@
     .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; background: linear-gradient(160deg, #2A1A10, #141311 60%); }
     .hero-img { position: absolute; inset: 0; }
     .hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 30%; filter: grayscale(1) contrast(1.15) brightness(0.78) sepia(0.18); transform: scale(1.08); will-change: transform; }
-    html.motion .hero-img img { animation: settle 3.2s var(--slow) forwards; }
+    html.motion .hero-img img { animation: settle 3.2s var(--slow) forwards, drift 28s 3.2s ease-in-out infinite alternate; }
     @keyframes settle { to { transform: scale(1.02); } }
+    @keyframes drift { from { transform: scale(1.02) translate3d(0, 0, 0); } to { transform: scale(1.09) translate3d(-1.2%, -0.8%, 0); } }
     .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background:
       linear-gradient(90deg, rgba(20,19,17,0.97) 0%, rgba(20,19,17,0.82) 34%, rgba(20,19,17,0.15) 62%, rgba(20,19,17,0.35) 100%),
       linear-gradient(0deg, rgba(20,19,17,1) 0%, rgba(20,19,17,0) 34%),
@@ -108,8 +109,16 @@
     .club-open { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--bone); }
     .club-open i { width: 6px; height: 6px; border-radius: 50%; background: var(--bz-hi); box-shadow: 0 0 0 4px rgba(176,122,82,0.18); animation: pulse 2.8s var(--slow) infinite; }
     @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(176,122,82,0); } }
+    .countdown { display: flex; gap: 14px; margin: -2px 0 14px; font: 700 13px var(--display); letter-spacing: 0.14em; color: var(--bone-hi); }
+    .countdown span { display: inline-flex; align-items: baseline; gap: 4px; } .countdown small { font-weight: 500; font-size: 9.5px; letter-spacing: 0.2em; color: var(--dim); }
     .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 660px; }
     .tier { padding: 14px 16px; border: 1px solid var(--line-bz); background: rgba(20, 19, 17, 0.72); }
+    .boxes { display: flex; gap: 5px; margin-bottom: 10px; }
+    .boxes .sb { position: relative; width: 18px; height: 18px; background: linear-gradient(150deg, #9A5A33, #4E2A17); box-shadow: inset 0 1px 0 rgba(255,235,210,0.12), 0 4px 8px -4px rgba(0,0,0,0.8); }
+    .boxes .sb::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: rgba(230,216,192,0.55); }
+    .boxes .sb::after { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: rgba(230,216,192,0.55); }
+    .o-row .boxes { margin: 0; flex: none; width: 64px; }
+    .o-row .o-txt { flex: 1; }
     .tier .t-k { font: 600 10px/1.3 var(--display); letter-spacing: 0.22em; text-transform: uppercase; color: var(--bz-hi); }
     .tier .t-v { margin-top: 6px; font: 700 13.5px/1.3 var(--display); letter-spacing: 0.02em; text-transform: uppercase; color: var(--bone-hi); }
     .tier .t-val { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
@@ -131,7 +140,7 @@
       .hero .func { margin: -12px 0 18px; }
       .hero-foot { display: none !important; }
       .hero .func, .club-open { font-size: 9px; letter-spacing: 0.1em; }
-      .hero .fields { grid-template-columns: 0.8fr 1.2fr; } .hero .fields .btn { grid-column: 1 / -1; }
+
     }
     .hero .mono { width: 52px; height: auto; margin-bottom: 22px; }
     .h1 { font-size: clamp(2.9rem, min(7vw, 10.4vh), 6rem); line-height: 0.9; letter-spacing: -0.03em; margin-bottom: 26px; }
@@ -187,6 +196,16 @@
     .benefits li { position: relative; padding-left: 16px; font: 600 11px/1.4 var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--bone); }
     .benefits li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 6px; height: 6px; background: var(--bz-hi); }
 
+    /* ── founder's note ── */
+    .note { border-top: 1px solid var(--line); }
+    .note-in { max-width: 760px; margin: 0 auto; text-align: center; }
+    .note blockquote { margin-top: 26px; }
+    .note blockquote p { font: 500 clamp(1.05rem, 2vw, 1.35rem)/1.6 var(--body); color: var(--bone); margin-bottom: 16px; }
+    .note blockquote p:first-child { font: 800 clamp(1.5rem, 3.4vw, 2.4rem)/1.15 var(--display); text-transform: uppercase; letter-spacing: -0.01em; color: var(--bone-hi); margin-bottom: 22px; }
+    .note figcaption { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 26px; }
+    .note .sig { font: italic 500 1.5rem/1 var(--body); color: var(--bz-hi); letter-spacing: 0.01em; }
+    .note figcaption .label { color: var(--dim); }
+
     /* ── 04 founders ── */
     .founders { background: var(--bg-2); border-top: 1px solid var(--line); }
     .f-grid { display: grid; grid-template-columns: 1fr; gap: 56px; align-items: center; }
@@ -196,7 +215,7 @@
     .privs li { display: grid; gap: 4px; padding: 15px 0; border-bottom: 1px solid var(--line); }
     .privs li em { font-style: normal; font-size: 14px; color: var(--muted); }
     .offer { margin-top: 26px; border: 1px solid var(--line-bz); }
-    .o-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 18px; }
+    .o-row { display: flex; align-items: center; gap: 16px; padding: 16px 18px; }
     .o-row + .o-row { border-top: 1px solid var(--line); }
     .o-k { font: 600 10px var(--display); letter-spacing: 0.22em; text-transform: uppercase; color: var(--bz-hi); }
     .o-v { margin-top: 5px; font: 700 14px/1.25 var(--display); text-transform: uppercase; color: var(--bone-hi); }
@@ -230,6 +249,17 @@
     .final .form, .final .done { margin: 36px auto 0; text-align: left; }
     .final .fine { text-align: center; }
 
+    /* faq */
+    .faq { border-top: 1px solid var(--line); }
+    .faq h2 { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 28px; }
+    .qs { max-width: 860px; border-top: 1px solid var(--line); }
+    .qs details { border-bottom: 1px solid var(--line); }
+    .qs summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; font: 600 14px/1.4 var(--display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--bone); }
+    .qs summary::-webkit-details-marker { display: none; }
+    .qs summary::after { content: '+'; font: 300 22px/1 var(--display); color: var(--bz-hi); transition: transform 0.4s var(--ease); }
+    .qs details[open] summary::after { transform: rotate(45deg); }
+    .qs details p { padding: 0 0 20px; max-width: 680px; color: var(--muted); font-size: 15px; }
+
     /* footer */
     .ftr { border-top: 1px solid var(--line); padding: 64px 0 36px; background: var(--bg); }
     .ftr-top { display: flex; flex-direction: column; gap: 28px; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
@@ -262,11 +292,23 @@
     .pref { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; border: 1px solid var(--line); margin-bottom: 10px; }
     .pref input { accent-color: var(--bz); width: 16px; height: 16px; }
 
+    .sticky-cta { display: none; }
+    @media (max-width: 819px) {
+      .sticky-cta { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 55; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; background: var(--bz); color: var(--bone-hi); font: 700 11px var(--display); letter-spacing: 0.18em; text-transform: uppercase; box-shadow: 0 14px 30px -10px rgba(0,0,0,0.85); transform: translateY(140%); transition: transform 0.6s var(--ease); }
+      .sticky-cta.on { transform: none; }
+      .ftr { padding-bottom: 96px; }
+    }
     .welcome { position: fixed; inset: 0; z-index: 85; display: none; overflow-y: auto; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(42,26,16,0.97), rgba(20,19,17,0.98) 70%); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
     .welcome.on { display: block; animation: fi 0.8s var(--ease) both; }
     .wl-in { position: relative; max-width: 560px; margin: 0 auto; padding: 72px 22px 48px; text-align: center; }
     .wl-in .x { position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; border: 1px solid var(--line); background: none; cursor: pointer; color: var(--bone); }
     .wl-in h2 { font-size: clamp(1.9rem, 6vw, 3rem); margin: 14px 0 26px; }
+    .wl-ask { padding-top: 6vh; text-align: center; }
+    .wl-ask h2 { font-size: clamp(1.7rem, 5.6vw, 2.6rem); margin-bottom: 12px; }
+    .wl-ask-sub { margin: 0 auto 24px; max-width: 380px; color: var(--muted); font-size: 15px; }
+    .wl-ask .fields { grid-template-columns: 1fr; gap: 8px; border: 0; background: none; padding: 0; }
+    .wl-ask .input { background: var(--char); border: 1px solid var(--line); text-align: center; font-size: 17px; }
+    .wl-skip { margin-top: 14px; background: none; border: 0; color: var(--dim); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
     .wl-card { position: relative; width: 100%; aspect-ratio: 1.586; margin: 0 auto; perspective: 900px; }
     .wl-card img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 3.5%; box-shadow: 0 30px 60px -24px rgba(0,0,0,0.9), 0 0 0 1px rgba(230,216,192,0.06); opacity: 0; transform: rotateX(18deg) translateY(16px); transition: opacity 0.9s var(--ease), transform 1.2s var(--ease); }
     .wl-card img.in { opacity: 1; transform: none; }
@@ -333,23 +375,22 @@
         </h1>
         <p class="lead rv d2">Premium skincare for men who rarely put themselves first.</p>
         <p class="func label rv d2">Three essentials · Two minutes · No unnecessary steps</p>
-        <p class="club-open label rv d3"><i aria-hidden="true"></i><span>Founders’ Club · Members shop first</span></p>
+        <p class="club-open label rv d3"><i aria-hidden="true"></i><span>Founders’ Club · <span data-members>Members shop first</span></span></p>
+        <p class="countdown rv d3" data-countdown hidden></p>
         <div class="tiers rv d3">
-          <div class="tier"><p class="t-k">First 100 orders</p><p class="t-v">Three exclusive founding gifts</p><p class="t-val" data-tier-value="first">Value revealed soon</p></div>
-          <div class="tier"><p class="t-k">Next 400 orders</p><p class="t-v">Two exclusive founding gifts</p><p class="t-val" data-tier-value="next">Value revealed soon</p></div>
+          <div class="tier"><span class="boxes" aria-label="Three sealed gifts"><i class="sb"></i><i class="sb"></i><i class="sb"></i></span><p class="t-k">First 100 orders</p><p class="t-v">Three exclusive founding gifts</p><p class="t-val" data-tier-value="first">Value revealed soon</p></div>
+          <div class="tier"><span class="boxes" aria-label="Two sealed gifts"><i class="sb"></i><i class="sb"></i></span><p class="t-k">Next 400 orders</p><p class="t-v">Two exclusive founding gifts</p><p class="t-val" data-tier-value="next">Value revealed soon</p></div>
         </div>
         <p class="t-note rv d3">Reserved for the first 500 orders of the complete ritual. Members get early access before the public.</p>
         <form class="form rv d3" data-form="hero" novalidate>
           <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
           <div class="fields">
-            <label for="hero-name" class="sr-only">First name</label>
-            <input id="hero-name" class="input" name="first_name" type="text" autocomplete="given-name" placeholder="First name" maxlength="40" />
             <label for="hero-email" class="sr-only">Email address</label>
             <input id="hero-email" class="input" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="Email address" />
             <button class="btn" type="submit"><span>Join the Founders’ Club</span><span aria-hidden="true">→</span></button>
           </div>
           <p class="msg" role="alert"></p>
-          <p class="fine">By joining you agree to receive AURAKIYA launch emails. Unsubscribe anytime. <button type="button" data-modal="privacy">Privacy</button></p>
+          <p class="fine">Complimentary membership. By joining you agree to receive AURAKIYA launch emails. Unsubscribe anytime. <button type="button" data-modal="privacy">Privacy</button></p>
         </form>
         <div class="done" data-done></div>
         <div class="hero-foot label rv d4"><span class="scroll-cue"><i aria-hidden="true"></i>The first circle is open</span><span>Edition 001</span></div>
@@ -387,6 +428,21 @@
       </div>
     </section>
 
+    <!-- 03b · From the founder -->
+    <section class="sec note">
+      <div class="wrap">
+        <figure class="note-in">
+          <p class="label bz rv">From the founder</p>
+          <blockquote class="rv d2">
+            <p>AURAKIYA exists to take care of the caretaker.</p>
+            <p>The men who work hard, carry responsibility and put everyone else first, often at their own expense. Strength isn’t only what you carry. It’s how you look after yourself while you carry it.</p>
+            <p>This is our first edition. I’d like you to be part of it from the very beginning.</p>
+          </blockquote>
+          <figcaption class="rv d3"><span class="sig">Daud Mohamed</span><span class="label">Founder, AURAKIYA</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- 04 · Founders' Club -->
     <section class="sec founders" id="club">
       <div class="wrap">
@@ -400,8 +456,8 @@
               <li><span>The founding offer</span><em>Exclusive founding gifts, reserved for the first 500 complete-ritual orders.</em></li>
             </ul>
             <div class="offer rv d3">
-              <div class="o-row"><div><p class="o-k">First 100 orders</p><p class="o-v">Three exclusive founding gifts</p></div><p class="o-val" data-tier-value="first">Value revealed soon</p></div>
-              <div class="o-row"><div><p class="o-k">Next 400 orders</p><p class="o-v">Two exclusive founding gifts</p></div><p class="o-val" data-tier-value="next">Value revealed soon</p></div>
+              <div class="o-row"><span class="boxes" aria-hidden="true"><i class="sb"></i><i class="sb"></i><i class="sb"></i></span><div class="o-txt"><p class="o-k">First 100 orders</p><p class="o-v">Three exclusive founding gifts</p></div><p class="o-val" data-tier-value="first">Value revealed soon</p></div>
+              <div class="o-row"><span class="boxes" aria-hidden="true"><i class="sb"></i><i class="sb"></i></span><div class="o-txt"><p class="o-k">Next 400 orders</p><p class="o-v">Two exclusive founding gifts</p></div><p class="o-val" data-tier-value="next">Value revealed soon</p></div>
             </div>
             <div class="gift rv d4">
               <div class="box" aria-hidden="true"><svg viewBox="145 300 280 200" aria-hidden="true"><path fill="#E6D8C0" d="M 285 306 L 418 492 L 372 492 L 285 370 L 198 492 L 152 492 Z"/><path fill="#E6D8C0" d="M 206 492 L 241 446 L 253 459 L 269 440 L 282 454 L 308 416 L 370 492 L 357 492 L 310 441 L 305 455 L 298 448 L 283 473 L 269 462 L 253 474 L 241 464 L 213 492 Z"/></svg></div>
@@ -433,16 +489,28 @@
         <form class="form rv d3" data-form="final" novalidate>
           <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
           <div class="fields">
-            <label for="final-name" class="sr-only">First name</label>
-            <input id="final-name" class="input" name="first_name" type="text" autocomplete="given-name" placeholder="First name" maxlength="40" />
             <label for="final-email" class="sr-only">Email address</label>
             <input id="final-email" class="input" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="Email address" />
             <button class="btn" type="submit"><span>Join the Founders’ Club</span><span aria-hidden="true">→</span></button>
           </div>
           <p class="msg" role="alert"></p>
-          <p class="fine">By joining you agree to receive AURAKIYA launch emails. Unsubscribe anytime. <button type="button" data-modal="privacy">Privacy</button></p>
+          <p class="fine">Complimentary membership. By joining you agree to receive AURAKIYA launch emails. Unsubscribe anytime. <button type="button" data-modal="privacy">Privacy</button></p>
         </form>
         <div class="done" data-done></div>
+      </div>
+    </section>
+    <!-- 06 · Questions -->
+    <section class="sec faq">
+      <div class="wrap">
+        <h2 class="display rv">Questions</h2>
+        <div class="qs rv d2">
+          <details><summary>What is the Founders’ Club?</summary><p>The first circle of AURAKIYA members. Membership is complimentary. Members get early access to the launch before the public, a personal founding member card, and the first chance at the founding gifts.</p></details>
+          <details><summary>What counts as a qualifying order?</summary><p>An order of the complete ritual: Cleanse, Balance and Hydrate together. The first 100 receive three exclusive founding gifts, the next 400 receive two.</p></details>
+          <details><summary>How does early access work?</summary><p>Before launch, members receive a private link that opens the store ahead of the public. We’ll email you 48 hours before it opens.</p></details>
+          <details><summary>When do you launch?</summary><p>Soon. Members hear the date first.</p></details>
+          <details><summary>Where do you ship?</summary><p>AURAKIYA launches in the United States first.</p></details>
+          <details><summary>Can I invite someone?</summary><p>Yes. After you join you’ll get a personal invite link to share.</p></details>
+        </div>
       </div>
     </section>
   </main>
@@ -480,11 +548,21 @@
     </div>
   </footer>
 
+  <a href="#join" class="sticky-cta" id="sticky-cta" aria-hidden="true" tabindex="-1"><span>Join the Founders’ Club</span><span aria-hidden="true">→</span></a>
+
   <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wl-title">
     <div class="wl-in">
       <button type="button" class="x" id="wl-x" aria-label="Close">✕</button>
+      <form class="wl-ask" id="wl-ask" novalidate>
+        <p class="label bz">You’re in · Welcome to the first circle</p>
+        <h2 class="display" id="wl-title">Whose name goes on your card?</h2>
+        <p class="wl-ask-sub">Your founding member card is issued in your name, with your own member number.</p>
+        <div class="fields"><label for="wl-input" class="sr-only">First name</label><input id="wl-input" class="input" type="text" autocomplete="given-name" placeholder="First name" maxlength="40" /><button class="btn" type="submit"><span>Issue my card</span><span aria-hidden="true">→</span></button></div>
+        <button type="button" class="wl-skip" id="wl-skip">Skip for now</button>
+      </form>
+      <div class="wl-main" id="wl-main" hidden>
       <p class="label bz">Welcome to the first circle</p>
-      <h2 class="display" id="wl-title"><span id="wl-name">You</span>, you’re in.</h2>
+      <h2 class="display"><span id="wl-name">You</span>, you’re in.</h2>
       <div class="wl-card"><img id="wl-img" alt="Your AURAKIYA founding member card" /><div class="fc-fallback" id="wl-fallback"><div class="label" style="color:var(--bone)">AURAKIYA · Founders’ Club</div><div><div class="nm" id="wl-fname">Founding member</div><div class="label" style="color:rgba(230,216,192,.75);margin-top:8px" id="wl-fno">Member Nº ————</div></div><div class="label" style="color:rgba(230,216,192,.6)">Edition 001</div></div></div>
       <p class="wl-no label" id="wl-no"></p>
       <div class="wl-acts"><button type="button" class="btn" id="wl-save"><span>Save your card</span><span aria-hidden="true">↓</span></button></div>
@@ -506,6 +584,7 @@
         <li><b>02</b><span><strong>Early access.</strong> You’ll be able to shop the launch before the public.</span></li>
         <li><b>03</b><span><strong>The founding gifts.</strong> Reserved for the first 500 complete-ritual orders. Revealed to members first.</span></li>
       </ol>
+      </div>
     </div>
   </div>
 
@@ -523,13 +602,33 @@
       klaviyoCompanyId: '', klaviyoListId: '',   // direct Klaviyo signup (used if no sheet endpoint)
       fallbackEmailEndpoint: 'https://formsubmit.co/ajax/admin@aurakiya.com',
       contactEmail: 'admin@aurakiya.com',        // switch to concierge@aurakiya.com once the mailbox exists
-      tierValues: { first: null, next: null },   // USD value of each founding tier: fill in once confirmed
+      tierValues: { first: null, next: null },
+      launchDate: null,                          // e.g. '2027-03-01T17:00:00-05:00': shows a countdown to early access
+      showMemberCountFrom: 150,                  // show 'Join N founding members' once the count passes this   // USD value of each founding tier: fill in once confirmed
       shareText: 'I’ve joined the AURAKIYA Founders’ Club. Members get early access, and the first 500 complete-ritual orders receive exclusive founding gifts.',
       ga4MeasurementId: '', metaPixelId: ''
     };
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // tier values (USD): set once confirmed, e.g. first: 120, next: 80
     ['first', 'next'].forEach((k) => { const v = CONFIG.tierValues[k]; if (v) document.querySelectorAll('[data-tier-value="' + k + '"]').forEach((e) => { e.textContent = 'Valued at US$' + v; e.classList.add('set'); }); });
+    // live member count (from the signup sheet) and launch countdown
+    if (CONFIG.sheetEndpoint) fetch(CONFIG.sheetEndpoint + '?count=1').then((r) => r.json()).then((j) => {
+      if (typeof j.count === 'number' && j.count >= CONFIG.showMemberCountFrom) document.querySelectorAll('[data-members]').forEach((e) => { e.textContent = 'Join ' + j.count.toLocaleString('en-US') + ' founding members'; });
+    }).catch(() => {});
+    if (CONFIG.launchDate) {
+      const t = new Date(CONFIG.launchDate).getTime(), els = document.querySelectorAll('[data-countdown]');
+      const tick = () => { const d = Math.max(0, t - Date.now()); const u = [Math.floor(d / 864e5), Math.floor(d / 36e5) % 24, Math.floor(d / 6e4) % 60];
+        els.forEach((e) => { e.hidden = false; e.innerHTML = d ? `<small>Early access in</small><span>${u[0]}<small>D</small></span><span>${u[1]}<small>H</small></span><span>${u[2]}<small>M</small></span>` : '<small>Early access is open</small>'; }); };
+      tick(); setInterval(tick, 30000);
+    }
+    // sticky CTA once the hero form is out of view (mobile)
+    const sticky = document.getElementById('sticky-cta'), heroForm = document.querySelector('.hero [data-form]'), finalSec = document.getElementById('join');
+    if (sticky && 'IntersectionObserver' in window) {
+      let heroOut = false, finalIn = false; const upd = () => sticky.classList.toggle('on', heroOut && !finalIn && !document.getElementById('welcome').classList.contains('on') && !window.__akMember);
+      new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting && e.boundingClientRect.top < 0; upd(); }).observe(heroForm);
+      new IntersectionObserver(([e]) => { finalIn = e.isIntersecting; upd(); }).observe(finalSec.querySelector('[data-form]') || finalSec);
+      sticky.addEventListener('click', () => track('cta_click', { location: 'sticky' }));
+    }
     // swipe dots for the ritual cards (mobile)
     const steps = document.getElementById('steps'), dots = document.querySelectorAll('.swipe .dots i');
     if (steps) steps.addEventListener('scroll', () => {
@@ -617,7 +716,7 @@
         ev.preventDefault();
         const msg = form.querySelector('.msg'), btn = form.querySelector('button[type=submit]');
         if (form.company_website.value) return;
-        const email = form.email.value.trim(), name = form.first_name.value.trim().slice(0, 40);
+        const email = form.email.value.trim(), name = '';
         msg.classList.remove('on');
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = 'Please enter a valid email address.'; msg.classList.add('on'); return; }
         btn.disabled = true;
@@ -636,7 +735,7 @@
             d.innerHTML = `<p class="label">You’re in${res.number ? ' · Member Nº ' + res.number : ''}</p><p>Welcome to the first circle${res.name ? ', <strong>' + esc(res.name) + '</strong>' : ''}. A note is on its way to <strong>${esc(email)}</strong>.</p>`;
             d.classList.add('on');
           });
-          openWelcome(who, res.number);
+          openWelcome(res.name ? who : '', res.number, email);
         } catch (e) { msg.textContent = 'We couldn’t add you just yet. Please try again in a moment.'; msg.classList.add('on'); }
         finally { btn.disabled = false; }
       });
@@ -645,16 +744,34 @@
     /* welcome: personalised card the moment he joins */
     const wl = document.getElementById('welcome');
     let cardURL = null;
-    async function openWelcome(name, number) {
-      const first = name === 'Founding member' ? 'Founder' : name;
+    async function openWelcome(name0, number, email) {
+      wl.classList.add('on'); document.documentElement.style.overflow = 'hidden';
+      const ask = document.getElementById('wl-ask'), main = document.getElementById('wl-main');
+      const name = await new Promise((done) => {
+        if (name0) return done(name0);
+        ask.hidden = false; main.hidden = true;
+        setTimeout(() => document.getElementById('wl-input').focus(), 400);
+        ask.onsubmit = (e) => { e.preventDefault(); done(esc(document.getElementById('wl-input').value.trim().slice(0, 40)) || ''); };
+        document.getElementById('wl-skip').onclick = () => done('');
+      });
+      ask.hidden = true; main.hidden = false;
+      const shown = name || 'Founding member';
+      if (name) {
+        track('card_named', { member_no: number || '' });
+        window.__akMember = { name, number, status: 'On the list' };
+        if (window.__foundersCard) window.__foundersCard.setMember(window.__akMember);
+        document.getElementById('fb-name').textContent = name;
+        if (CONFIG.sheetEndpoint && email) fetch(CONFIG.sheetEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ email, first_name: name, update: true }) }).catch(() => {});
+        if (CONFIG.klaviyoCompanyId && CONFIG.klaviyoListId && email) fetch('https://a.klaviyo.com/client/profiles?company_id=' + encodeURIComponent(CONFIG.klaviyoCompanyId), { method: 'POST', headers: { 'content-type': 'application/vnd.api+json', revision: '2026-10-15' }, body: JSON.stringify({ data: { type: 'profile', attributes: { email, first_name: name } } }) }).catch(() => {});
+      }
+      const first = name || 'Founder';
       document.getElementById('wl-name').textContent = first;
-      document.getElementById('wl-fname').textContent = name;
+      document.getElementById('wl-fname').textContent = shown;
       document.getElementById('wl-fno').textContent = 'Member Nº ' + (number || '————');
       document.getElementById('wl-no').textContent = number ? 'Member Nº ' + number + ' · Edition 001' : 'Your member number arrives with your welcome email';
-      wl.classList.add('on'); document.documentElement.style.overflow = 'hidden';
       try {
         const m = await import('../js/founders-card.js');
-        cardURL = await m.renderCardImage({ name, number, status: 'Founding member' }, { finish: 'aged', font: 'montserrat', reg: false });
+        cardURL = await m.renderCardImage({ name: shown, number, status: 'Founding member' }, { finish: 'aged', font: 'montserrat', reg: false });
         const img = document.getElementById('wl-img'); img.src = cardURL; requestAnimationFrame(() => requestAnimationFrame(() => img.classList.add('in')));
       } catch (e) { /* flat card stays */ }
       document.getElementById('wl-save').onclick = () => {
@@ -683,7 +800,7 @@
     const modal = document.getElementById('modal'), mb = document.getElementById('modal-body');
     const PAGES = {
       privacy: () => `<h3>Privacy Policy</h3><p><strong>What we collect.</strong> Your first name, email address, when and where you signed up, and campaign tags from the link you followed.</p><p><strong>Why.</strong> To send AURAKIYA launch emails, including Founders’ Club access, and to issue your founding member card. We never sell your information.</p><p><strong>Cookies.</strong> Analytics (Google Analytics) and advertising (Meta Pixel) load only if you allow them. Your browser’s Global Privacy Control signal is honoured.</p><p><strong>Your rights.</strong> Unsubscribe from any email, or ask for access or deletion at <a href="mailto:${CONFIG.contactEmail}" style="color:var(--bz-hi)">${CONFIG.contactEmail}</a>.</p><p style="font-size:12px">Pre-launch draft: registered company details to be added before public launch.</p>`,
-      terms: () => `<h3>Terms</h3><p>Joining the Founders’ Club gives priority launch access, founding-member recognition and eligibility for a complimentary gift with qualifying launch orders, subject to terms shared at launch. No purchase obligation.</p><p>© AURAKIYA. All rights reserved.</p>`,
+      terms: () => `<h3>Terms</h3><p>Founders’ Club membership is complimentary and gives early access to the launch and a founding member card. Founding gifts are reserved for the first 500 qualifying orders of the complete ritual (three gifts for the first 100, two for the next 400), subject to terms shared at launch. No purchase obligation.</p><p>© AURAKIYA. All rights reserved.</p>`,
       cookies: () => `<h3>Cookie preferences</h3><label class="pref"><span><strong>Analytics</strong><br><span class="muted" style="font-size:12px">Google Analytics, page performance</span></span><input id="p-a" type="checkbox" ${consent && consent.analytics ? 'checked' : ''}></label><label class="pref"><span><strong>Advertising</strong><br><span class="muted" style="font-size:12px">Meta Pixel, campaign measurement</span></span><input id="p-m" type="checkbox" ${consent && consent.marketing ? 'checked' : ''}></label><button class="btn" id="p-save" style="width:100%;margin-top:6px">Save</button>`
     };
     function open(k) { mb.innerHTML = PAGES[k](); modal.classList.add('on'); const s = document.getElementById('p-save'); if (s) s.onclick = () => { setConsent({ analytics: document.getElementById('p-a').checked, marketing: document.getElementById('p-m').checked }); modal.classList.remove('on'); }; }
