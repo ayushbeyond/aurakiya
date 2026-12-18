@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AURAKIYA — Strength Deserves Care</title>
   <meta name="description" content="Premium skincare for men who rarely put themselves first. Three essentials. Two minutes. Join the AURAKIYA Founders’ Club." />
-  <meta name="theme-color" content="#090908" />
+  <meta name="theme-color" content="#000000" />
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml" />
   <meta property="og:title" content="AURAKIYA — Strength Deserves Care" />
   <meta property="og:description" content="Premium skincare for men who rarely put themselves first." />
@@ -21,7 +21,7 @@
   <style>
     /* ── Brand guide v1.0: Obsidian · Desert Bone · Copper (matte) ── */
     :root {
-      --bg: #141311; --bg-2: #1A1816; --char: #1D1B18; --graph: #26231F;
+      --bg: #000000; --bg-2: #070707; --char: #0F0E0D; --graph: #1A1917;
       --bone: #E6D8C0; --bone-hi: #EDE3CF; --muted: #BDB2A3; --dim: #8C8276;
       --bz: #8A4E2B; --bz-hi: #B07A52; --bz-lo: #5E3420;
       --line: rgba(230, 216, 192, 0.09); --line-bz: rgba(176, 122, 82, 0.38);
@@ -62,8 +62,8 @@
 
     /* header */
     .hdr { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background 0.6s, border-color 0.6s; border-bottom: 1px solid transparent; }
-    .hdr.solid { background: rgba(20, 19, 17, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
-    .hdr .wrap { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .hdr.solid { background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
+    .hdr .wrap { height: 76px; display: flex; align-items: center; justify-content: center; gap: 16px; }
     .hdr .logo svg { height: 26px; width: auto; }
     @media (max-width: 619px) { .hdr .wrap { height: 58px; } .hdr .logo svg { height: 20px; } .hdr .btn-line { min-height: 34px; padding: 0 11px; font-size: 9px; letter-spacing: 0.1em; } }
     .btn-line { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 18px; border: 1px solid var(--line-bz); background: transparent; cursor: pointer;
@@ -91,7 +91,7 @@
     .done .label { color: var(--bz-hi); margin-bottom: 8px; } .done p { font-size: 14px; color: var(--muted); } .done strong { color: var(--bone-hi); font-weight: 500; }
 
     /* ── 01 hero: cinematic, low raking light ── */
-    .hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; background: radial-gradient(70% 45% at 50% 58%, rgba(176,122,82,0.13), rgba(20,19,17,0) 70%), #141311; }
+    .hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; background: #000; }
     .hero-img { position: absolute; inset: 0; background: #141311 center / cover no-repeat; }
     .hero-img video { width: 100%; height: 100%; object-fit: cover; object-position: 60% 35%; filter: brightness(0.85); opacity: 0; transition: opacity 1.2s ease; }
     .hero-img video.on { opacity: 1; }
@@ -107,7 +107,7 @@
       background: linear-gradient(110deg, transparent 42%, rgba(176, 122, 82, 0.06) 50%, transparent 58%); animation: rake 14s var(--slow) infinite alternate; }
     @keyframes rake { from { transform: translateX(-18%); } to { transform: translateX(18%); } }
     .hero-in { position: relative; z-index: 3; width: 100%; padding-top: 116px; padding-bottom: 44px; }
-    .offer .func { margin: -18px 0 26px; color: var(--bz-hi); }
+    .fc .func { margin: -18px 0 26px; color: var(--bz-hi); }
     .club-open { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--bone); }
     .club-open i { width: 6px; height: 6px; border-radius: 50%; background: var(--bz-hi); box-shadow: 0 0 0 4px rgba(176,122,82,0.18); animation: pulse 2.8s var(--slow) infinite; }
     @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(176,122,82,0); } }
@@ -136,10 +136,10 @@
       .perks li { padding: 7px 0; font-size: 10.5px; }
       .club-open { margin-bottom: 8px; }
       .h1 { margin-bottom: 16px !important; }
-      .offer .lead { margin-bottom: 22px !important; font-size: 15.5px; }
-      .offer .func { margin: -12px 0 18px; }
+      .fc .lead { margin-bottom: 22px !important; font-size: 15.5px; }
+      .fc .func { margin: -12px 0 18px; }
       .hero-foot { display: none !important; }
-      .offer .func, .club-open { font-size: 9px; letter-spacing: 0.1em; }
+      .fc .func, .club-open { font-size: 9px; letter-spacing: 0.1em; }
 
     }
     .h1 { font-size: clamp(2.9rem, min(7vw, 10.4vh), 6rem); line-height: 0.9; letter-spacing: -0.03em; margin-bottom: 26px; }
@@ -187,8 +187,8 @@
     /* the film, framed */
     .hero-stack { align-items: center !important; text-align: center; width: 100% !important; margin: 0 auto !important; }
     .lockup { width: min(70vw, 340px) !important; margin-bottom: 26px !important; }
-    .filmbox { position: relative; width: min(100%, calc(57svh * 9 / 16)); aspect-ratio: 9 / 16; overflow: hidden; background: #0D0C0B center / cover no-repeat;
-      border: 1px solid var(--line-bz); box-shadow: 0 50px 90px -40px rgba(0,0,0,0.9), 0 0 0 6px rgba(20,19,17,0.6); }
+    .filmbox { position: relative; width: min(100%, calc(70svh * 9 / 16)); aspect-ratio: 9 / 16; overflow: hidden; background: #0D0C0B center / cover no-repeat;
+      border: 1px solid rgba(230,216,192,0.12); }
     html.motion .filmbox { opacity: 0; transform: translateY(18px); animation: lkrise 1.2s var(--ease) 1.4s forwards; }
     .filmbox video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .snd { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 12px; cursor: pointer;
@@ -200,19 +200,31 @@
     .hero-act { justify-content: center; }
     .hero-in { padding-top: 84px !important; padding-bottom: 40px !important; }
     @media (min-aspect-ratio: 4/5) {
-      .filmbox { aspect-ratio: 16 / 9; width: min(100%, 1120px, calc((100svh - 360px) * 16 / 9)); }
-      .lockup { width: min(40vw, 380px) !important; }
+      .filmbox { aspect-ratio: 16 / 9; width: min(100%, 1280px, calc((100svh - 250px) * 16 / 9)); }
+      .lockup { width: min(30vw, 300px) !important; margin-bottom: 22px !important; }
     }
     /* big logo lives in the hero: header logo appears once you scroll */
     .hdr .logo { transition: opacity 0.6s; } .hdr:not(.solid) .logo { opacity: 0; pointer-events: none; }
     /* founding offer, right after the hero */
-    .offer { padding-top: 64px; }
+    .fc { padding-top: 72px; }
+    .offer-grid { display: grid; gap: 40px; }
+    @media (min-width: 960px) { .offer-grid { grid-template-columns: 1fr 1.05fr; gap: 90px; align-items: start; } }
+    .fc h2 { font-size: clamp(2.8rem, 7vw, 5.2rem); margin: 16px 0 22px; }
+    .fc .lead { margin-bottom: 22px; }
+    .tiers2 { list-style: none; border-top: 1px solid var(--line); margin-bottom: 14px; }
+    .tiers2 li { display: grid; grid-template-columns: 58px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .tiers2 .n { font: 700 36px/0.9 'Barlow Semi Condensed', var(--display); color: var(--bz-hi); }
+    .tiers2 .t-k { font: 600 10px/1.3 var(--display); letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); }
+    .tiers2 .t-v { margin-top: 6px; font: 700 clamp(20px, 2.4vw, 26px)/1.05 'Barlow Semi Condensed', var(--display); text-transform: uppercase; color: var(--bone-hi); }
+    .tiers2 .t-val { margin-top: 6px; font-size: 13px; color: var(--muted); }
+    .tiers2 .t-val.set { color: var(--bz-hi); }
+    .fc .t-note { margin: 0 0 22px; }
     .h1 .ln { display: block; overflow: hidden; padding-bottom: 0.03em; }
     .h1 .ln > span { display: block; }
     html.motion .h1 .ln > span { transform: translateY(105%); animation: rise 1.6s var(--ease) forwards; }
     html.motion .h1 .ln:nth-child(2) > span { animation-delay: 0.12s; } html.motion .h1 .ln:nth-child(3) > span { animation-delay: 0.24s; }
     @keyframes rise { to { transform: none; } }
-    .offer .lead { color: #CFC4B0; margin-bottom: 26px; max-width: 580px; }
+    .fc .lead { color: #CFC4B0; margin-bottom: 26px; max-width: 580px; }
     .hero-foot { position: relative; z-index: 3; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--dim); }
     .scroll-cue { display: flex; align-items: center; gap: 12px; }
     .scroll-cue i { display: block; width: 1px; height: 28px; background: linear-gradient(var(--bz), transparent); animation: cue 2.4s var(--slow) infinite; transform-origin: top; }
@@ -428,7 +440,6 @@
           <text x="808" y="580" text-anchor="middle" fill="#E6D8C0" font-family="Montserrat, sans-serif" font-weight="500" font-size="46" letter-spacing="0.36em">MEN’S&#160;&#160;SKINCARE</text>
           <rect x="1282" y="558.5" width="124" height="11" fill="#A0663F" />
         </svg></a>
-      <a href="#join" class="btn-line">Join the Founders’ Club</a>
     </div>
   </header>
 
@@ -448,7 +459,6 @@
         <h1 class="sr-only">AURAKIYA. Strength deserves care. Premium skincare for men who rarely put themselves first.</h1>
         <div class="filmbox" id="filmbox">
           <video id="brand-film" muted playsinline loop preload="metadata" aria-label="AURAKIYA brand film"></video>
-          <button class="snd" type="button" id="snd" aria-pressed="false"><i aria-hidden="true"></i><span>Sound on</span></button>
         </div>
         <p class="hero-line">Premium skincare for men who rarely put themselves first.</p>
         <div class="hero-act">
@@ -460,29 +470,34 @@
     </section>
 
     <!-- 01b · The founding offer (moved out of the hero) -->
-    <section class="sec offer" id="offer">
-      <div class="wrap">
-        <p class="label bz rv" style="margin-bottom:18px">AURAKIYA Founders’ Club</p>
-        <p class="lead rv d2">Premium skincare for men who rarely put themselves first.</p>
-        <p class="func label rv d2">Three essentials · Two minutes · No unnecessary steps</p>
-        <p class="club-open label rv d3"><i aria-hidden="true"></i><span>Founders’ Club · <span data-members>Members shop first</span></span></p>
-        <p class="countdown rv d3" data-countdown hidden></p>
-        <div class="tiers rv d3">
-          <div class="tier"><span class="boxes" aria-label="Three sealed gifts"><i class="sb"></i><i class="sb"></i><i class="sb"></i></span><p class="t-k">First 100 orders</p><p class="t-v">Three exclusive founding gifts</p><p class="t-val" data-tier-value="first">Value revealed soon</p></div>
-          <div class="tier"><span class="boxes" aria-label="Two sealed gifts"><i class="sb"></i><i class="sb"></i></span><p class="t-k">Next 400 orders</p><p class="t-v">Two exclusive founding gifts</p><p class="t-val" data-tier-value="next">Value revealed soon</p></div>
+    <section class="sec fc" id="offer">
+      <div class="wrap offer-grid">
+        <div class="offer-copy">
+          <p class="label bz rv">AURAKIYA Founders’ Club</p>
+          <h2 class="display rv d2">Be first<br /><span class="bz">in line.</span></h2>
+          <p class="lead rv d2">Premium skincare for men who rarely put themselves first. Three essentials. Two minutes. No unnecessary steps.</p>
+          <p class="club-open label rv d3"><i aria-hidden="true"></i><span>Membership is open · <span data-members>Members shop first</span></span></p>
+          <p class="countdown rv d3" data-countdown hidden></p>
         </div>
-        <p class="t-note rv d3">Reserved for the first 500 orders of the complete ritual. Members get early access before the public.</p>
-        <form class="form rv d3" data-form="hero" novalidate>
-          <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
-          <div class="fields">
-            <label for="hero-email" class="sr-only">Email address</label>
-            <input id="hero-email" class="input" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="Email address" />
-            <button class="btn" type="submit"><span>Join the Founders’ Club</span><span aria-hidden="true">→</span></button>
-          </div>
-          <p class="msg" role="alert"></p>
-          <p class="fine">Complimentary membership. By joining you agree to receive AURAKIYA launch emails. Unsubscribe anytime. <button type="button" data-modal="privacy">Privacy</button></p>
-        </form>
-        <div class="done" data-done></div>
+        <div class="offer-side">
+          <ol class="tiers2 rv d2">
+            <li><span class="n">01</span><div><p class="t-k">First 100 orders</p><p class="t-v">Three exclusive founding gifts</p><p class="t-val" data-tier-value="first">Value revealed soon</p></div></li>
+            <li><span class="n">02</span><div><p class="t-k">Next 400 orders</p><p class="t-v">Two exclusive founding gifts</p><p class="t-val" data-tier-value="next">Value revealed soon</p></div></li>
+            <li><span class="n">03</span><div><p class="t-k">Every member</p><p class="t-v">Early access before the public</p><p class="t-val">Plus your personal founding card</p></div></li>
+          </ol>
+          <p class="t-note rv d3">Founding gifts are reserved for the first 500 orders of the complete ritual.</p>
+          <form class="form rv d3" data-form="hero" novalidate>
+            <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+            <div class="fields">
+              <label for="hero-email" class="sr-only">Email address</label>
+              <input id="hero-email" class="input" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="Email address" />
+              <button class="btn" type="submit"><span>Join the Founders’ Club</span><span aria-hidden="true">→</span></button>
+            </div>
+            <p class="msg" role="alert"></p>
+            <p class="fine">Complimentary membership. By joining you agree to receive AURAKIYA launch emails. Unsubscribe anytime. <button type="button" data-modal="privacy">Privacy</button></p>
+          </form>
+          <div class="done" data-done></div>
+        </div>
       </div>
     </section>
 
@@ -704,7 +719,7 @@
       tick(); setInterval(tick, 30000);
     }
     // sticky CTA once the hero form is out of view (mobile)
-    const sticky = document.getElementById('sticky-cta'), heroForm = document.querySelector('.offer [data-form]'), finalSec = document.getElementById('join');
+    const sticky = document.getElementById('sticky-cta'), heroForm = document.querySelector('.fc [data-form]'), finalSec = document.getElementById('join');
     if (sticky && 'IntersectionObserver' in window) {
       let heroOut = false, finalIn = false; const upd = () => sticky.classList.toggle('on', heroOut && !finalIn && !document.getElementById('welcome').classList.contains('on') && !window.__akMember);
       new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting && e.boundingClientRect.top < 0; upd(); }).observe(heroForm);
@@ -825,7 +840,7 @@
 
     /* the brand film in its frame: vertical on tall screens, 16:9 on wide. Muted loop in view; "Sound on" restarts it with sound */
     (function brandFilm() {
-      const box = document.getElementById('filmbox'), v = document.getElementById('brand-film'), snd = document.getElementById('snd'); if (!box || !v) return;
+      const box = document.getElementById('filmbox'), v = document.getElementById('brand-film'); if (!box || !v) return;
       const tall = matchMedia('(max-aspect-ratio: 4/5)'), saveData = navigator.connection && navigator.connection.saveData; let shape = '';
       function load() {
         const k = tall.matches ? 'v' : 'h'; if (k === shape) return; shape = k;
@@ -835,11 +850,6 @@
       }
       load(); tall.addEventListener ? tall.addEventListener('change', load) : tall.addListener(load);
       if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!(reduce || saveData) || !v.muted) v.play().catch(() => {}); } else v.pause(); }, { threshold: 0.25 }).observe(box);
-      snd.addEventListener('click', () => {
-        const on = v.muted; v.muted = !on; snd.setAttribute('aria-pressed', on ? 'true' : 'false'); snd.querySelector('span').textContent = on ? 'Sound off' : 'Sound on';
-        if (on) { v.currentTime = 0; v.loop = false; v.play().catch(() => {}); track('film_sound_on', {}); } else { v.loop = true; }
-      });
-      v.addEventListener('ended', () => { track('film_complete', {}); v.muted = true; v.loop = true; snd.setAttribute('aria-pressed', 'false'); snd.querySelector('span').textContent = 'Sound on'; v.play().catch(() => {}); });
     })();
 
     /* welcome: personalised card the moment he joins */
