@@ -11,11 +11,11 @@
   <meta property="og:description" content="Premium skincare for men who rarely put themselves first." />
   <meta property="og:image" content="https://aurakiya-ochre.vercel.app/img/hero.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preload" as="image" href="../video/v3/hero-h.jpg" media="(min-aspect-ratio: 4/5)" />
-  <link rel="preload" as="image" href="../video/v3/hero-v.jpg" media="(max-aspect-ratio: 4/5)" />
+  <link rel="preload" as="image" href="../video/v3/film-h.jpg" media="(min-aspect-ratio: 4/5)" />
+  <link rel="preload" as="image" href="../video/v3/film-v.jpg" media="(max-aspect-ratio: 4/5)" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../js/lenis.css" />
   <script src="../js/lenis.min.js" defer></script>
   <style>
@@ -44,7 +44,7 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
     /* type */
-    .display { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.98; color: var(--bone-hi); }
+    .display { font-family: 'Barlow Semi Condensed', var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: -0.012em; line-height: 0.92; color: var(--bone-hi); }
     .bz { color: var(--bz-hi); } .muted { color: var(--muted); } .dim { color: var(--dim); }
     .label { font: 500 10.5px/1.4 var(--display); letter-spacing: 0.3em; text-transform: uppercase; }
     .lead { font-size: clamp(16px, 1.5vw, 19px); color: var(--muted); max-width: 440px; line-height: 1.55; }
@@ -91,7 +91,7 @@
     .done .label { color: var(--bz-hi); margin-bottom: 8px; } .done p { font-size: 14px; color: var(--muted); } .done strong { color: var(--bone-hi); font-weight: 500; }
 
     /* ── 01 hero: cinematic, low raking light ── */
-    .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; background: linear-gradient(160deg, #2A1A10, #141311 60%); }
+    .hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; background: radial-gradient(70% 45% at 50% 58%, rgba(176,122,82,0.13), rgba(20,19,17,0) 70%), #141311; }
     .hero-img { position: absolute; inset: 0; background: #141311 center / cover no-repeat; }
     .hero-img video { width: 100%; height: 100%; object-fit: cover; object-position: 60% 35%; filter: brightness(0.85); opacity: 0; transition: opacity 1.2s ease; }
     .hero-img video.on { opacity: 1; }
@@ -99,7 +99,7 @@
     html.motion .hero-img img { animation: settle 3.2s var(--slow) forwards, drift 28s 3.2s ease-in-out infinite alternate; }
     @keyframes settle { to { transform: scale(1.02); } }
     @keyframes drift { from { transform: scale(1.02) translate3d(0, 0, 0); } to { transform: scale(1.09) translate3d(-1.2%, -0.8%, 0); } }
-    .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background:
+    .hero::before { display: none; content: ''; position: absolute; inset: 0; z-index: 1; background:
       linear-gradient(0deg, rgba(20,19,17,0.92) 0%, rgba(20,19,17,0.55) 32%, rgba(20,19,17,0) 58%),
       linear-gradient(0deg, rgba(20,19,17,1) 0%, rgba(20,19,17,0) 34%),
       linear-gradient(180deg, rgba(20,19,17,0.7) 0%, rgba(20,19,17,0) 20%); }
@@ -175,16 +175,34 @@
     html.motion .lk-bar { transform: scaleX(0); transform-box: fill-box; transform-origin: center; animation: grow 0.9s var(--ease) 1.35s forwards; }
     @keyframes grow { to { transform: none; } }
     html.motion .lk-t { opacity: 0; animation: fade 1s var(--slow) 1.45s forwards; }
-    @media (min-width: 900px) {
+    @media (min-width: 900px) and (max-width: 1px) {
       .hero { align-items: center; }
       .hero::before { background: linear-gradient(270deg, rgba(20,19,17,0.9) 0%, rgba(20,19,17,0.62) 34%, rgba(20,19,17,0) 60%), linear-gradient(180deg, rgba(20,19,17,0.6) 0%, rgba(20,19,17,0) 22%) !important; }
       .hero-in { padding-top: 96px; padding-bottom: 64px; }
       .hero-stack { margin-left: auto; width: min(520px, 44%); }
       .lockup { width: 100%; margin-bottom: 40px; }
       .forged { font-size: clamp(3.4rem, 5.4vw, 5.6rem); }
-      .hero-img video { object-position: 32% 40%; }
     }
     @media (prefers-reduced-motion: reduce) { .lk-m path { fill-opacity: 1; stroke-opacity: 0; } }
+    /* the film, framed */
+    .hero-stack { align-items: center !important; text-align: center; width: 100% !important; margin: 0 auto !important; }
+    .lockup { width: min(70vw, 340px) !important; margin-bottom: 26px !important; }
+    .filmbox { position: relative; width: min(100%, calc(57svh * 9 / 16)); aspect-ratio: 9 / 16; overflow: hidden; background: #0D0C0B center / cover no-repeat;
+      border: 1px solid var(--line-bz); box-shadow: 0 50px 90px -40px rgba(0,0,0,0.9), 0 0 0 6px rgba(20,19,17,0.6); }
+    html.motion .filmbox { opacity: 0; transform: translateY(18px); animation: lkrise 1.2s var(--ease) 1.4s forwards; }
+    .filmbox video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .snd { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 12px; cursor: pointer;
+      border: 1px solid rgba(230,216,192,0.35); background: rgba(14,13,12,0.6); color: var(--bone); font: 600 9.5px var(--display); letter-spacing: 0.2em; text-transform: uppercase; }
+    .snd i { width: 0; height: 0; border-left: 7px solid var(--bone); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+    .snd[aria-pressed="true"] i { width: 8px; height: 9px; border: 0; border-left: 3px solid var(--bone); border-right: 3px solid var(--bone); }
+    .hero-line { margin: 22px auto 16px; max-width: 560px; color: #CFC4B0; font-size: 15.5px; line-height: 1.5; }
+    html.motion .hero-line { opacity: 0; animation: fade 1.2s var(--slow) 2.2s forwards; }
+    .hero-act { justify-content: center; }
+    .hero-in { padding-top: 84px !important; padding-bottom: 40px !important; }
+    @media (min-aspect-ratio: 4/5) {
+      .filmbox { aspect-ratio: 16 / 9; width: min(100%, 1120px, calc((100svh - 360px) * 16 / 9)); }
+      .lockup { width: min(40vw, 380px) !important; }
+    }
     /* big logo lives in the hero: header logo appears once you scroll */
     .hdr .logo { transition: opacity 0.6s; } .hdr:not(.solid) .logo { opacity: 0; pointer-events: none; }
     /* founding offer, right after the hero */
@@ -213,6 +231,16 @@
     .manifesto .lead { margin: 30px auto 0; max-width: 520px; }
     .manifesto .reminder { margin-top: 36px; color: var(--bz-hi); }
     .manifesto .ridge { max-width: 360px; margin: 0 auto 44px; }
+    .day { display: grid; grid-auto-flow: column; grid-auto-columns: 44%; gap: 10px; margin: 56px -20px 0; padding: 0 20px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; text-align: left; }
+    .day::-webkit-scrollbar { display: none; }
+    .day figure { position: relative; scroll-snap-align: start; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--line); background: #0D0C0B; }
+    .day img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease); }
+    .day figure:hover img { transform: scale(1.04); }
+    .day figure::after { content: ''; position: absolute; inset: 0 0 auto 0; height: 34%; background: linear-gradient(180deg, rgba(12,11,10,0.6), rgba(12,11,10,0)); pointer-events: none; }
+    .day figcaption { position: absolute; z-index: 1; left: 12px; top: 12px; display: flex; align-items: center; gap: 8px; font: 500 10px var(--display); letter-spacing: 0.24em; text-transform: uppercase; color: var(--bone); text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
+    .day figcaption::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--bone); opacity: 0.8; }
+    .day .now figcaption::before { background: var(--bz-hi); opacity: 1; box-shadow: 0 0 0 3px rgba(176,122,82,0.25); }
+    @media (min-width: 900px) { .day { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); grid-auto-columns: auto; margin: 72px 0 0; padding: 0; overflow: visible; } }
 
     /* ── 03 ritual: Cleanse · Balance · Hydrate (concealed) ── */
     .ritual-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 24px; margin-bottom: 36px; }
@@ -407,8 +435,6 @@
   <main id="top">
     <!-- 01 · Strength deserves care -->
     <section class="hero">
-      <div class="hero-img" id="hero-film-box"><video id="hero-film" muted playsinline loop preload="auto" aria-hidden="true"></video></div>
-      <div class="rake" aria-hidden="true"></div>
       <div class="wrap hero-in">
         <div class="hero-stack">
         <svg class="lockup" viewBox="140 296 1350 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AURAKIYA Men’s Skincare">
@@ -419,11 +445,12 @@
           <text class="lk-t" x="808" y="580" text-anchor="middle" fill="#E6D8C0" font-family="Montserrat, sans-serif" font-weight="500" font-size="46" letter-spacing="0.36em">MEN’S&#160;&#160;SKINCARE</text>
           <rect class="lk-bar" x="1282" y="558.5" width="124" height="11" fill="#B08155" />
         </svg>
-        <h1 class="h1 forged">
-          <span class="ln"><span>Strength</span></span>
-          <span class="ln"><span>deserves</span></span>
-          <span class="ln"><span>care.</span></span>
-        </h1>
+        <h1 class="sr-only">AURAKIYA. Strength deserves care. Premium skincare for men who rarely put themselves first.</h1>
+        <div class="filmbox" id="filmbox">
+          <video id="brand-film" muted playsinline loop preload="metadata" aria-label="AURAKIYA brand film"></video>
+          <button class="snd" type="button" id="snd" aria-pressed="false"><i aria-hidden="true"></i><span>Sound on</span></button>
+        </div>
+        <p class="hero-line">Premium skincare for men who rarely put themselves first.</p>
         <div class="hero-act">
           <a href="#offer" class="btn" data-cta="hero"><span>Join the Founders’ Club</span><span aria-hidden="true">→</span></a>
           <a href="#offer" class="scroll-cue label"><i aria-hidden="true"></i>Scroll</a>
@@ -464,9 +491,17 @@
       <div class="stone" id="stone" aria-hidden="true"></div>
       <div class="wrap">
         <svg class="ridge" viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 L 380 24 L 418 13 L 436 18 L 462 6 L 486 15 L 504 10 L 540 24 L 1000 24"/></svg>
-        <h2 class="display rv">For the men who carry more<br /><span class="dim">than they show.</span></h2>
+        <h2 class="display rv">For the men who<br />carry more<br /><span class="dim">than they show.</span></h2>
         <p class="lead rv d2">You show up for everyone else. This is your reminder to show up for yourself.</p>
         <p class="reminder label rv d3">Strength deserves care.</p>
+        <div class="day" aria-label="A day, from the AURAKIYA film">
+          <figure class="rv"><img src="../video/v3/day/welder.jpg" alt="A welder at work before sunrise" loading="lazy" /><figcaption>05:12 AM</figcaption></figure>
+          <figure class="rv d2"><img src="../video/v3/day/driver.jpg" alt="A man driving to work" loading="lazy" /><figcaption>07:55 AM</figcaption></figure>
+          <figure class="rv d3"><img src="../video/v3/day/city.jpg" alt="A man in a suit looking over the city" loading="lazy" /><figcaption>06:20 PM</figcaption></figure>
+          <figure class="rv"><img src="../video/v3/day/home.jpg" alt="A father and his daughter at home" loading="lazy" /><figcaption>07:45 PM</figcaption></figure>
+          <figure class="rv d2"><img src="../video/v3/day/look.jpg" alt="A man looking into the camera late at night" loading="lazy" /><figcaption>11:10 PM</figcaption></figure>
+          <figure class="rv d3 now"><img src="../video/v3/day/water.jpg" alt="A man washing his face" loading="lazy" /><figcaption>Now</figcaption></figure>
+        </div>
       </div>
     </section>
 
@@ -788,19 +823,23 @@
       });
     });
 
-    /* hero film: vertical cut on tall screens, landscape on wide; poster only for reduced motion / data saver */
-    (function heroFilm() {
-      const box = document.getElementById('hero-film-box'), v = document.getElementById('hero-film'); if (!box || !v) return;
+    /* the brand film in its frame: vertical on tall screens, 16:9 on wide. Muted loop in view; "Sound on" restarts it with sound */
+    (function brandFilm() {
+      const box = document.getElementById('filmbox'), v = document.getElementById('brand-film'), snd = document.getElementById('snd'); if (!box || !v) return;
       const tall = matchMedia('(max-aspect-ratio: 4/5)'), saveData = navigator.connection && navigator.connection.saveData; let shape = '';
       function load() {
         const k = tall.matches ? 'v' : 'h'; if (k === shape) return; shape = k;
-        box.style.backgroundImage = `url(../video/v3/hero-${k}.jpg)`;
-        if (reduce || saveData) return;
-        v.classList.remove('on'); v.poster = `../video/v3/hero-${k}.jpg`; v.src = `../video/v3/hero-${k}.mp4`; v.load();
-        v.oncanplay = () => { v.oncanplay = null; v.play().then(() => v.classList.add('on')).catch(() => {}); };
+        const t = v.currentTime || 0; box.style.backgroundImage = `url(../video/v3/film-${k}.jpg)`;
+        v.poster = `../video/v3/film-${k}.jpg`; v.src = `../video/v3/film-${k}.mp4`;
+        if (!(reduce || saveData) || !v.muted) { v.oncanplay = () => { v.oncanplay = null; if (t) v.currentTime = t; v.play().catch(() => {}); }; }
       }
       load(); tall.addEventListener ? tall.addEventListener('change', load) : tall.addListener(load);
-      if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (!v.src) return; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }).observe(box);
+      if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!(reduce || saveData) || !v.muted) v.play().catch(() => {}); } else v.pause(); }, { threshold: 0.25 }).observe(box);
+      snd.addEventListener('click', () => {
+        const on = v.muted; v.muted = !on; snd.setAttribute('aria-pressed', on ? 'true' : 'false'); snd.querySelector('span').textContent = on ? 'Sound off' : 'Sound on';
+        if (on) { v.currentTime = 0; v.loop = false; v.play().catch(() => {}); track('film_sound_on', {}); } else { v.loop = true; }
+      });
+      v.addEventListener('ended', () => { track('film_complete', {}); v.muted = true; v.loop = true; snd.setAttribute('aria-pressed', 'false'); snd.querySelector('span').textContent = 'Sound on'; v.play().catch(() => {}); });
     })();
 
     /* welcome: personalised card the moment he joins */
