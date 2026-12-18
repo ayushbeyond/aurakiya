@@ -142,7 +142,7 @@ function faceTextures(side, fin, status, base, W, H, aniso, member) {
       ctx.fillStyle = faint; tracked(ctx, '·  EDITION 001  ·  2026', pad + sw + 34 * k, H - 128 * k, 7 * k);
     } else {
       setFont(ctx, 500, 28 * k); ctx.fillStyle = faint;
-      tracked(ctx, 'MEN’S SKINCARE', pad, 104 * k, 8 * k); tracked(ctx, 'FOUNDERS’ CLUB', W - pad, 104 * k, 8 * k, 'right');
+      tracked(ctx, 'FOUNDERS’ CLUB', W - pad, 104 * k, 8 * k, 'right');
       // magnetic band
       ctx.fillStyle = pass === 'color' ? '#121010' : pass === 'rough' ? '#B4B4B4' : '#7A7A7A';
       ctx.fillRect(0, 180 * k, W, 220 * k);
