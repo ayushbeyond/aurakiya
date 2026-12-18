@@ -63,7 +63,7 @@
     /* header */
     .hdr { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background 0.6s, border-color 0.6s; border-bottom: 1px solid transparent; }
     .hdr.solid { background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
-    .hdr .wrap { height: 76px; display: flex; align-items: center; justify-content: center; gap: 16px; }
+    .hdr .wrap { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .hdr .logo svg { height: 18px; width: auto; }
     @media (max-width: 619px) { .hdr .wrap { height: 58px; } .hdr .logo svg { height: 14px; } .hdr .btn-line { min-height: 34px; padding: 0 11px; font-size: 9px; letter-spacing: 0.1em; } }
     .btn-line { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 18px; border: 1px solid var(--line-bz); background: transparent; cursor: pointer;
@@ -379,6 +379,73 @@
     .pref { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; border: 1px solid var(--line); margin-bottom: 10px; }
     .pref input { accent-color: var(--bz); width: 16px; height: 16px; }
 
+    /* ── premium template pass ── */
+    .hdr-meta { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 9.5px; }
+    .hdr-meta i { width: 5px; height: 5px; border-radius: 50%; background: var(--bz-hi); box-shadow: 0 0 0 3px rgba(176,122,82,0.2); }
+    @media (max-width: 619px) { .hdr-meta { font-size: 8.5px; letter-spacing: 0.18em; gap: 7px; } }
+    .idx { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 14px; margin-bottom: 44px; border-bottom: 1px solid var(--line); color: var(--dim); text-align: left; }
+    .idx b { color: var(--bz-hi); font-weight: 600; margin-right: 14px; }
+    /* hero stage: pinned while the film opens to full-bleed */
+    html.motion .hero { height: 190svh; display: block; overflow: visible; }
+    .hero-pin { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; }
+    html.motion .hero-pin { position: sticky; top: 0; height: 100svh; }
+    .filmwrap { position: relative; will-change: transform; transform-origin: center center; }
+    .film-cap { position: absolute; left: 0; right: 0; bottom: calc(100% + 12px); display: flex; justify-content: space-between; color: var(--muted); font-size: 9.5px; }
+    .film-cap b { color: var(--bz-hi); font-weight: 600; margin-right: 12px; }
+    .marks { position: absolute; inset: -9px; pointer-events: none; opacity: 0.7;
+      background: linear-gradient(var(--bone),var(--bone)) 0 0/16px 1px, linear-gradient(var(--bone),var(--bone)) 0 0/1px 16px,
+        linear-gradient(var(--bone),var(--bone)) 100% 0/16px 1px, linear-gradient(var(--bone),var(--bone)) 100% 0/1px 16px,
+        linear-gradient(var(--bone),var(--bone)) 0 100%/16px 1px, linear-gradient(var(--bone),var(--bone)) 0 100%/1px 16px,
+        linear-gradient(var(--bone),var(--bone)) 100% 100%/16px 1px, linear-gradient(var(--bone),var(--bone)) 100% 100%/1px 16px; background-repeat: no-repeat; }
+    @media (max-width: 619px) { .marks { inset: 6px; } .film-cap { left: 16px; right: 16px; bottom: auto; top: 14px; z-index: 3; color: var(--bone); } }
+    html.motion .filmwrap .filmbox { animation: none; opacity: 1; transform: none; }
+    html.motion .filmwrap { opacity: 0; animation: fade 1.2s var(--slow) 1.4s forwards; }
+    /* manifesto words light up */
+    .words .w { opacity: 0.14; transition: opacity 0.25s linear; }
+    html:not(.motion) .words .w { opacity: 1; }
+    /* a day: pinned horizontal strip */
+    .daypin { position: relative; border-top: 1px solid var(--line); }
+    html.motion .daypin { height: 340svh; }
+    .day-stage { padding: 88px 0 56px; overflow: hidden; }
+    html.motion .day-stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 70px 0 24px; }
+    .day-head .idx { margin-bottom: 26px; }
+    .day-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 30px; }
+    .day-row h2 { font-size: clamp(2rem, 5vw, 4.4rem); }
+    .day-clock { font: 700 clamp(1.8rem, 5vw, 4.4rem)/1 'Barlow Semi Condensed', var(--display); color: var(--bz-hi); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    @media (max-width: 619px) { .day-row { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 20px; } }
+    .day-track { display: flex; gap: 14px; padding: 0 max(20px, calc((100vw - 1280px) / 2 + 48px)); will-change: transform; overflow-x: auto; scrollbar-width: none; }
+    html.motion .day-track { overflow: visible; }
+    .day-track::-webkit-scrollbar { display: none; }
+    .dfig { position: relative; flex: none; height: min(52svh, 520px); aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--line); background: #0A0A09; margin: 0; }
+    .dfig img { width: 100%; height: 100%; object-fit: cover; }
+    .dfig::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0) 30%); }
+    .dfig figcaption { position: absolute; z-index: 1; left: 14px; top: 14px; font: 500 10px var(--display); letter-spacing: 0.24em; text-transform: uppercase; color: var(--bone); }
+    .dfig figcaption b { color: var(--bz-hi); font-weight: 600; margin-right: 10px; }
+    .day-end { flex: none; width: min(70vw, 420px); display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 6px 24px; }
+    .day-end .display { font-size: clamp(2rem, 4.4vw, 3.6rem); margin-top: 12px; }
+    /* ritual: numbered cards that stack */
+    .steps { display: block !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; }
+    .step { position: sticky !important; top: calc(84px + var(--i) * 14px); flex: none !important; width: 100%; aspect-ratio: auto !important; height: min(74svh, 660px); margin-bottom: 16svh; background: #0A0A09 !important; transform-origin: center top; will-change: transform; }
+    .step:last-child { margin-bottom: 0; }
+    .step .num { position: absolute; top: 24px; left: 24px; z-index: 2; font: 700 clamp(44px, 6vw, 76px)/0.9 'Barlow Semi Condensed', var(--display); color: var(--bz-hi); opacity: 1; }
+    .step h3 { font-family: 'Barlow Semi Condensed', var(--display) !important; font-size: clamp(2.2rem, 5vw, 4.2rem) !important; }
+    .swipe { display: none !important; }
+    @media (min-width: 820px) {
+      .step img { left: auto !important; right: 0; width: 48% !important; }
+      .step::after { background: linear-gradient(90deg, #0A0A09 50%, rgba(10,10,9,0) 64%) !important; }
+      .step .num { top: 48px; left: 56px; }
+      .step .cap { left: 56px !important; right: auto !important; width: 40%; top: 50%; bottom: auto !important; transform: translateY(-40%); }
+      .step .seal { right: 28px; top: 28px; }
+      .step p.line { font-size: 18px !important; } .step p.ben { font-size: 15px !important; max-width: 380px; }
+    }
+    /* founders: the copy holds while the card column scrolls */
+    @media (min-width: 1000px) { .f-grid { align-items: start !important; } .f-grid > div:first-child { position: sticky; top: 110px; } }
+    .o-row .boxes { display: none !important; }
+    .gift .box { background: transparent !important; border: 1px solid var(--line-bz); box-shadow: none !important; }
+    /* giant footer wordmark */
+    .ftr-mark { margin: 56px 0 8px; overflow: hidden; }
+    .ftr-mark svg { width: 100%; height: auto; display: block; will-change: transform; }
+
     /* floating join button: everywhere except while a signup form is on screen */
     .sticky-cta { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 55; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
       min-height: 52px; padding: 0 28px; white-space: nowrap; border-radius: 0; background: var(--bz); color: var(--bone-hi); font: 700 11px var(--display); letter-spacing: 0.18em; text-transform: uppercase;
@@ -440,12 +507,14 @@
             <path fill-rule="evenodd" d="M 1340 353 L 1376 353 L 1448 492 L 1408 492 L 1393 462 L 1323 462 L 1308 492 L 1268 492 Z M 1358 387 L 1380 434 L 1336 434 Z" />
           </g>
         </svg></a>
+      <span class="hdr-meta label">Edition 001 <i aria-hidden="true"></i> Founders’ Club open</span>
     </div>
   </header>
 
   <main id="top">
     <!-- 01 · Strength deserves care -->
-    <section class="hero">
+    <section class="hero" id="hero">
+      <div class="hero-pin">
       <div class="wrap hero-in">
         <div class="hero-stack">
         <svg class="lockup" viewBox="140 296 1350 206" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AURAKIYA">
@@ -454,15 +523,21 @@
           <g class="lk-w"><path fill="url(#lk-sheen)" d="M 404 353 L 441 353 L 441 422 A 40.5 35 0 0 0 522 422 L 522 353 L 559 353 L 559 422 A 77.5 70 0 0 1 404 422 Z" /><path fill="url(#lk-sheen)" fill-rule="evenodd" d="M 578 353 L 678 353 A 44 44 0 0 1 684.5 440.5 L 736 492 L 696 492 L 646 441 L 615 441 L 615 492 L 578 492 Z M 615 381 L 674 381 A 15.5 15.5 0 0 1 674 412 L 615 412 Z" /><path fill="url(#lk-sheen)" d="M 622 446 L 634 446 L 680 492 L 668 492 Z" /><path fill="url(#lk-sheen)" fill-rule="evenodd" d="M 806 353 L 842 353 L 914 492 L 874 492 L 859 462 L 789 462 L 774 492 L 734 492 Z M 824 387 L 846 434 L 802 434 Z" /><path fill="url(#lk-sheen)" d="M 922 353 L 959 353 L 959 409 L 1026 353 L 1076 353 L 993 421 L 1082 492 L 1030 492 L 969 441 L 959 449 L 959 492 L 922 492 Z" /><path fill="url(#lk-sheen)" d="M 1089 353 L 1126 353 L 1126 492 L 1089 492 Z" /><path fill="url(#lk-sheen)" d="M 1134 353 L 1178 353 L 1225 411 L 1272 353 L 1316 353 L 1244 438 L 1244 492 L 1206 492 L 1206 438 Z" /><path fill="url(#lk-sheen)" fill-rule="evenodd" d="M 1340 353 L 1376 353 L 1448 492 L 1408 492 L 1393 462 L 1323 462 L 1308 492 L 1268 492 Z M 1358 387 L 1380 434 L 1336 434 Z" /></g>
         </svg>
         <h1 class="sr-only">AURAKIYA. Strength deserves care. Premium skincare for men who rarely put themselves first.</h1>
-        <div class="filmbox" id="filmbox">
-          <video id="brand-film" muted playsinline loop preload="metadata" aria-label="AURAKIYA brand film"></video>
+        <div class="filmwrap" id="filmwrap">
+          <div class="film-cap label" id="filmcap"><span><b>01</b>Film — A day</span><span>00:34</span></div>
+          <div class="marks" id="marks" aria-hidden="true"></div>
+          <div class="filmbox" id="filmbox">
+            <video id="brand-film" muted playsinline loop preload="metadata" aria-label="AURAKIYA brand film"></video>
+          </div>
         </div>
         </div>
+      </div>
       </div>
     </section>
 
     <!-- 01b · The founding offer (moved out of the hero) -->
     <section class="sec fc" id="offer">
+      <div class="wrap"><p class="idx label rv"><span><b>02</b>Founders’ Club</span><span>AURAKIYA</span></p></div>
       <div class="wrap offer-grid">
         <div class="offer-copy">
           <p class="label bz rv">AURAKIYA Founders’ Club</p>
@@ -497,17 +572,23 @@
     <section class="sec manifesto">
       <div class="stone" id="stone" aria-hidden="true"></div>
       <div class="wrap">
-        <svg class="ridge" viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 L 380 24 L 418 13 L 436 18 L 462 6 L 486 15 L 504 10 L 540 24 L 1000 24"/></svg>
-        <h2 class="display rv">For the men who<br />carry more<br /><span class="dim">than they show.</span></h2>
+        <p class="idx label rv"><span><b>03</b>Manifesto</span><span>AURAKIYA</span></p>
+        <h2 class="display words" id="words">For the men who<br />carry more<br /><span class="dim">than they show.</span></h2>
         <p class="lead rv d2">You show up for everyone else. This is your reminder to show up for yourself.</p>
         <p class="reminder label rv d3">Strength deserves care.</p>
-        <div class="day" aria-label="A day, from the AURAKIYA film">
-          <figure class="rv"><img src="../video/v3/day/welder.jpg" alt="A welder at work before sunrise" loading="lazy" /><figcaption>05:12 AM</figcaption></figure>
-          <figure class="rv d2"><img src="../video/v3/day/driver.jpg" alt="A man driving to work" loading="lazy" /><figcaption>07:55 AM</figcaption></figure>
-          <figure class="rv d3"><img src="../video/v3/day/city.jpg" alt="A man in a suit looking over the city" loading="lazy" /><figcaption>06:20 PM</figcaption></figure>
-          <figure class="rv"><img src="../video/v3/day/home.jpg" alt="A father and his daughter at home" loading="lazy" /><figcaption>07:45 PM</figcaption></figure>
-          <figure class="rv d2"><img src="../video/v3/day/look.jpg" alt="A man looking into the camera late at night" loading="lazy" /><figcaption>11:10 PM</figcaption></figure>
-          <figure class="rv d3 now"><img src="../video/v3/day/water.jpg" alt="A man washing his face" loading="lazy" /><figcaption>Now</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 03b · A day, from the film (pinned horizontal) -->
+    <section class="daypin" id="day" aria-label="A day, from the AURAKIYA film">
+      <div class="day-stage">
+        <div class="wrap day-head">
+          <p class="idx label rv"><span><b>04</b>A day</span><span>AURAKIYA</span></p>
+          <div class="day-row"><h2 class="display">Every hour<br /><span class="dim">belongs to someone else.</span></h2><p class="day-clock" id="dayclock" aria-hidden="true">05:12 AM</p></div>
+        </div>
+        <div class="day-track" id="daytrack">
+          <figure class="dfig" data-t="05:12 AM"><img src="../video/v3/day/welder.jpg" alt="A welder at work before sunrise" loading="lazy" /><figcaption><b>01</b>05:12 AM</figcaption></figure><figure class="dfig" data-t="07:55 AM"><img src="../video/v3/day/driver.jpg" alt="A man driving to work" loading="lazy" /><figcaption><b>02</b>07:55 AM</figcaption></figure><figure class="dfig" data-t="06:20 PM"><img src="../video/v3/day/city.jpg" alt="A man in a suit looking over the city" loading="lazy" /><figcaption><b>03</b>06:20 PM</figcaption></figure><figure class="dfig" data-t="07:45 PM"><img src="../video/v3/day/home.jpg" alt="A father and his daughter at home" loading="lazy" /><figcaption><b>04</b>07:45 PM</figcaption></figure><figure class="dfig" data-t="11:10 PM"><img src="../video/v3/day/look.jpg" alt="A man looking into the camera late at night" loading="lazy" /><figcaption><b>05</b>11:10 PM</figcaption></figure><figure class="dfig now" data-t="Now"><img src="../video/v3/day/water.jpg" alt="A man washing his face" loading="lazy" /><figcaption><b>06</b>Now</figcaption></figure>
+          <div class="day-end"><p class="label bz">Now</p><p class="display">This one<br />is yours.</p></div>
         </div>
       </div>
     </section>
@@ -515,14 +596,15 @@
     <!-- 03 · The ritual -->
     <section class="sec">
       <div class="wrap">
+        <p class="idx label rv"><span><b>05</b>The ritual</span><span>AURAKIYA</span></p>
         <div class="ritual-head">
           <h2 class="display rv">The <span class="bz">ritual.</span></h2>
           <p class="lead rv d2" style="max-width:340px">Three essentials. Two minutes. No unnecessary steps. Revealed at launch.</p>
         </div>
         <div class="steps" id="steps">
-          <article class="step rv"><picture><source type="image/webp" srcset="../img/ritual-1.webp" /><img src="../img/ritual-1.jpg" alt="Silhouette of a pump bottle in low copper light" loading="lazy" /></picture><span class="seal label">Sealed</span><div class="cap"><h3>Cleanse</h3><p class="line">Wash off the day.</p><p class="ben">Clears sweat, oil and grime without stripping your skin.</p></div></article>
-          <article class="step rv d2"><picture><source type="image/webp" srcset="../img/ritual-2.webp" /><img src="../img/ritual-2.jpg" alt="Silhouette of a serum bottle in low copper light" loading="lazy" /></picture><span class="seal label">Sealed</span><div class="cap"><h3>Balance</h3><p class="line">Bring it back to level.</p><p class="ben">Targets dullness and tired-looking skin.</p></div></article>
-          <article class="step rv d3"><picture><source type="image/webp" srcset="../img/ritual-3.webp" /><img src="../img/ritual-3.jpg" alt="Silhouette of a jar in low copper light" loading="lazy" /></picture><span class="seal label">Sealed</span><div class="cap"><h3>Hydrate</h3><p class="line">Armour for tomorrow.</p><p class="ben">Lightweight, all-day hydration. No greasy finish.</p></div></article>
+          <article class="step rv" style="--i:0"><span class="num">01</span><picture><source type="image/webp" srcset="../img/ritual-1.webp" /><img src="../img/ritual-1.jpg" alt="Silhouette of a pump bottle in low copper light" loading="lazy" /></picture><span class="seal label">Sealed</span><div class="cap"><h3>Cleanse</h3><p class="line">Wash off the day.</p><p class="ben">Clears sweat, oil and grime without stripping your skin.</p></div></article>
+          <article class="step rv d2" style="--i:1"><span class="num">02</span><picture><source type="image/webp" srcset="../img/ritual-2.webp" /><img src="../img/ritual-2.jpg" alt="Silhouette of a serum bottle in low copper light" loading="lazy" /></picture><span class="seal label">Sealed</span><div class="cap"><h3>Balance</h3><p class="line">Bring it back to level.</p><p class="ben">Targets dullness and tired-looking skin.</p></div></article>
+          <article class="step rv d3" style="--i:2"><span class="num">03</span><picture><source type="image/webp" srcset="../img/ritual-3.webp" /><img src="../img/ritual-3.jpg" alt="Silhouette of a jar in low copper light" loading="lazy" /></picture><span class="seal label">Sealed</span><div class="cap"><h3>Hydrate</h3><p class="line">Armour for tomorrow.</p><p class="ben">Lightweight, all-day hydration. No greasy finish.</p></div></article>
         </div>
         <div class="swipe" aria-hidden="true"><span class="dots"><i class="on"></i><i></i><i></i></span><span class="label">Swipe to see all three <b>→</b></span></div>
         <ul class="benefits rv">
@@ -535,6 +617,7 @@
     <!-- 04 · Founders' Club -->
     <section class="sec founders" id="club">
       <div class="wrap">
+        <p class="idx label rv"><span><b>06</b>The first circle</span><span>AURAKIYA</span></p>
         <div class="f-grid">
           <div>
             <p class="label bz rv" style="margin-bottom:20px">AURAKIYA Founders’ Club</p>
@@ -572,7 +655,7 @@
     <section class="sec final" id="join">
       <div class="stone" aria-hidden="true"></div>
       <div class="wrap">
-        <svg class="ridge" viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 L 380 24 L 418 13 L 436 18 L 462 6 L 486 15 L 504 10 L 540 24 L 1000 24"/></svg>
+        <p class="idx label rv"><span><b>07</b>Join</span><span>AURAKIYA</span></p>
         <h2 class="display rv">Your place<br /><span class="bz">starts here.</span></h2>
         <p class="lead rv d2" style="margin-top:22px">Be part of the beginning. Get the first word when AURAKIYA is ready.</p>
         <form class="form rv d3" data-form="final" novalidate>
@@ -591,6 +674,7 @@
     <!-- 06 · Questions -->
     <section class="sec faq">
       <div class="wrap">
+        <p class="idx label rv"><span><b>08</b>Questions</span><span>AURAKIYA</span></p>
         <h2 class="display rv">Questions</h2>
         <div class="qs rv d2">
           <details><summary>What is the Founders’ Club?</summary><p>The first circle of AURAKIYA members. Membership is complimentary. Members get early access to the launch before the public, a personal founding member card, and the first chance at the founding gifts.</p></details>
@@ -627,6 +711,18 @@
           <a href="https://www.facebook.com/profile.php?id=61591446998956" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.6h2.6l.4-3H13.5V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a>
         </nav>
       </div>
+      <div class="ftr-mark" id="ftrmark" aria-hidden="true"><svg viewBox="140 296 1350 206" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fm-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6D8C0" stop-opacity="0.9"/><stop offset="1" stop-color="#E6D8C0" stop-opacity="0.08"/></linearGradient></defs><g fill="url(#fm-g)">
+            <path d="M 285 306 L 418 492 L 372 492 L 285 370 L 198 492 L 152 492 Z" />
+            <path d="M 206 492 L 241 446 L 253 459 L 269 440 L 282 454 L 308 416 L 370 492 L 357 492 L 310 441 L 305 455 L 298 448 L 283 473 L 269 462 L 253 474 L 241 464 L 213 492 Z" />
+            <path d="M 404 353 L 441 353 L 441 422 A 40.5 35 0 0 0 522 422 L 522 353 L 559 353 L 559 422 A 77.5 70 0 0 1 404 422 Z" />
+            <path fill-rule="evenodd" d="M 578 353 L 678 353 A 44 44 0 0 1 684.5 440.5 L 736 492 L 696 492 L 646 441 L 615 441 L 615 492 L 578 492 Z M 615 381 L 674 381 A 15.5 15.5 0 0 1 674 412 L 615 412 Z" />
+            <path d="M 622 446 L 634 446 L 680 492 L 668 492 Z" />
+            <path fill-rule="evenodd" d="M 806 353 L 842 353 L 914 492 L 874 492 L 859 462 L 789 462 L 774 492 L 734 492 Z M 824 387 L 846 434 L 802 434 Z" />
+            <path d="M 922 353 L 959 353 L 959 409 L 1026 353 L 1076 353 L 993 421 L 1082 492 L 1030 492 L 969 441 L 959 449 L 959 492 L 922 492 Z" />
+            <path d="M 1089 353 L 1126 353 L 1126 492 L 1089 492 Z" />
+            <path d="M 1134 353 L 1178 353 L 1225 411 L 1272 353 L 1316 353 L 1244 438 L 1244 492 L 1206 492 L 1206 438 Z" />
+            <path fill-rule="evenodd" d="M 1340 353 L 1376 353 L 1448 492 L 1408 492 L 1393 462 L 1323 462 L 1308 492 L 1268 492 Z M 1358 387 L 1380 434 L 1336 434 Z" />
+          </g></svg></div>
       <div class="ftr-bot">
         <span>© <span id="yr">2026</span> AURAKIYA. All rights reserved.</span>
         <nav><a href="mailto:admin@aurakiya.com" id="contact">Contact</a><button type="button" data-modal="privacy">Privacy Policy</button><button type="button" data-modal="terms">Terms</button><button type="button" data-modal="cookies">Cookie preferences</button></nav>
@@ -908,6 +1004,54 @@
     document.getElementById('modal-x').onclick = () => modal.classList.remove('on');
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('on'); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('on'); });
+
+    /* scroll engine: film opens, words light up, the day slides, cards stack, the wordmark rises */
+    (function scrollEngine() {
+      if (reduce) return;
+      const $ = (id) => document.getElementById(id), clamp = (x) => Math.max(0, Math.min(1, x)), ease = (x) => 1 - Math.pow(1 - x, 3);
+      const hero = $('hero'), fw = $('filmwrap'), box = $('filmbox'), lock = document.querySelector('.hero .lockup'), cap = $('filmcap'), marks = $('marks');
+      const words = $('words'), day = $('day'), track = $('daytrack'), clock = $('dayclock'), mark = $('ftrmark');
+      const cards = [...document.querySelectorAll('#steps .step')];
+      // split the manifesto into words
+      let W = [];
+      if (words) { words.querySelectorAll('br').forEach((b) => b.replaceWith(' \u2028 ')); const walk = (n) => { [...n.childNodes].forEach((c) => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach((t) => { if (t === ' \u2028 ' || t === '\u2028') { f.appendChild(document.createElement('br')); } else if (t.trim()) { const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = t; f.appendChild(sp); } else f.appendChild(document.createTextNode(' ')); }); c.replaceWith(f); } else walk(c); }); }; walk(words); W = [...words.querySelectorAll('.w')]; }
+      let base = null;
+      const pin = hero && hero.querySelector('.hero-pin');
+      function measure() { if (!fw || !pin) return; fw.style.transform = 'none'; const r = fw.getBoundingClientRect(), pr = pin.getBoundingClientRect(); base = { cx: r.left + r.width / 2 - pr.left, cy: r.top + r.height / 2 - pr.top, w: r.width, h: r.height }; }
+      let tick = false;
+      function frame() {
+        tick = false; const vw = innerWidth, vh = innerHeight;
+        if (hero && fw && base) {
+          const r = hero.getBoundingClientRect(), range = hero.offsetHeight - vh;
+          const p = ease(clamp(-r.top / (range * 0.72)));
+          const S = Math.max(vw / base.w, vh / base.h), sc = 1 + (S - 1) * p;
+          fw.style.transform = `translate3d(${(vw / 2 - base.cx) * p}px, ${(vh / 2 - base.cy) * p}px, 0) scale(${sc})`;
+          const fade = String(1 - clamp(p * 2.2)); if (lock) lock.style.opacity = fade; cap.style.opacity = fade; marks.style.opacity = String(0.7 * (1 - clamp(p * 2.2)));
+          box.style.borderColor = `rgba(230,216,192,${0.12 * (1 - p)})`;
+        }
+        if (W.length) {
+          const r = words.getBoundingClientRect(), p = clamp((vh * 0.82 - r.top) / (vh * 0.62)), n = p * W.length;
+          W.forEach((w, i) => { w.style.opacity = String(0.14 + 0.86 * clamp(n - i)); });
+        }
+        if (day && track) {
+          const r = day.getBoundingClientRect(), range = day.offsetHeight - vh, p = clamp(-r.top / range);
+          const max = track.scrollWidth - vw; track.style.transform = `translate3d(${-max * p}px, 0, 0)`;
+          const figs = track.querySelectorAll('.dfig'), k = Math.min(figs.length - 1, Math.floor(p * figs.length));
+          const t = figs[k] && figs[k].dataset.t; if (t && clock.textContent !== t) clock.textContent = t;
+        }
+        cards.forEach((c, i) => {
+          const nx = cards[i + 1]; if (!nx) return;
+          const top = 84 + (i + 1) * 14, nr = nx.getBoundingClientRect(), cover = clamp((vh - nr.top) / (vh - top));
+          c.style.transform = `scale(${1 - 0.06 * cover})`; c.style.filter = `brightness(${1 - 0.55 * cover})`;
+        });
+        if (mark) { const r = mark.getBoundingClientRect(), p = clamp((vh - r.top) / (r.height + vh * 0.25)); mark.firstElementChild.style.transform = `translate3d(0, ${(1 - ease(p)) * 40}%, 0)`; }
+      }
+      const req = () => { if (!tick) { tick = true; requestAnimationFrame(frame); } };
+      addEventListener('scroll', req, { passive: true });
+      addEventListener('resize', () => { measure(); req(); });
+      addEventListener('load', () => { measure(); req(); });
+      measure(); req();
+    })();
 
     /* Lenis + slow parallax */
     addEventListener('DOMContentLoaded', () => {
