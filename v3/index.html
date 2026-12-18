@@ -11,7 +11,8 @@
   <meta property="og:description" content="Premium skincare for men who rarely put themselves first." />
   <meta property="og:image" content="https://aurakiya-ochre.vercel.app/img/hero.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preload" as="image" href="../img/hero.webp" type="image/webp" />
+  <link rel="preload" as="image" href="../video/v3/hero-h.jpg" media="(min-aspect-ratio: 4/5)" />
+  <link rel="preload" as="image" href="../video/v3/hero-v.jpg" media="(max-aspect-ratio: 4/5)" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
@@ -91,7 +92,9 @@
 
     /* ── 01 hero: cinematic, low raking light ── */
     .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; background: linear-gradient(160deg, #2A1A10, #141311 60%); }
-    .hero-img { position: absolute; inset: 0; }
+    .hero-img { position: absolute; inset: 0; background: #141311 center / cover no-repeat; }
+    .hero-img video { width: 100%; height: 100%; object-fit: cover; object-position: 60% 35%; filter: brightness(0.85); opacity: 0; transition: opacity 1.2s ease; }
+    .hero-img video.on { opacity: 1; }
     .hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 30%; filter: grayscale(1) contrast(1.15) brightness(0.78) sepia(0.18); transform: scale(1.08); will-change: transform; }
     html.motion .hero-img img { animation: settle 3.2s var(--slow) forwards, drift 28s 3.2s ease-in-out infinite alternate; }
     @keyframes settle { to { transform: scale(1.02); } }
@@ -361,7 +364,7 @@
   <main id="top">
     <!-- 01 · Strength deserves care -->
     <section class="hero">
-      <div class="hero-img"><picture><source type="image/webp" srcset="../img/hero.webp" /><img id="hero-photo" src="../img/hero.jpg" alt="Black and white profile portrait of a bearded man in low light" fetchpriority="high" /></picture></div>
+      <div class="hero-img" id="hero-film-box"><video id="hero-film" muted playsinline loop preload="auto" aria-hidden="true"></video></div>
       <div class="rake" aria-hidden="true"></div>
       <div class="wrap hero-in">
         <svg class="mono rv" viewBox="145 300 280 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -724,6 +727,21 @@
         finally { btn.disabled = false; }
       });
     });
+
+    /* hero film: vertical cut on tall screens, landscape on wide; poster only for reduced motion / data saver */
+    (function heroFilm() {
+      const box = document.getElementById('hero-film-box'), v = document.getElementById('hero-film'); if (!box || !v) return;
+      const tall = matchMedia('(max-aspect-ratio: 4/5)'), saveData = navigator.connection && navigator.connection.saveData; let shape = '';
+      function load() {
+        const k = tall.matches ? 'v' : 'h'; if (k === shape) return; shape = k;
+        box.style.backgroundImage = `url(../video/v3/hero-${k}.jpg)`;
+        if (reduce || saveData) return;
+        v.classList.remove('on'); v.poster = `../video/v3/hero-${k}.jpg`; v.src = `../video/v3/hero-${k}.mp4`; v.load();
+        v.oncanplay = () => { v.oncanplay = null; v.play().then(() => v.classList.add('on')).catch(() => {}); };
+      }
+      load(); tall.addEventListener ? tall.addEventListener('change', load) : tall.addListener(load);
+      if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (!v.src) return; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }).observe(box);
+    })();
 
     /* welcome: personalised card the moment he joins */
     const wl = document.getElementById('welcome');
