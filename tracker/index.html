@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#000000" />
+  <title>AURAKIYA — Launch Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Montserrat:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #000; --char: #0C0B0A; --char-2: #121110; --line: rgba(230,216,192,0.12); --bone: #E6D8C0; --bone-hi: #F2E8D6; --muted: #A69C8C; --dim: #6F675C; --bz: #8A4E2B; --bz-hi: #B07A52; --ok: #8FA68A;
+      --head: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; --label: 'Montserrat', sans-serif; --body: 'Inter', system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { background: var(--bg); color: var(--bone); font: 400 15px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    @media (min-width: 768px) { .wrap { padding: 0 44px; } }
+    .label { font: 600 10px/1.4 var(--label); letter-spacing: 0.22em; text-transform: uppercase; }
+    .display { font-family: var(--head); font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.92; color: var(--bone-hi); }
+    .bz { color: var(--bz-hi); }
+
+    .hdr { position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .hdr .wrap { height: 60px; display: flex; align-items: center; justify-content: space-between; }
+    .hdr svg { height: 15px; width: auto; display: block; }
+    .hdr .label { color: var(--muted); font-size: 9px; }
+
+    .top { padding: 56px 0 30px; }
+    .top h1 { font-size: clamp(2.8rem, 9vw, 5.6rem); margin: 14px 0 18px; }
+    .top p { color: #CFC4B0; max-width: 620px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); margin-top: 30px; }
+    .stats div { padding: 18px 16px; }
+    .stats div + div { border-left: 1px solid var(--line); }
+    .stats strong { display: block; font: 700 clamp(30px, 6vw, 46px)/0.9 var(--head); color: var(--bone-hi); }
+    .stats span { display: block; margin-top: 8px; color: var(--dim); font-size: 8.5px; }
+    .bar { height: 3px; background: var(--line); margin-top: 14px; }
+    .bar i { display: block; height: 100%; background: var(--bz-hi); }
+    .upd { margin-top: 12px; color: var(--dim); }
+
+    .sec-idx { display: flex; justify-content: space-between; gap: 16px; padding: 48px 0 14px; border-bottom: 1px solid var(--line); color: var(--dim); }
+    .sec-idx b { color: var(--bz-hi); font-weight: 600; margin-right: 12px; }
+
+    /* Daud: now */
+    .now { display: grid; gap: 12px; margin-top: 20px; }
+    @media (min-width: 820px) { .now { grid-template-columns: 1fr 1fr; } }
+    .now article { position: relative; background: linear-gradient(160deg, rgba(138,78,43,0.2), rgba(138,78,43,0.03) 60%), var(--char); border: 1px solid rgba(176,122,82,0.45); padding: 26px 24px 24px; }
+    .now .n { font: 700 54px/0.85 var(--head); color: var(--bz-hi); }
+    .now h3 { font: 700 30px/1 var(--head); text-transform: uppercase; color: var(--bone-hi); margin: 14px 0 10px; }
+    .now p { color: #D3C8B5; font-size: 14.5px; }
+    .now ol { margin: 12px 0 0 18px; color: #D3C8B5; font-size: 14.5px; display: grid; gap: 6px; }
+    .now .go { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 12px 16px; background: var(--bz); color: var(--bone-hi); text-decoration: none; }
+    .now .go:hover { background: #9A5A33; }
+    .now .why { margin-top: 16px; color: var(--dim); font-size: 12.5px; }
+
+    /* list */
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 20px; }
+    .tabs button { cursor: pointer; padding: 10px 14px; background: transparent; border: 1px solid var(--line); color: var(--muted); }
+    .tabs button[aria-pressed="true"] { background: var(--bone); color: #0B0A09; border-color: var(--bone); }
+    .tabs button em { font-style: normal; opacity: 0.6; margin-left: 6px; }
+    .group { margin-top: 26px; }
+    .group > h4 { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; color: var(--muted); }
+    .group > h4 i { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
+    .group[data-s="now"] > h4 i { background: var(--bz-hi); box-shadow: 0 0 0 4px rgba(176,122,82,0.2); }
+    .group[data-s="doing"] > h4 i { background: var(--bone); }
+    .group[data-s="done"] > h4 i { background: var(--ok); }
+    .task { display: grid; grid-template-columns: 22px 1fr; gap: 4px 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+    @media (min-width: 820px) { .task { grid-template-columns: 22px 1fr 150px; align-items: start; } }
+    .box { width: 18px; height: 18px; margin-top: 3px; border: 1px solid rgba(230,216,192,0.35); display: grid; place-items: center; }
+    .task.done .box { background: var(--ok); border-color: var(--ok); }
+    .task.done .box::after { content: ''; width: 8px; height: 4px; border-left: 2px solid #0B0A09; border-bottom: 2px solid #0B0A09; transform: rotate(-45deg) translate(1px, -1px); }
+    .task h5 { font: 600 15.5px/1.35 var(--body); color: var(--bone-hi); }
+    .task.done h5 { color: var(--muted); }
+    .task p { grid-column: 2; color: var(--muted); font-size: 13.5px; margin-top: 3px; }
+    .task p a { color: var(--bz-hi); }
+    .meta { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    @media (min-width: 820px) { .meta { grid-column: 3; grid-row: 1 / span 2; justify-content: flex-end; margin-top: 2px; } }
+    .chip { padding: 5px 8px; border: 1px solid var(--line); color: var(--muted); font-size: 8.5px; white-space: nowrap; }
+    .chip.daud { border-color: rgba(176,122,82,0.55); color: var(--bz-hi); }
+    .chip.beyond { color: var(--bone); }
+    .chip.date { border-color: transparent; color: var(--dim); padding-right: 0; }
+
+    .log { margin-top: 18px; }
+    .log li { list-style: none; display: grid; grid-template-columns: 74px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); color: #CFC4B0; font-size: 14px; }
+    .log li span { color: var(--dim); }
+
+    .links { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 20px; }
+    @media (min-width: 768px) { .links { grid-template-columns: repeat(3, 1fr); } }
+    .links a { display: block; background: var(--char); padding: 20px; text-decoration: none; }
+    .links a:hover { background: var(--char-2); }
+    .links b { display: block; font: 700 22px/1 var(--head); text-transform: uppercase; color: var(--bone-hi); margin-top: 8px; }
+    .links span.label { color: var(--bz-hi); }
+
+    .ftr { padding: 56px 0 40px; margin-top: 56px; border-top: 1px solid var(--line); color: var(--dim); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="wrap">
+      <a href="../v3/" aria-label="AURAKIYA"><svg viewBox="140 296 1350 206" xmlns="http://www.w3.org/2000/svg"><g fill="#E6D8C0">
+        <path d="M 285 306 L 418 492 L 372 492 L 285 370 L 198 492 L 152 492 Z" />
+        <path d="M 206 492 L 241 446 L 253 459 L 269 440 L 282 454 L 308 416 L 370 492 L 357 492 L 310 441 L 305 455 L 298 448 L 283 473 L 269 462 L 253 474 L 241 464 L 213 492 Z" />
+        <path d="M 404 353 L 441 353 L 441 422 A 40.5 35 0 0 0 522 422 L 522 353 L 559 353 L 559 422 A 77.5 70 0 0 1 404 422 Z" />
+        <path fill-rule="evenodd" d="M 578 353 L 678 353 A 44 44 0 0 1 684.5 440.5 L 736 492 L 696 492 L 646 441 L 615 441 L 615 492 L 578 492 Z M 615 381 L 674 381 A 15.5 15.5 0 0 1 674 412 L 615 412 Z" />
+        <path d="M 622 446 L 634 446 L 680 492 L 668 492 Z" />
+        <path fill-rule="evenodd" d="M 806 353 L 842 353 L 914 492 L 874 492 L 859 462 L 789 462 L 774 492 L 734 492 Z M 824 387 L 846 434 L 802 434 Z" />
+        <path d="M 922 353 L 959 353 L 959 409 L 1026 353 L 1076 353 L 993 421 L 1082 492 L 1030 492 L 969 441 L 959 449 L 959 492 L 922 492 Z" />
+        <path d="M 1089 353 L 1126 353 L 1126 492 L 1089 492 Z" />
+        <path d="M 1134 353 L 1178 353 L 1225 411 L 1272 353 L 1316 353 L 1244 438 L 1244 492 L 1206 492 L 1206 438 Z" />
+        <path fill-rule="evenodd" d="M 1340 353 L 1376 353 L 1448 492 L 1408 492 L 1393 462 L 1323 462 L 1308 492 L 1268 492 Z M 1358 387 L 1380 434 L 1336 434 Z" />
+      </g></svg></a>
+      <span class="label">Launch tracker · Daud × Beyond</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="top">
+      <p class="label bz">Pre-launch · Edition 001</p>
+      <h1 class="display">Launch<br /><span class="bz">tracker.</span></h1>
+      <p>Everything we’re doing for the AURAKIYA launch: what’s done, what we’re working on, and the two things we need from Daud right now.</p>
+      <div class="stats" id="stats"></div>
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      <p class="upd label" id="upd"></p>
+    </section>
+
+    <p class="sec-idx label"><span><b>01</b>Daud · your two things now</span><span>Then we send the next two</span></p>
+    <div class="now" id="now"></div>
+
+    <p class="sec-idx label"><span><b>02</b>Every task</span><span>Owner · status</span></p>
+    <div class="tabs" role="toolbar" aria-label="Filter tasks" id="tabs"></div>
+    <div id="list"></div>
+
+    <p class="sec-idx label"><span><b>03</b>Links</span><span>Latest versions</span></p>
+    <div class="links">
+      <a href="../v3/"><span class="label">Website</span><b>Pre-launch site →</b></a>
+      <a href="../video/v3/film-v.mp4"><span class="label">Film</span><b>Brand film, vertical →</b></a>
+      <a href="../playbook/"><span class="label">Strategy</span><b>Pricing playbook →</b></a>
+    </div>
+
+    <p class="sec-idx label"><span><b>04</b>Updates</span><span>Newest first</span></p>
+    <ul class="log" id="log"></ul>
+  </main>
+
+  <footer class="wrap"><div class="ftr label"><span>AURAKIYA · Internal</span><span>Maintained by Beyond Branding</span></div></footer>
+
+  <script>
+    /* ── EDIT HERE: the whole tracker is driven by this data ── */
+    const UPDATED = '19 Dec 2026';
+    const NOW = [ // Daud's two things right now
+      { title: 'Film feedback', body: 'Watch the brand film at the top of the site and send one voice note: what you love and what to change. Pacing, shots, words, music, anything.',
+        why: 'The film gets locked first, then we design how it lives on the site.', cta: 'Watch the film', href: '../v3/' },
+      { title: 'Confirm the founding offer', steps: ['Is it first 100 / next 400 orders, or first 100 subscribers?', 'Roughly what is each founding gift worth in USD? A range is fine.'],
+        why: 'The offer and stated gift values go on the site, in the emails and anchor the price.' },
+    ];
+    // s: now | doing | next | waiting | done   ·   o: daud | beyond | both
+    const TASKS = [
+      { t: 'Film feedback (voice note)', o: 'daud', s: 'now', a: 'Film' },
+      { t: 'Confirm founding offer and gift values', o: 'daud', s: 'now', a: 'Offer' },
+      { t: 'Send the pre-launch signup page reference', o: 'daud', s: 'waiting', a: 'Website', n: 'Daud mentioned he’ll send it.' },
+      { t: 'Positioning: how broad is “more than skincare”?', o: 'daud', s: 'waiting', a: 'Brand', n: 'Sets the hero line and the film’s end card.' },
+      { t: 'Forged Edition: yes or no, and a rough price', o: 'daud', s: 'waiting', a: 'Offer', n: 'The premium anchor from the <a href="../playbook/">playbook</a>.' },
+      { t: 'Founding story (a few lines) and one proof point', o: 'daud', s: 'waiting', a: 'Brand', n: 'Ingredient or result claim, for the site and emails.' },
+      { t: 'Packaging and unboxing decisions', o: 'daud', s: 'waiting', a: 'Product', n: 'Metal card for the first 100, the 05:12 AM note, the box.' },
+      { t: 'Setup call: Klaviyo, GA4, Meta Pixel, signup sheet', o: 'both', s: 'waiting', a: 'Tech', n: '30 minutes. Tracking is already built in; it needs the account IDs.' },
+      { t: 'Buy licences for the stock footage', o: 'daud', s: 'waiting', a: 'Film', n: 'Required before the site goes public.' },
+
+      { t: 'Film V4 from Daud’s feedback, with the new emblem on the end card', o: 'beyond', s: 'next', a: 'Film' },
+      { t: 'Design how the film lives on the site', o: 'beyond', s: 'next', a: 'Website', n: 'After the film is locked.' },
+      { t: 'Use the handle everywhere: 3 essentials · 2 minutes · 0 unnecessary steps', o: 'beyond', s: 'next', a: 'Brand' },
+      { t: 'Draft aspirational hero lines for Daud to pick', o: 'beyond', s: 'next', a: 'Brand' },
+      { t: 'Share the pre-launch email sequence for review', o: 'beyond', s: 'next', a: 'Email' },
+      { t: 'Add the Forged Edition and gift values to the site', o: 'beyond', s: 'next', a: 'Website', n: 'Once Daud confirms.' },
+      { t: 'Connect signups, analytics and pixel', o: 'beyond', s: 'next', a: 'Tech', n: 'After the setup call.' },
+      { t: 'Shopify store plan', o: 'beyond', s: 'next', a: 'Store' },
+      { t: 'Go live on the final domain', o: 'both', s: 'next', a: 'Launch' },
+
+      { t: 'Premium pricing playbook', o: 'beyond', s: 'done', a: 'Strategy', d: '18 Dec', n: '<a href="../playbook/">aurakiya-ochre.vercel.app/playbook</a>' },
+      { t: 'Remove “Men’s skincare” from the emblem everywhere', o: 'beyond', s: 'done', a: 'Brand', d: '18 Dec' },
+      { t: 'Pre-launch site V3: film hero, logo motion, Founders’ Club, manifesto, “A day”, ritual cards', o: 'beyond', s: 'done', a: 'Website', d: '18 Dec' },
+      { t: 'Brand film V3, vertical and horizontal, with voiceover and score', o: 'beyond', s: 'done', a: 'Film', d: '18 Dec' },
+      { t: 'Personal founding card, invite link and referral tracking on signup', o: 'beyond', s: 'done', a: 'Website', d: '17 Dec' },
+      { t: 'Pre-launch email sequence drafted', o: 'beyond', s: 'done', a: 'Email', d: '17 Dec' },
+      { t: 'Social profile branding plan', o: 'beyond', s: 'done', a: 'Social', d: '17 Dec' },
+      { t: 'Kick-off call and meeting minutes', o: 'both', s: 'done', a: 'Project', d: '17 Dec' },
+      { t: 'Customer avatars and brand strategy', o: 'beyond', s: 'done', a: 'Strategy', d: '17 Dec' },
+    ];
+    const LOG = [
+      ['19 Dec', 'Launch tracker created. Daud’s two things now: film feedback and the founding offer.'],
+      ['18 Dec', 'Premium pricing playbook shared. Daud: “AAMAZING, this makes everything easy and clearer.”'],
+      ['18 Dec', '“Men’s skincare” removed from the emblem across the site and the founding card.'],
+      ['18 Dec', 'Site V3 reworked: film hero, Founders’ Club section, “A day” scroll, stacking ritual cards.'],
+      ['18 Dec', 'Brand film V3 delivered. Daud: perfect the film first, then build it into the site.'],
+    ];
+    /* ── end of data ── */
+
+    const OWN = { daud: 'Daud', beyond: 'Beyond', both: 'Daud + Beyond' };
+    const STAT = [['now', 'Daud · do now'], ['waiting', 'Waiting on Daud · next up'], ['doing', 'Beyond · in progress'], ['next', 'Beyond · up next'], ['done', 'Done']];
+    const $ = (id) => document.getElementById(id);
+    $('upd').textContent = 'Last updated ' + UPDATED;
+    const done = TASKS.filter((t) => t.s === 'done').length, daud = TASKS.filter((t) => (t.o === 'daud' || t.o === 'both') && t.s !== 'done').length;
+    $('stats').innerHTML = [[TASKS.length, 'Tasks'], [done, 'Done'], [TASKS.length - done, 'Open'], [daud, 'With Daud']].map(([n, l]) => `<div><strong>${n}</strong><span class="label">${l}</span></div>`).join('');
+    $('bar').style.width = Math.round(done / TASKS.length * 100) + '%';
+    $('now').innerHTML = NOW.map((x, i) => `<article><span class="n">0${i + 1}</span><h3>${x.title}</h3>${x.body ? `<p>${x.body}</p>` : ''}${x.steps ? `<ol>${x.steps.map((s) => `<li>${s}</li>`).join('')}</ol>` : ''}${x.href ? `<a class="go label" href="${x.href}">${x.cta} <span aria-hidden="true">→</span></a>` : `<p class="go label" style="background:transparent;border:1px solid rgba(176,122,82,.5);color:var(--bz-hi);font-size:10px">Reply on WhatsApp</p>`}<p class="why">${x.why}</p></article>`).join('');
+    $('log').innerHTML = LOG.map(([d, t]) => `<li><span class="label">${d}</span>${t}</li>`).join('');
+    const FILTERS = [['all', 'All'], ['daud', 'Daud'], ['beyond', 'Beyond'], ['done', 'Done']];
+    let f = 'all';
+    function render() {
+      const pick = (t) => f === 'all' ? true : f === 'done' ? t.s === 'done' : (t.o === f || t.o === 'both') && t.s !== 'done';
+      $('tabs').innerHTML = FILTERS.map(([k, l]) => `<button class="label" type="button" data-f="${k}" aria-pressed="${k === f}">${l}<em>${TASKS.filter((t) => { const o = f; f = k; const r = pick(t); f = o; return r; }).length}</em></button>`).join('');
+      $('list').innerHTML = STAT.map(([s, name]) => {
+        const items = TASKS.filter((t) => t.s === s && pick(t)); if (!items.length) return '';
+        return `<section class="group" data-s="${s}"><h4 class="label"><i></i>${name}</h4>${items.map((t) => `<div class="task${t.s === 'done' ? ' done' : ''}"><span class="box" aria-hidden="true"></span><h5>${t.t}</h5>${t.n ? `<p>${t.n}</p>` : ''}<div class="meta"><span class="chip label ${t.o}">${OWN[t.o]}</span><span class="chip label">${t.a}</span>${t.d ? `<span class="chip label date">${t.d}</span>` : ''}</div></div>`).join('')}</section>`;
+      }).join('');
+      $('tabs').querySelectorAll('button').forEach((b) => b.onclick = () => { f = b.dataset.f; render(); });
+    }
+    render();
+  </script>
+</body>
+</html>
