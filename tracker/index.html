@@ -146,35 +146,44 @@
 
   <script>
     /* ── EDIT HERE: the whole tracker is driven by this data ── */
-    const UPDATED = '19 Dec 2026';
+    const UPDATED = '19 Dec 2026, 7:30 PM IST';
     const NOW = [ // Daud's two things right now
-      { title: 'Film feedback', body: 'Watch the brand film at the top of the site and send one voice note: what you love and what to change. Pacing, shots, words, music, anything.',
-        why: 'The film gets locked first, then we design how it lives on the site.', cta: 'Watch the film', href: '../v3/' },
-      { title: 'Confirm the founding offer', steps: ['Is it first 100 / next 400 orders, or first 100 subscribers?', 'Roughly what is each founding gift worth in USD? A range is fine.'],
-        why: 'The offer and stated gift values go on the site, in the emails and anchor the price.' },
+      { title: 'One line: what is AURAKIYA?', body: 'You said we’re more than a skincare brand. In one sentence, what are we? This becomes the slogan on the film’s final frame and the site’s hero line.',
+        why: 'The film’s ending now centres on Join the Founders’ Club with one slogan. This line is that slogan.' },
+      { title: 'Book the 30-minute setup call', steps: ['Klaviyo (emails), GA4 and Meta Pixel: we connect your accounts.', 'Where signups should land (we can use a Google Sheet).'],
+        why: 'Everything is built and tracking is wired in; it just needs your accounts so signups and emails go live.' },
     ];
     // s: now | doing | next | waiting | done   ·   o: daud | beyond | both
     const TASKS = [
-      { t: 'Film feedback (voice note)', o: 'daud', s: 'now', a: 'Film' },
-      { t: 'Confirm founding offer and gift values', o: 'daud', s: 'now', a: 'Offer' },
+      { t: 'One line: what is AURAKIYA? (the slogan)', o: 'daud', s: 'now', a: 'Brand' },
+      { t: 'Setup call: Klaviyo, GA4, Meta Pixel, signup sheet', o: 'both', s: 'now', a: 'Tech', n: '30 minutes. Tracking is already built in; it needs the account IDs.' },
+      { t: 'Retail value of the founding gifts', o: 'daud', s: 'waiting', a: 'Offer', n: 'Once sourcing and pricing are final.' },
       { t: 'Send the pre-launch signup page reference', o: 'daud', s: 'waiting', a: 'Website', n: 'Daud mentioned he’ll send it.' },
-      { t: 'Positioning: how broad is “more than skincare”?', o: 'daud', s: 'waiting', a: 'Brand', n: 'Sets the hero line and the film’s end card.' },
       { t: 'Forged Edition: yes or no, and a rough price', o: 'daud', s: 'waiting', a: 'Offer', n: 'The premium anchor from the <a href="../playbook/">playbook</a>.' },
       { t: 'Founding story (a few lines) and one proof point', o: 'daud', s: 'waiting', a: 'Brand', n: 'Ingredient or result claim, for the site and emails.' },
       { t: 'Packaging and unboxing decisions', o: 'daud', s: 'waiting', a: 'Product', n: 'Metal card for the first 100, the 05:12 AM note, the box.' },
-      { t: 'Setup call: Klaviyo, GA4, Meta Pixel, signup sheet', o: 'both', s: 'waiting', a: 'Tech', n: '30 minutes. Tracking is already built in; it needs the account IDs.' },
       { t: 'Buy licences for the stock footage', o: 'daud', s: 'waiting', a: 'Film', n: 'Required before the site goes public.' },
 
-      { t: 'Film V4 from Daud’s feedback, with the new emblem on the end card', o: 'beyond', s: 'next', a: 'Film' },
+      { t: 'Film V4: a more creative opening', o: 'beyond', s: 'doing', a: 'Film' },
+      { t: 'Film V4: subtitles for the whole film', o: 'beyond', s: 'doing', a: 'Film' },
+      { t: 'Film V4: a magical face-wash moment (the first feeling of the product)', o: 'beyond', s: 'doing', a: 'Film', n: 'Sourcing premium slow-motion footage.' },
+      { t: 'Film V4: correct AURAKIYA pronunciation in the voiceover', o: 'beyond', s: 'doing', a: 'Film', n: 'From Daud’s voice note: Aura · Kiya.' },
+      { t: 'Film V4: final frame centres Join the Founders’ Club with one slogan, new emblem', o: 'beyond', s: 'doing', a: 'Film' },
       { t: 'Design how the film lives on the site', o: 'beyond', s: 'next', a: 'Website', n: 'After the film is locked.' },
       { t: 'Use the handle everywhere: 3 essentials · 2 minutes · 0 unnecessary steps', o: 'beyond', s: 'next', a: 'Brand' },
       { t: 'Draft aspirational hero lines for Daud to pick', o: 'beyond', s: 'next', a: 'Brand' },
-      { t: 'Share the pre-launch email sequence for review', o: 'beyond', s: 'next', a: 'Email' },
+      { t: 'Update the email sequence with the confirmed offer, then share for review', o: 'beyond', s: 'next', a: 'Email' },
       { t: 'Add the Forged Edition and gift values to the site', o: 'beyond', s: 'next', a: 'Website', n: 'Once Daud confirms.' },
+      { t: 'Point every call to action at Join the Founders’ Club', o: 'beyond', s: 'next', a: 'Website', n: 'The main objective for all content.' },
       { t: 'Connect signups, analytics and pixel', o: 'beyond', s: 'next', a: 'Tech', n: 'After the setup call.' },
       { t: 'Shopify store plan', o: 'beyond', s: 'next', a: 'Store' },
       { t: 'Go live on the final domain', o: 'both', s: 'next', a: 'Launch' },
 
+      { t: 'Film feedback from Daud', o: 'daud', s: 'done', a: 'Film', d: '19 Dec' },
+      { t: 'Founding offer confirmed: Oud body bar + face towel (first 100), face towel (next 400), founding subscription pricing for 3 months', o: 'daud', s: 'done', a: 'Offer', d: '19 Dec' },
+      { t: 'AURAKIYA pronunciation voice note', o: 'daud', s: 'done', a: 'Brand', d: '19 Dec' },
+      { t: 'Site: film plays on phones (full screen, tap-to-play fallback)', o: 'beyond', s: 'done', a: 'Website', d: '19 Dec' },
+      { t: 'Site: confirmed founding offer added', o: 'beyond', s: 'done', a: 'Website', d: '19 Dec' },
       { t: 'Premium pricing playbook', o: 'beyond', s: 'done', a: 'Strategy', d: '18 Dec', n: '<a href="../playbook/">aurakiya-ochre.vercel.app/playbook</a>' },
       { t: 'Remove “Men’s skincare” from the emblem everywhere', o: 'beyond', s: 'done', a: 'Brand', d: '18 Dec' },
       { t: 'Pre-launch site V3: film hero, logo motion, Founders’ Club, manifesto, “A day”, ritual cards', o: 'beyond', s: 'done', a: 'Website', d: '18 Dec' },
@@ -186,6 +195,8 @@
       { t: 'Customer avatars and brand strategy', o: 'beyond', s: 'done', a: 'Strategy', d: '17 Dec' },
     ];
     const LOG = [
+      ['19 Dec', 'Daud sent film feedback, the founding offer and the AURAKIYA pronunciation. Film V4 is in progress.'],
+      ['19 Dec', 'Site fixed for phones: the film now fills the screen and plays. Confirmed founding offer is live on the site.'],
       ['19 Dec', 'Launch tracker created. Daud’s two things now: film feedback and the founding offer.'],
       ['18 Dec', 'Premium pricing playbook shared. Daud: “AAMAZING, this makes everything easy and clearer.”'],
       ['18 Dec', '“Men’s skincare” removed from the emblem across the site and the founding card.'],
