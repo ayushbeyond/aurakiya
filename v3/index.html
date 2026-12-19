@@ -191,6 +191,10 @@
       border: 1px solid rgba(230,216,192,0.12); }
     html.motion .filmbox { opacity: 0; transform: translateY(18px); animation: lkrise 1.2s var(--ease) 1.4s forwards; }
     .filmbox video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .filmtap { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; border: 0; cursor: pointer; background: rgba(0,0,0,0.35); color: var(--bone); font: 600 10px var(--display); letter-spacing: 0.24em; text-transform: uppercase; }
+    .filmtap[hidden] { display: none; }
+    .filmtap i { position: relative; width: 72px; height: 72px; border-radius: 50%; border: 1px solid rgba(230,216,192,0.6); background: rgba(0,0,0,0.35); }
+    .filmtap i::after { content: ''; position: absolute; left: 29px; top: 24px; border-left: 18px solid var(--bone); border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
     .snd { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 12px; cursor: pointer;
       border: 1px solid rgba(230,216,192,0.35); background: rgba(14,13,12,0.6); color: var(--bone); font: 600 9.5px var(--display); letter-spacing: 0.2em; text-transform: uppercase; }
     .snd i { width: 0; height: 0; border-left: 7px solid var(--bone); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
@@ -446,6 +450,16 @@
     .ftr-mark { margin: 56px 0 8px; overflow: hidden; }
     .ftr-mark svg { width: 100%; height: auto; display: block; will-change: transform; }
 
+    /* phones: the film fills the screen, logo over the top */
+    @media (max-width: 619px) and (max-aspect-ratio: 4/5) {
+      .hero-in { padding: 0 !important; }
+      .hero-stack { position: relative; }
+      .filmwrap { width: 100vw; height: 100svh; }
+      .filmbox { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; border: 0 !important; }
+      .filmbox::after { content: ''; position: absolute; inset: 0 0 auto 0; height: 26%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0.75), rgba(0,0,0,0)); }
+      .hero .lockup { position: absolute; top: calc(78px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 3; width: 44vw !important; margin: 0 !important; }
+      .film-cap, .marks { display: none !important; }
+    }
     /* floating join button: everywhere except while a signup form is on screen */
     .sticky-cta { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 55; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
       min-height: 52px; padding: 0 28px; white-space: nowrap; border-radius: 0; background: var(--bz); color: var(--bone-hi); font: 700 11px var(--display); letter-spacing: 0.18em; text-transform: uppercase;
@@ -527,7 +541,8 @@
           <div class="film-cap label" id="filmcap"><span><b>01</b>Film — A day</span><span>00:34</span></div>
           <div class="marks" id="marks" aria-hidden="true"></div>
           <div class="filmbox" id="filmbox">
-            <video id="brand-film" muted playsinline loop preload="metadata" aria-label="AURAKIYA brand film"></video>
+            <video id="brand-film" muted autoplay playsinline webkit-playsinline loop preload="auto" aria-label="AURAKIYA brand film"></video>
+            <button class="filmtap" id="filmtap" type="button" hidden aria-label="Play the AURAKIYA film"><i aria-hidden="true"></i><span>Play the film</span></button>
           </div>
         </div>
         </div>
@@ -548,11 +563,11 @@
         </div>
         <div class="offer-side">
           <ol class="tiers2 rv d2">
-            <li><span class="n">01</span><div><p class="t-k">First 100 orders</p><p class="t-v">Three exclusive founding gifts</p><p class="t-val" data-tier-value="first">Value revealed soon</p></div></li>
-            <li><span class="n">02</span><div><p class="t-k">Next 400 orders</p><p class="t-v">Two exclusive founding gifts</p><p class="t-val" data-tier-value="next">Value revealed soon</p></div></li>
+            <li><span class="n">01</span><div><p class="t-k">First 100 customers</p><p class="t-v">A luxury Oud exfoliating body bar and a 100% cotton AURAKIYA face towel</p><p class="t-val">Plus founding pricing on an optional subscription for your first three months.</p></div></li>
+            <li><span class="n">02</span><div><p class="t-k">Next 400 customers</p><p class="t-v">A premium AURAKIYA face towel</p><p class="t-val">Plus founding pricing on an optional subscription for your first three months.</p></div></li>
             <li><span class="n">03</span><div><p class="t-k">Every member</p><p class="t-v">Early access before the public</p><p class="t-val">Plus your personal founding card</p></div></li>
           </ol>
-          <p class="t-note rv d3">Founding gifts are reserved for the first 500 orders of the complete ritual.</p>
+          <p class="t-note rv d3">Complimentary. Founding gifts are reserved for the first 500 customers.</p>
           <form class="form rv d3" data-form="hero" novalidate>
             <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
             <div class="fields">
@@ -625,15 +640,15 @@
             <ul class="privs rv d3">
               <li><span>Early access</span><em>Shop the launch before the public.</em></li>
               <li><span>Your founding card</span><em>Your name and member number, issued the moment you join.</em></li>
-              <li><span>The founding offer</span><em>Exclusive founding gifts, reserved for the first 500 complete-ritual orders.</em></li>
+              <li><span>The founding offer</span><em>Complimentary founding gifts and founding subscription pricing, reserved for the first 500 customers.</em></li>
             </ul>
             <div class="offer rv d3">
-              <div class="o-row"><span class="boxes" aria-hidden="true"><i class="sb"></i><i class="sb"></i><i class="sb"></i></span><div class="o-txt"><p class="o-k">First 100 orders</p><p class="o-v">Three exclusive founding gifts</p></div><p class="o-val" data-tier-value="first">Value revealed soon</p></div>
-              <div class="o-row"><span class="boxes" aria-hidden="true"><i class="sb"></i><i class="sb"></i></span><div class="o-txt"><p class="o-k">Next 400 orders</p><p class="o-v">Two exclusive founding gifts</p></div><p class="o-val" data-tier-value="next">Value revealed soon</p></div>
+              <div class="o-row"><span class="boxes" aria-hidden="true"><i class="sb"></i><i class="sb"></i><i class="sb"></i></span><div class="o-txt"><p class="o-k">First 100 customers</p><p class="o-v">Oud exfoliating body bar + face towel</p></div><p class="o-val">+ 3 months founding pricing</p></div>
+              <div class="o-row"><span class="boxes" aria-hidden="true"><i class="sb"></i><i class="sb"></i></span><div class="o-txt"><p class="o-k">Next 400 customers</p><p class="o-v">AURAKIYA face towel</p></div><p class="o-val">+ 3 months founding pricing</p></div>
             </div>
             <div class="gift rv d4">
               <div class="box" aria-hidden="true"><svg viewBox="145 300 280 200" aria-hidden="true"><path fill="#E6D8C0" d="M 285 306 L 418 492 L 372 492 L 285 370 L 198 492 L 152 492 Z"/><path fill="#E6D8C0" d="M 206 492 L 241 446 L 253 459 L 269 440 L 282 454 L 308 416 L 370 492 L 357 492 L 310 441 L 305 455 L 298 448 L 283 473 L 269 462 L 253 474 L 241 464 L 213 492 Z"/></svg></div>
-              <div><h3>The founding gifts</h3><p>Sealed until launch. Revealed to members first.</p></div>
+              <div><h3>The founding gifts</h3><p>A luxury Oud exfoliating body bar and a 100% cotton AURAKIYA face towel. Complimentary, for the first customers only.</p></div>
             </div>
           </div>
           <div class="card-col rv d2">
@@ -645,7 +660,7 @@
               </div>
             </div>
             <p class="fc-hint label">Your name. Your number. Edition 001.</p>
-            <p class="scarcity rv">Membership is open to everyone. The founding gifts are not: once 500 complete-ritual orders are placed, they’re gone.</p>
+            <p class="scarcity rv">Membership is open to everyone. The founding gifts are not: once the first 500 customers have ordered, they’re gone.</p>
           </div>
         </div>
       </div>
@@ -678,7 +693,7 @@
         <h2 class="display rv">Questions</h2>
         <div class="qs rv d2">
           <details><summary>What is the Founders’ Club?</summary><p>The first circle of AURAKIYA members. Membership is complimentary. Members get early access to the launch before the public, a personal founding member card, and the first chance at the founding gifts.</p></details>
-          <details><summary>What counts as a qualifying order?</summary><p>An order of the complete ritual: Cleanse, Balance and Hydrate together. The first 100 receive three exclusive founding gifts, the next 400 receive two.</p></details>
+          <details><summary>What counts as a qualifying order?</summary><p>An order of the complete ritual: Cleanse, Balance and Hydrate together. The first 100 customers receive a luxury Oud exfoliating body bar and a 100% cotton AURAKIYA face towel; the next 400 receive the face towel. Both get founding pricing on an optional subscription for the first three months.</p></details>
           <details><summary>How does early access work?</summary><p>Before launch, members receive a private link that opens the store ahead of the public. We’ll email you 48 hours before it opens.</p></details>
           <details><summary>When do you launch?</summary><p>Soon. Members hear the date first.</p></details>
           <details><summary>Where do you ship?</summary><p>AURAKIYA launches in the United States first.</p></details>
@@ -931,10 +946,17 @@
         const k = tall.matches ? 'v' : 'h'; if (k === shape) return; shape = k;
         const t = v.currentTime || 0; box.style.backgroundImage = `url(../video/v3/film-${k}.jpg)`;
         v.poster = `../video/v3/film-${k}.jpg`; v.src = `../video/v3/film-${k}.mp4`;
-        if (!(reduce || saveData) || !v.muted) { v.oncanplay = () => { v.oncanplay = null; if (t) v.currentTime = t; v.play().catch(() => {}); }; }
+        v.load(); if (t) v.currentTime = t;
+        if (!(reduce || saveData)) tryPlay();
       }
+      const tap = document.getElementById('filmtap');
+      function tryPlay() { const pr = v.play(); if (pr && pr.catch) pr.catch(() => tap.hidden = false); }
+      v.addEventListener('playing', () => { tap.hidden = true; });
+      tap.addEventListener('click', () => { tap.hidden = true; v.muted = false; v.loop = false; v.currentTime = 0; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); track('film_play_tap', {}); });
+      v.addEventListener('ended', () => { v.muted = true; v.loop = true; v.play().catch(() => {}); });
+      if (reduce || saveData) tap.hidden = false;
       load(); tall.addEventListener ? tall.addEventListener('change', load) : tall.addListener(load);
-      if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!(reduce || saveData) || !v.muted) v.play().catch(() => {}); } else v.pause(); }, { threshold: 0.25 }).observe(box);
+      if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!(reduce || saveData) || !v.muted) tryPlay(); } else v.pause(); }, { threshold: 0.25 }).observe(box);
     })();
 
     /* welcome: personalised card the moment he joins */
@@ -996,7 +1018,7 @@
     const modal = document.getElementById('modal'), mb = document.getElementById('modal-body');
     const PAGES = {
       privacy: () => `<h3>Privacy Policy</h3><p><strong>What we collect.</strong> Your first name, email address, when and where you signed up, and campaign tags from the link you followed.</p><p><strong>Why.</strong> To send AURAKIYA launch emails, including Founders’ Club access, and to issue your founding member card. We never sell your information.</p><p><strong>Cookies.</strong> Analytics (Google Analytics) and advertising (Meta Pixel) load only if you allow them. Your browser’s Global Privacy Control signal is honoured.</p><p><strong>Your rights.</strong> Unsubscribe from any email, or ask for access or deletion at <a href="mailto:${CONFIG.contactEmail}" style="color:var(--bz-hi)">${CONFIG.contactEmail}</a>.</p><p style="font-size:12px">Pre-launch draft: registered company details to be added before public launch.</p>`,
-      terms: () => `<h3>Terms</h3><p>Founders’ Club membership is complimentary and gives early access to the launch and a founding member card. Founding gifts are reserved for the first 500 qualifying orders of the complete ritual (three gifts for the first 100, two for the next 400), subject to terms shared at launch. No purchase obligation.</p><p>© AURAKIYA. All rights reserved.</p>`,
+      terms: () => `<h3>Terms</h3><p>Founders’ Club membership is complimentary and gives early access to the launch and a founding member card. Founding gifts are reserved for the first 500 qualifying orders of the complete ritual (an Oud exfoliating body bar and face towel for the first 100, a face towel for the next 400, plus founding pricing on an optional subscription for three months), subject to terms shared at launch. No purchase obligation.</p><p>© AURAKIYA. All rights reserved.</p>`,
       cookies: () => `<h3>Cookie preferences</h3><label class="pref"><span><strong>Analytics</strong><br><span class="muted" style="font-size:12px">Google Analytics, page performance</span></span><input id="p-a" type="checkbox" ${consent && consent.analytics ? 'checked' : ''}></label><label class="pref"><span><strong>Advertising</strong><br><span class="muted" style="font-size:12px">Meta Pixel, campaign measurement</span></span><input id="p-m" type="checkbox" ${consent && consent.marketing ? 'checked' : ''}></label><button class="btn" id="p-save" style="width:100%;margin-top:6px">Save</button>`
     };
     function open(k) { mb.innerHTML = PAGES[k](); modal.classList.add('on'); const s = document.getElementById('p-save'); if (s) s.onclick = () => { setConsent({ analytics: document.getElementById('p-a').checked, marketing: document.getElementById('p-m').checked }); modal.classList.remove('on'); }; }
