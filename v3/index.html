@@ -11,8 +11,8 @@
   <meta property="og:description" content="Premium skincare for men who rarely put themselves first." />
   <meta property="og:image" content="https://aurakiya-ochre.vercel.app/img/hero.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preload" as="image" href="../video/v3/film-h.jpg" media="(min-aspect-ratio: 4/5)" />
-  <link rel="preload" as="image" href="../video/v3/film-v.jpg" media="(max-aspect-ratio: 4/5)" />
+  <link rel="preload" as="image" href="../video/v3/film10-h.jpg" media="(min-aspect-ratio: 4/5)" />
+  <link rel="preload" as="image" href="../video/v3/film10-v.jpg" media="(max-aspect-ratio: 4/5)" />
   <link rel="stylesheet" href="../brand-guidelines/fonts/fonts.css" />
   <link rel="preload" as="image" href="../img/ambient-copper.jpg" />
   <link rel="stylesheet" href="../js/lenis.css" />
@@ -980,9 +980,9 @@
       function load() {
         const k = tall.matches ? 'v' : 'h'; if (k === shape) return;
         const t = v.currentTime || 0; shape = k;
-        box.style.backgroundImage = `url(../video/v3/film-${k}.jpg)`;
-        v.poster = `../video/v3/film-${k}.jpg`;
-        v.src = `../video/v3/film-${k}.mp4`;
+        box.style.backgroundImage = `url(../video/v3/film10-${k}.jpg)`;
+        v.poster = `../video/v3/film10-${k}.jpg`;
+        v.src = `../video/v3/film10-${k}.mp4`;
         v.load();
         if (t) v.addEventListener('loadedmetadata', () => { v.currentTime = Math.min(t, v.duration || t); }, {once:true});
         if (pausedByUser && !started) tap.hidden = false; else tryPlay();

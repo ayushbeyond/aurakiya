@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AURAKIYA® — Strength Deserves Care | Luxury Men's Skincare</title>
+  <meta name="description" content="Premium men's skincare crafted for the men who rarely put themselves first. Join the AURAKIYA Founders' Club for priority launch access and an exclusive complimentary founding gift." />
+  <meta name="theme-color" content="#0B0A0B" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="AURAKIYA® — Strength Deserves Care" />
+  <meta property="og:description" content="Premium men’s skincare for the men who rarely put themselves first. Join the Founders’ Club." />
+  <meta property="og:image" content="https://aurakiya-ochre.vercel.app/img/hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="js/lenis.css" />
+  <script src="js/lenis.min.js" defer></script>
+
+  <!-- Google Fonts: Archivo (display + labels), Inter Tight (body), Montserrat (logo lockup) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Inter+Tight:wght@400;500;600&family=Montserrat:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+
+  <script>
+    tailwind.config = {
+      theme: {
+        borderRadius: { none: '0', sm: '2px', DEFAULT: '2px', md: '2px', lg: '2px', xl: '2px', '2xl': '2px', '3xl': '3px', full: '2px' },
+        extend: {
+          colors: {
+            obsidian: '#050505',
+            charcoal: '#0E0D0E',
+            basalt: '#141314',
+            umber: '#453027',
+            ember: '#FF6D29',
+            emberHover: '#FF8247',
+            copperDeep: '#B84714',
+            stoneWarm: '#F2EFEA',
+            mineral: '#BABABA'
+          },
+          fontFamily: {
+            display: ['Archivo', 'Helvetica Neue', 'sans-serif'],
+            sans: ['Inter Tight', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['Archivo', 'Helvetica Neue', 'sans-serif'],
+            tagline: ['Montserrat', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --obsidian: #050505;
+      --charcoal: #161316;
+      --basalt: #1B181A;
+      --umber: #453027;
+      --ember: #FF6D29;
+      --ember-hover: #FF8247;
+      --copper-deep: #B84714;
+      --stone-warm: #F2EFEA;
+      --mineral: #BABABA;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--obsidian);
+      color: #FFFFFF;
+      font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle 3% Cinematic Film Grain */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0.032;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* Hero Molten Horizon Atmospheric Glow */
+    .hero-molten-horizon {
+      background:
+        radial-gradient(ellipse 95% 58% at 58% 106%, rgba(255, 109, 41, 0.62) 0%, rgba(184, 71, 20, 0.42) 32%, rgba(69, 48, 39, 0.24) 56%, rgba(11, 10, 11, 0) 80%),
+        radial-gradient(ellipse 65% 42% at 80% 42%, rgba(255, 109, 41, 0.14) 0%, rgba(11, 10, 11, 0) 68%),
+        linear-gradient(180deg, #000000 0%, #050404 68%, #0B0807 100%);
+    }
+
+    /* Curved Horizon Arch Mask at bottom of Hero */
+    .hero-horizon-arc {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: -140px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse 60% 70% at 50% 0%, rgba(255, 109, 41, 0.32) 0%, rgba(69, 48, 39, 0.14) 45%, transparent 72%);
+      border-top: 1px solid rgba(255, 109, 41, 0.42);
+      pointer-events: none;
+    }
+
+    /* Infinite Marquee Animation */
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 34s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Kinetic Horizontal Ember Light-Streak Banner */
+    .ember-streak-banner {
+      background:
+        radial-gradient(ellipse 110% 34% at 62% 52%, rgba(255, 155, 82, 0.85) 0%, rgba(255, 109, 41, 0.62) 26%, rgba(184, 71, 20, 0.34) 52%, rgba(11, 10, 11, 0) 78%),
+        linear-gradient(100deg, #0B0A0B 0%, #1A0D08 26%, #453027 52%, #FF6D29 74%, #2B1209 92%, #0B0A0B 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .ember-streak-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(11, 10, 11, 0.92) 0%, rgba(11, 10, 11, 0.12) 34%, rgba(255, 155, 82, 0.18) 50%, rgba(11, 10, 11, 0.15) 66%, rgba(11, 10, 11, 0.96) 100%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 155, 82, 0.06) 0px,
+          rgba(255, 155, 82, 0.06) 1px,
+          transparent 1px,
+          transparent 5px
+        );
+      pointer-events: none;
+    }
+
+    /* Architectural Horizon Cards (Section 04) */
+    .horizon-card {
+      background:
+        radial-gradient(ellipse 110% 62% at 50% 108%, rgba(255, 109, 41, 0.56) 0%, rgba(184, 71, 20, 0.28) 34%, rgba(69, 48, 39, 0.18) 56%, rgba(17, 16, 17, 0) 80%),
+        #111011;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.35s ease, transform 0.35s ease;
+    }
+    .horizon-card:hover {
+      border-color: rgba(255, 109, 41, 0.45);
+      transform: translateY(-4px);
+    }
+
+    /* Founders' Club Expanding Accordion Strip */
+    .club-card {
+      transition: flex 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s ease, border-color 0.35s ease;
+    }
+    @media (min-width: 1024px) {
+      .club-card {
+        flex: 1 1 0%;
+        min-height: 310px;
+      }
+      .club-card.is-expanded {
+        flex: 2.15 1 0%;
+      }
+    }
+
+    /* Interactive 3D-Tilt Digital Founders' Pass */
+    .founders-pass-wrap {
+      perspective: 1100px;
+    }
+    .founders-pass {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+      background:
+        radial-gradient(circle at 85% 18%, rgba(255, 109, 41, 0.22) 0%, rgba(69, 48, 39, 0.12) 38%, rgba(11, 10, 11, 0) 68%),
+        linear-gradient(135deg, #191618 0%, #0E0D0E 52%, #1C1513 100%);
+      border: 1px solid rgba(255, 109, 41, 0.34);
+      box-shadow: 0 28px 70px -20px rgba(0, 0, 0, 0.85), 0 0 40px -15px rgba(255, 109, 41, 0.2);
+    }
+    .founders-pass-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 50%), rgba(255, 165, 115, 0.22), transparent 70%);
+    }
+    .founders-pass:hover .founders-pass-glare {
+      opacity: 1;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pulsing Ember Dot */
+    @keyframes pulse-ember {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 109, 41, 0.7); }
+      60% { box-shadow: 0 0 0 7px rgba(255, 109, 41, 0); }
+    }
+    .dot-pulse {
+      animation: pulse-ember 2.2s infinite;
+    }
+
+    /* Glassmorphic Header & Modals */
+    .obsidian-glass {
+      background: rgba(11, 10, 11, 0.72);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+
+    /* 2D hero monogram: draws in, then a slow ember light sweep */
+    .mono-wrap { position: relative; width: min(100%, 580px); aspect-ratio: 290 / 206; perspective: 900px; }
+    .mono-wrap::before {
+      content: ''; position: absolute; left: -18%; right: -18%; top: -10%; bottom: -30%; z-index: -1; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(255, 109, 41, 0.55), rgba(184, 71, 20, 0.2) 55%, rgba(255, 109, 41, 0));
+      filter: blur(14px); animation: mono-breathe 6s ease-in-out infinite;
+    }
+    @keyframes mono-breathe { 50% { opacity: 0.55; transform: scale(0.96); } }
+    .mono-3d { position: relative; transform-style: preserve-3d; will-change: transform; }
+    .mono { position: relative; display: block; width: 100%; height: auto; overflow: visible; transform: translateZ(0); }
+    .mono-layer { position: absolute; inset: 0; width: 100%; height: auto; overflow: visible; opacity: 0; transition: opacity 1.1s ease 1.7s; pointer-events: none; }
+    .mono-3d.is-on .mono-layer { opacity: 1; }
+    .mono-layer.is-last { filter: drop-shadow(0 34px 40px rgba(0, 0, 0, 0.7)); }
+    .mono .mp { stroke: #FF8247; stroke-width: 1.6; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); fill-opacity: 0;
+      transition: stroke-dashoffset 1.4s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s), fill-opacity 0.8s ease calc(var(--d, 0s) + 1s), stroke-width 0.6s ease calc(var(--d, 0s) + 1.3s); }
+    .mono .ridge { stroke: #FF6D29; }
+    .mono.is-on .mp { stroke-dashoffset: 0; fill-opacity: 1; stroke-width: 0; }
+    .mono .mono-sheen { opacity: 0; transition: opacity 0.8s 2.3s; }
+    .mono.is-on .mono-sheen { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .mono .mp { transition: none; stroke-dashoffset: 0; fill-opacity: 1; stroke-width: 0; }
+      .mono .mono-sheen, .mono-wrap::before { display: none; animation: none; }
+    }
+
+    /* Maturity pass: expanded grotesk, quieter labels, metal surfaces */
+    .font-display { font-stretch: 116%; letter-spacing: -0.01em; }
+    .font-mono { font-stretch: 112%; font-weight: 500; }
+    .btn-metal {
+      background: linear-gradient(180deg, #FF9358 0%, #FF6D29 42%, #D4561C 58%, #9E3A10 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 236, 222, 0.7), inset 0 -1px 0 rgba(0, 0, 0, 0.35), 0 10px 24px -12px rgba(255, 109, 41, 0.6);
+      transition: filter 0.3s ease, translate 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-metal:hover { filter: brightness(1.08) saturate(1.05); }
+    .tile-metal {
+      background: linear-gradient(160deg, #1D1B1C 0%, #0E0D0E 55%, #141213 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-top: 1px solid rgba(255, 109, 41, 0.55);
+    }
+    .mono .mono-gloss { opacity: 0; transition: opacity 1s 2.1s; }
+    .mono.is-on .mono-gloss { opacity: 1; }
+    .mono-wrap::before { opacity: 0.7; }
+
+    /* Hero headline: lines rise in on load */
+    .hl-line { display: block; overflow: hidden; padding-bottom: 0.04em; }
+    .hl-line > span { transform: translateY(105%); animation: hl-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .hl-line:nth-child(2) > span { animation-delay: 0.1s; }
+    .hl-line:nth-child(3) > span { animation-delay: 0.2s; }
+    @keyframes hl-rise { to { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .hl-line > span { animation: none; transform: none; } }
+
+    /* Section 01: cinematic portrait */
+    .purpose-portrait {
+      position: absolute; inset: 0 0 0 auto; width: 62%;
+      background: url('img/hero.webp') 72% 28% / cover no-repeat;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
+    }
+    .purpose-portrait::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 45% 55% at 62% 40%, rgba(255, 109, 41, 0.28), rgba(255, 109, 41, 0) 70%);
+      mix-blend-mode: screen;
+    }
+    .purpose-portrait::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, #050405 0%, rgba(5, 4, 5, 0) 28%); }
+    @media (max-width: 1023px) {
+      .purpose-portrait { width: 100%; height: 78vw; inset: 0 0 auto 0; background-position: 70% 25%;
+        -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+    }
+    /* Section 02: teaser with focus pull */
+    .teaser { background: #0B0A0B; box-shadow: 0 40px 90px -40px rgba(255, 109, 41, 0.35); }
+    .teaser .teaser-near { opacity: var(--focus, 0); transition: opacity 0.2s linear; }
+    .teaser .teaser-far, .teaser .teaser-near { transform: scale(1.04); }
+    .teaser-scan { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(255, 155, 82, 0.05) 0 1px, transparent 1px 4px), radial-gradient(ellipse 70% 60% at 50% 50%, rgba(11, 10, 11, 0), rgba(11, 10, 11, 0.55)); }
+    /* Section 03: sealed gift */
+    .gift-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5, 4, 5, 0.95) 0%, rgba(5, 4, 5, 0.2) 50%, rgba(5, 4, 5, 0) 75%), radial-gradient(ellipse 80% 50% at 50% 110%, rgba(255, 109, 41, 0.35), rgba(255, 109, 41, 0) 70%); }
+
+    /* Editorial photography */
+    .photo-card { background: #0B0A0B; }
+    .photo-card img { transform: scale(1.06); transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1); filter: grayscale(1) contrast(1.06); }
+    .reveal.is-visible .photo-card img, .photo-card:hover img { transform: scale(1); }
+    .photo-card::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(0deg, rgba(11, 10, 11, 0.92) 0%, rgba(11, 10, 11, 0.25) 38%, rgba(11, 10, 11, 0) 60%),
+        radial-gradient(ellipse 80% 55% at 15% 110%, rgba(255, 109, 41, 0.45) 0%, rgba(255, 109, 41, 0) 70%);
+    }
+    .photo-card.is-light img { filter: grayscale(1) brightness(0.78) contrast(1.12); }
+    /* Portrait lit inside the ember streak banner */
+    .streak-portrait {
+      position: absolute; top: 0; bottom: 0; right: 0; width: min(56%, 760px);
+      background: url('img/hero.webp') 70% 30% / cover no-repeat;
+      mix-blend-mode: lighten; opacity: 0.92; pointer-events: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+              mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+    }
+    @media (max-width: 767px) {
+      .streak-portrait { width: 100%; opacity: 0.26; -webkit-mask-image: linear-gradient(180deg, transparent, #000 60%); mask-image: linear-gradient(180deg, transparent, #000 60%); }
+    }
+    /* Material textures behind the mystery cards */
+    .horizon-card.has-texture {
+      background:
+        radial-gradient(ellipse 110% 62% at 50% 108%, rgba(255, 109, 41, 0.56) 0%, rgba(184, 71, 20, 0.28) 34%, rgba(69, 48, 39, 0.18) 56%, rgba(17, 16, 17, 0) 80%),
+        linear-gradient(180deg, rgba(17, 16, 17, 0.55) 0%, rgba(17, 16, 17, 0.9) 70%),
+        var(--tex) center / cover no-repeat,
+        #111011;
+    }
+
+    [data-pending-social] { opacity: 0.4; pointer-events: none; }
+    /* 16px min input font to prevent iOS Safari auto-zoom */
+    input[type="email"] {
+      font-size: 16px;
+    }
+  
+    /* 3D founding member card */
+    .fc3d { position: relative; width: 100%; max-width: 580px; aspect-ratio: 16 / 10.5; display: flex; align-items: center; justify-content: center; }
+    .fc3d .fc-fallback { transition: opacity 0.8s ease; }
+    .fc3d.is-3d .fc-fallback { opacity: 0; pointer-events: none; position: absolute; }
+    .fc3d .fc-hint { position: absolute; left: 0; right: 0; bottom: -6px; text-align: center; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); opacity: 0; transition: opacity 0.8s ease 1.6s; pointer-events: none; }
+    .fc3d.is-3d .fc-hint { opacity: 1; }
+  </style>
+</head>
+
+<body class="bg-obsidian text-white selection:bg-ember selection:text-obsidian">
+  <!-- Subtle 3% Film Grain -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] obsidian-glass border border-ember/40 text-white px-5 py-3 rounded-full text-xs font-mono uppercase tracking-[0.16em] shadow-2xl opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
+    Notification
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FIXED MINIMAL TOP NAVIGATION                                          -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 obsidian-glass border-b border-white/[0.07]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Left: Exact AURAKIYA® Inline SVG Wordmark -->
+      <a href="#hero" aria-label="AURAKIYA Home" class="flex items-center shrink-0 group">
+        <svg viewBox="140 296 1350 206" xmlns="http://www.w3.org/2000/svg" class="h-5 sm:h-6 w-auto block" role="img" aria-label="AURAKIYA">
+          <g fill="#FFFFFF">
+            <path d="M 285 306 L 418 492 L 372 492 L 285 370 L 198 492 L 152 492 Z" />
+            <path d="M 206 492 L 241 446 L 253 459 L 269 440 L 282 454 L 308 416 L 370 492 L 357 492 L 310 441 L 305 455 L 298 448 L 283 473 L 269 462 L 253 474 L 241 464 L 213 492 Z" />
+            <path d="M 404 353 L 441 353 L 441 422 A 40.5 35 0 0 0 522 422 L 522 353 L 559 353 L 559 422 A 77.5 70 0 0 1 404 422 Z" />
+            <path fill-rule="evenodd" d="M 578 353 L 678 353 A 44 44 0 0 1 684.5 440.5 L 736 492 L 696 492 L 646 441 L 615 441 L 615 492 L 578 492 Z M 615 381 L 674 381 A 15.5 15.5 0 0 1 674 412 L 615 412 Z" />
+            <path d="M 622 446 L 634 446 L 680 492 L 668 492 Z" />
+            <path fill-rule="evenodd" d="M 806 353 L 842 353 L 914 492 L 874 492 L 859 462 L 789 462 L 774 492 L 734 492 Z M 824 387 L 846 434 L 802 434 Z" />
+            <path d="M 922 353 L 959 353 L 959 409 L 1026 353 L 1076 353 L 993 421 L 1082 492 L 1030 492 L 969 441 L 959 449 L 959 492 L 922 492 Z" />
+            <path d="M 1089 353 L 1126 353 L 1126 492 L 1089 492 Z" />
+            <path d="M 1134 353 L 1178 353 L 1225 411 L 1272 353 L 1316 353 L 1244 438 L 1244 492 L 1206 492 L 1206 438 Z" />
+            <path fill-rule="evenodd" d="M 1340 353 L 1376 353 L 1448 492 L 1408 492 L 1393 462 L 1323 462 L 1308 492 L 1268 492 Z M 1358 387 L 1380 434 L 1336 434 Z" />
+            <circle cx="1455" cy="358" r="22.5" fill="none" stroke="#FFFFFF" stroke-width="4.2" />
+            <path fill-rule="evenodd" d="M 1446 346 L 1456.8 346 A 7.2 7.2 0 0 1 1459.4 359.8 L 1465.2 370 L 1459.8 370 L 1454.6 360.5 L 1450.8 360.5 L 1450.8 370 L 1446 370 Z M 1450.8 350.2 L 1456.2 350.2 A 3.1 3.1 0 0 1 1456.2 356.4 L 1450.8 356.4 Z" />
+          </g>
+        </svg>
+      </a>
+
+      <!-- Center (Desktop): Edition Status -->
+      <div class="hidden md:flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.22em] text-mineral">
+        <span class="w-2 h-2 rounded-full bg-ember dot-pulse"></span>
+        <span>COMING SOON</span>
+      </div>
+
+      <!-- Right: Pill CTA -->
+      <a href="#hero-signup"
+        class="btn-metal inline-flex items-center gap-3 text-obsidian font-display font-bold text-[11px] sm:text-xs uppercase tracking-[0.14em] px-5 py-3 transition-all active:scale-[0.98]">
+        <span>REQUEST ACCESS</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- SECTION 01 — HERO (MOLTEN HORIZON + 3D MONOGRAM + SIGNUP)           -->
+    <!-- =================================================================== -->
+    <section id="hero" class="relative min-h-[100svh] hero-molten-horizon pt-24 pb-16 sm:pt-28 sm:pb-24 flex items-center overflow-hidden">
+      <div class="hero-horizon-arc" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+
+          <!-- Right on Desktop, Top Compact on Mobile: Real-Time 3D Monogram -->
+          <div class="order-1 lg:order-2 lg:col-span-6 relative h-[220px] sm:h-[320px] lg:h-[560px] w-full flex items-center justify-center">
+            <div id="hero-mono" class="mono-wrap" role="img" aria-label="AURAKIYA mountain A monogram">
+              <div class="mono-3d" data-parallax="-0.12">
+              <svg viewBox="140 296 290 206" xmlns="http://www.w3.org/2000/svg" class="mono">
+                <defs>
+                  <linearGradient id="monoEmber" x1="0" y1="306" x2="0" y2="492" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFE6D3"/><stop offset=".22" stop-color="#FF9A5E"/><stop offset=".48" stop-color="#E2561A"/><stop offset=".525" stop-color="#8E2E0B"/><stop offset=".55" stop-color="#FFC9A6"/><stop offset=".7" stop-color="#FF6D29"/><stop offset="1" stop-color="#7A2608"/></linearGradient>
+                  <linearGradient id="monoGloss" x1="0" y1="306" x2="0" y2="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+                  <linearGradient id="monoSheen" gradientUnits="userSpaceOnUse" x1="0" y1="296" x2="120" y2="502"><stop offset="0" stop-color="#FFB68C" stop-opacity="0"/><stop offset=".45" stop-color="#FFB68C" stop-opacity="0"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="1"/><stop offset=".55" stop-color="#FFB68C" stop-opacity="0"/><stop offset="1" stop-color="#FFB68C" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="-260 0;-260 0;420 0" keyTimes="0;.55;1" dur="6.5s" repeatCount="indefinite"/></linearGradient>
+                  <mask id="monoMask" maskUnits="userSpaceOnUse" x="140" y="296" width="290" height="206"><path fill="#fff" d="M 285 306 L 418 492 L 372 492 L 285 370 L 198 492 L 152 492 Z"/><path fill="#fff" d="M 206 492 L 241 446 L 253 459 L 269 440 L 282 454 L 308 416 L 370 492 L 357 492 L 310 441 L 305 455 L 298 448 L 283 473 L 269 462 L 253 474 L 241 464 L 213 492 Z"/></mask>
+                </defs>
+                <path class="mp" fill="url(#monoEmber)" d="M 285 306 L 418 492 L 372 492 L 285 370 L 198 492 L 152 492 Z"/>
+                <path class="mp ridge" fill="url(#monoEmber)" d="M 206 492 L 241 446 L 253 459 L 269 440 L 282 454 L 308 416 L 370 492 L 357 492 L 310 441 L 305 455 L 298 448 L 283 473 L 269 462 L 253 474 L 241 464 L 213 492 Z"/>
+                <path class="mono-gloss" fill="url(#monoGloss)" mask="url(#monoMask)" d="M 140 296 H 430 V 392 Q 285 360 140 404 Z"/>
+                <rect class="mono-sheen" x="140" y="296" width="290" height="206" fill="url(#monoSheen)" mask="url(#monoMask)"/>
+              </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Left on Desktop, Below 3D on Mobile: Headline & Above-the-Fold Signup -->
+          <div class="order-2 lg:order-1 lg:col-span-6">
+            <!-- Staggered ALL-CAPS Display Headline -->
+            <h1 class="font-display font-bold uppercase tracking-[-0.02em] leading-[0.96] text-[clamp(2.6rem,7.6vw,4.9rem)] mb-6">
+              <span class="hl-line"><span class="block text-white">STRENGTH</span></span>
+              <span class="hl-line"><span class="block text-white lg:pl-12">DESERVES</span></span>
+              <span class="hl-line"><span class="block text-ember">CARE.</span></span>
+            </h1>
+
+            <p class="text-white/80 text-base lg:text-lg leading-relaxed max-w-md mb-8">
+              Premium men’s skincare for the men who rarely put themselves first.
+            </p>
+
+            <!-- Hero Signup Wrapper (Replaced with Confirmed State after Submit) -->
+            <div id="hero-signup" class="max-w-xl">
+              <form data-signup-form="hero" novalidate class="signup-form-el">
+                <!-- Anti-spam honeypot -->
+                <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+                <div class="flex flex-col sm:flex-row gap-2.5 p-1.5 rounded-2xl sm:rounded-full bg-[#141113]/90 border border-white/15 focus-within:border-ember/70 transition-colors shadow-2xl">
+                  <label for="hero-email" class="sr-only">Email address</label>
+                  <input
+                    id="hero-email"
+                    name="email"
+                    type="email"
+                    inputmode="email"
+                    autocomplete="email"
+                    required
+                    placeholder="ENTER YOUR EMAIL ADDRESS"
+                    class="w-full min-h-[52px] bg-transparent px-4 sm:px-5 text-white placeholder:text-white/40 placeholder:text-xs placeholder:font-mono placeholder:tracking-[0.14em] focus:outline-none"
+                  />
+                  <button type="submit"
+                    class="shrink-0 min-h-[52px] px-6 sm:px-7 rounded-xl sm:rounded-full btn-metal text-obsidian font-display font-bold text-xs uppercase tracking-[0.14em] transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2">
+                    <span>REQUEST EARLY ACCESS</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+                <p class="form-error hidden text-xs text-ember font-mono mt-2.5 px-2"></p>
+              </form>
+
+              <!-- Confirmed State Container (Populated via JS on Signup) -->
+              <div class="signup-confirmed-el hidden"></div>
+
+              <!-- Anti-Discount Luxury Micro-Line -->
+              <p class="mt-4 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em] text-white/50 leading-relaxed">
+                PRIORITY ACCESS · A FOUNDING GIFT · NO DISCOUNTS
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- INFINITE MARQUEE TICKER                                             -->
+    <!-- =================================================================== -->
+    <div class="border-y border-white/10 bg-charcoal/90 py-3.5 overflow-hidden" aria-hidden="true">
+      <div class="marquee-track text-[11px] font-mono uppercase tracking-[0.26em] text-mineral">
+        <div class="flex items-center gap-8 pr-8">
+          <span>STRENGTH DESERVES CARE</span><span class="text-ember">◆</span>
+          <span>FOUNDERS’ CLUB</span><span class="text-ember">◆</span>
+          <span>EDITION 001</span><span class="text-ember">◆</span>
+          <span>COMING SOON</span><span class="text-ember">◆</span>
+        </div>
+        <div class="flex items-center gap-8 pr-8">
+          <span>STRENGTH DESERVES CARE</span><span class="text-ember">◆</span>
+          <span>FOUNDERS’ CLUB</span><span class="text-ember">◆</span>
+          <span>EDITION 001</span><span class="text-ember">◆</span>
+          <span>COMING SOON</span><span class="text-ember">◆</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 01 — THE MAN (cinematic portrait)                           -->
+    <!-- =================================================================== -->
+    <section id="purpose" class="purpose relative bg-[#050405] overflow-hidden">
+      <div class="purpose-portrait" aria-hidden="true"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 lg:min-h-[92svh] flex items-end lg:items-center pb-20 pt-[64vw] sm:pt-[58vw] lg:py-28">
+        <div class="max-w-xl reveal">
+          <h2 class="font-display font-bold uppercase tracking-[-0.02em] leading-[1.02] text-3xl sm:text-5xl lg:text-[3.6rem] text-white mb-6">
+            FOR THE MEN WHO CARRY MORE <span class="text-white/45">THAN THEY SHOW.</span>
+          </h2>
+          <p class="text-white/75 text-base sm:text-lg leading-relaxed max-w-md">
+            You show up for everyone else. When did you last show up for yourself?
+          </p>
+          <div class="mt-8 flex items-center gap-3">
+            <span class="w-10 h-[2px] bg-ember"></span>
+            <span class="text-[11px] font-mono uppercase tracking-[0.24em] text-ember">THIS IS YOUR REMINDER.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 02 — THE TEASE (blurred line-up, focus pulls on scroll)     -->
+    <!-- =================================================================== -->
+    <section id="mystery" class="relative py-20 sm:py-28 bg-obsidian border-t border-white/[0.06] overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10 sm:mb-14 reveal">
+          <div>
+            <h2 class="font-display font-bold uppercase tracking-[-0.02em] leading-[1.02] text-3xl sm:text-5xl text-white">
+              SOMETHING IS <span class="text-ember">TAKING SHAPE.</span>
+            </h2>
+          </div>
+          <p class="text-white/60 text-sm sm:text-base max-w-xs">Every detail stays sealed until it’s ready.</p>
+        </div>
+
+        <figure id="teaser" class="teaser reveal relative rounded-3xl overflow-hidden border border-white/10 aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/8]">
+          <picture><source type="image/webp" srcset="img/teaser-far.webp" /><img src="img/teaser-far.jpg" alt="" class="teaser-far absolute inset-0 w-full h-full object-cover" loading="lazy" /></picture>
+          <picture><source type="image/webp" srcset="img/teaser-near.webp" /><img src="img/teaser-near.jpg" alt="A blurred first glimpse of the AURAKIYA range" class="teaser-near absolute inset-0 w-full h-full object-cover" loading="lazy" /></picture>
+          <div class="teaser-scan" aria-hidden="true"></div>
+          <figcaption class="absolute inset-0 z-10 flex flex-col items-center justify-center text-center p-6">
+            <span class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full obsidian-glass border border-ember/40 text-[11px] font-mono uppercase tracking-[0.22em] text-white">
+              <span class="w-1.5 h-1.5 rounded-full bg-ember dot-pulse"></span>SEALED UNTIL LAUNCH
+            </span>
+          </figcaption>
+          <div class="absolute left-5 bottom-5 sm:left-7 sm:bottom-7 z-10 text-[10px] font-mono uppercase tracking-[0.22em] text-white/60">EDITION 001</div>
+          
+        </figure>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 03 — THE AURAKIYA FOUNDERS' CLUB                            -->
+    <!-- =================================================================== -->
+    <section id="founders-club" class="py-20 sm:py-28 bg-obsidian relative border-t border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10 sm:mb-14 reveal">
+          <h2 class="font-display font-bold uppercase tracking-[-0.02em] leading-[1.02] text-3xl sm:text-5xl text-white">
+            BE AMONG <span class="text-white/45">THE FIRST.</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 reveal">
+          <!-- The founding gift: sealed -->
+          <article class="gift-card lg:col-span-5 relative rounded-3xl overflow-hidden border border-white/10 min-h-[460px] sm:min-h-[560px] flex flex-col justify-end p-6 sm:p-8">
+            <picture><source type="image/webp" srcset="img/gift-blur.webp" /><img src="img/gift-blur.jpg" alt="The founding gift, blurred until launch" class="absolute inset-0 w-full h-full object-cover" loading="lazy" /></picture>
+            <div class="relative z-10">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full obsidian-glass border border-white/15 text-[10px] font-mono uppercase tracking-[0.2em] text-ember mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-ember"></span>SEALED
+              </span>
+              <h3 class="font-display font-bold uppercase text-2xl sm:text-3xl leading-[1.05] text-white mb-2">THE FOUNDING GIFT</h3>
+              <p class="text-sm text-white/65">With qualifying launch orders. Terms shared at launch.</p>
+            </div>
+          </article>
+
+          <div class="lg:col-span-7 flex flex-col gap-3.5">
+            <!-- Three privileges, one line each -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="tile-metal rounded-3xl p-6 text-white min-h-[112px] sm:min-h-[170px] flex flex-col justify-between">
+                <span class="text-[11px] font-mono font-semibold text-ember">01</span>
+                <h3 class="font-display font-bold uppercase text-base leading-tight">PRIORITY LAUNCH ACCESS</h3>
+              </div>
+              <div class="tile-metal rounded-3xl p-6 text-white min-h-[112px] sm:min-h-[170px] flex flex-col justify-between">
+                <span class="text-[11px] font-mono font-semibold text-ember">02</span>
+                <h3 class="font-display font-bold uppercase text-base leading-tight">FOUNDING-MEMBER RECOGNITION</h3>
+              </div>
+              <div class="tile-metal rounded-3xl p-6 text-white min-h-[112px] sm:min-h-[170px] flex flex-col justify-between">
+                <span class="text-[11px] font-mono text-ember">03</span>
+                <h3 class="font-display font-bold uppercase text-base leading-tight">FIRST WORD. ZERO NOISE.</h3>
+              </div>
+            </div>
+
+            <!-- Founders' pass (tilts with the cursor) -->
+            <div class="flex-1 rounded-3xl bg-charcoal/70 border border-white/[0.08] p-6 sm:p-8 flex items-center justify-center founders-pass-wrap">
+              <div id="founders-card" class="fc3d" aria-label="AURAKIYA founding member card. Drag to turn, tap to flip.">
+  <div class="fc-fallback w-full flex justify-center">
+              <div id="founders-pass" class="founders-pass relative w-full max-w-[440px] aspect-[1.62/1] rounded-2xl p-6 sm:p-7 flex flex-col justify-between overflow-hidden">
+                <div class="founders-pass-glare"></div>
+                <div class="flex items-start justify-between relative z-10">
+                  <div class="text-[10px] font-mono uppercase tracking-[0.24em] text-ember">AURAKIYA FOUNDERS’ CLUB</div>
+                  <svg viewBox="145 300 280 200" xmlns="http://www.w3.org/2000/svg" class="w-11 h-auto" aria-hidden="true">
+                    <defs><linearGradient id="passEmber" x1="0" y1="306" x2="0" y2="492" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFC29E"/><stop offset=".6" stop-color="#FF6D29"/><stop offset="1" stop-color="#B84714"/></linearGradient></defs>
+                    <path fill="url(#passEmber)" d="M 285 306 L 418 492 L 372 492 L 285 370 L 198 492 L 152 492 Z" />
+                    <path fill="url(#passEmber)" d="M 206 492 L 241 446 L 253 459 L 269 440 L 282 454 L 308 416 L 370 492 L 357 492 L 310 441 L 305 455 L 298 448 L 283 473 L 269 462 L 253 474 L 241 464 L 213 492 Z" />
+                  </svg>
+                </div>
+                <div class="relative z-10 font-display font-bold uppercase text-2xl sm:text-3xl leading-[1.02] text-white">FOUNDING<br />MEMBER</div>
+                <div class="flex items-end justify-between border-t border-white/10 pt-3.5 relative z-10">
+                  <div id="pass-member-state" class="text-[11px] font-mono uppercase tracking-[0.16em] text-ember">AWAITING ENTRY</div>
+                  <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-white/70">EDITION 001</div>
+                </div>
+              </div>
+  </div>
+                <span class="fc-hint">Drag to turn · Tap to flip</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 05 — FINAL INVITATION                                       -->
+    <!-- =================================================================== -->
+    <section id="final-invite" class="py-20 sm:py-28 bg-obsidian relative">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="rounded-[3px] p-7 sm:p-12 lg:p-14 border border-white/10 text-center relative overflow-hidden"
+          style="background: radial-gradient(ellipse 90% 65% at 50% 112%, rgba(255,109,41,0.45) 0%, rgba(69,48,39,0.22) 44%, #131113 78%);">
+          <h2 class="font-display font-bold uppercase tracking-[-0.02em] leading-[1.02] text-2xl sm:text-4xl lg:text-5xl text-white mb-4">
+            JOIN THE FIRST CIRCLE.
+          </h2>
+          <p class="text-mineral text-sm sm:text-base max-w-xl mx-auto mb-8">
+            Be first when AURAKIYA opens.
+          </p>
+
+          <!-- Synced Footer Signup Form -->
+          <div class="max-w-xl mx-auto">
+            <form data-signup-form="footer" novalidate class="signup-form-el">
+              <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+              <div class="flex flex-col sm:flex-row gap-2.5 p-1.5 rounded-2xl sm:rounded-full bg-[#0B0A0B]/90 border border-white/15 focus-within:border-ember/70 transition-colors">
+                <label for="footer-email" class="sr-only">Email address</label>
+                <input
+                  id="footer-email"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  required
+                  placeholder="ENTER YOUR EMAIL ADDRESS"
+                  class="w-full min-h-[52px] bg-transparent px-4 sm:px-5 text-white placeholder:text-white/40 placeholder:text-xs placeholder:font-mono placeholder:tracking-[0.14em] focus:outline-none"
+                />
+                <button type="submit"
+                  class="shrink-0 min-h-[52px] px-7 rounded-xl sm:rounded-full btn-metal text-obsidian font-display font-bold text-xs uppercase tracking-[0.14em] transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2">
+                  <span>REQUEST ACCESS</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+              <p class="form-error hidden text-xs text-ember font-mono mt-2.5"></p>
+            </form>
+
+            <!-- Synced Confirmed State Container -->
+            <div class="signup-confirmed-el hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- LEGAL & SOCIAL FOOTER                                                 -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-white/10 bg-[#080708] pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/[0.08]">
+        <!-- Master AURAKIYA® Wordmark -->
+        <div>
+          <svg viewBox="140 296 1350 206" xmlns="http://www.w3.org/2000/svg" class="h-5 sm:h-7 w-auto block mb-3" role="img" aria-label="AURAKIYA">
+            <g fill="#FFFFFF">
+              <path d="M 285 306 L 418 492 L 372 492 L 285 370 L 198 492 L 152 492 Z" />
+              <path d="M 206 492 L 241 446 L 253 459 L 269 440 L 282 454 L 308 416 L 370 492 L 357 492 L 310 441 L 305 455 L 298 448 L 283 473 L 269 462 L 253 474 L 241 464 L 213 492 Z" />
+              <path d="M 404 353 L 441 353 L 441 422 A 40.5 35 0 0 0 522 422 L 522 353 L 559 353 L 559 422 A 77.5 70 0 0 1 404 422 Z" />
+              <path fill-rule="evenodd" d="M 578 353 L 678 353 A 44 44 0 0 1 684.5 440.5 L 736 492 L 696 492 L 646 441 L 615 441 L 615 492 L 578 492 Z M 615 381 L 674 381 A 15.5 15.5 0 0 1 674 412 L 615 412 Z" />
+              <path d="M 622 446 L 634 446 L 680 492 L 668 492 Z" />
+              <path fill-rule="evenodd" d="M 806 353 L 842 353 L 914 492 L 874 492 L 859 462 L 789 462 L 774 492 L 734 492 Z M 824 387 L 846 434 L 802 434 Z" />
+              <path d="M 922 353 L 959 353 L 959 409 L 1026 353 L 1076 353 L 993 421 L 1082 492 L 1030 492 L 969 441 L 959 449 L 959 492 L 922 492 Z" />
+              <path d="M 1089 353 L 1126 353 L 1126 492 L 1089 492 Z" />
+              <path d="M 1134 353 L 1178 353 L 1225 411 L 1272 353 L 1316 353 L 1244 438 L 1244 492 L 1206 492 L 1206 438 Z" />
+              <path fill-rule="evenodd" d="M 1340 353 L 1376 353 L 1448 492 L 1408 492 L 1393 462 L 1323 462 L 1308 492 L 1268 492 Z M 1358 387 L 1380 434 L 1336 434 Z" />
+              <circle cx="1455" cy="358" r="22.5" fill="none" stroke="#FFFFFF" stroke-width="4.2" />
+              <path fill-rule="evenodd" d="M 1446 346 L 1456.8 346 A 7.2 7.2 0 0 1 1459.4 359.8 L 1465.2 370 L 1459.8 370 L 1454.6 360.5 L 1450.8 360.5 L 1450.8 370 L 1446 370 Z M 1450.8 350.2 L 1456.2 350.2 A 3.1 3.1 0 0 1 1456.2 356.4 L 1450.8 356.4 Z" />
+            </g>
+          </svg>
+          <a href="mailto:admin@aurakiya.com" class="text-xs font-mono tracking-[0.14em] text-mineral hover:text-ember transition-colors">
+            ADMIN@AURAKIYA.COM
+          </a>
+        </div>
+
+        <!-- Social Media Links -->
+        <div class="flex items-center gap-3">
+          <a href="#" data-pending-social="true" title="Coming soon" data-social="instagram" aria-label="AURAKIYA on Instagram"
+            class="w-11 h-11 rounded-full bg-white/[0.05] border border-white/10 hover:border-ember hover:text-ember flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="#" data-pending-social="true" title="Coming soon" data-social="tiktok" aria-label="AURAKIYA on TikTok"
+            class="w-11 h-11 rounded-full bg-white/[0.05] border border-white/10 hover:border-ember hover:text-ember flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+          </a>
+          <a href="#" data-pending-social="true" title="Coming soon" data-social="x" aria-label="AURAKIYA on X"
+            class="w-11 h-11 rounded-full bg-white/[0.05] border border-white/10 hover:border-ember hover:text-ember flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="#" data-pending-social="true" title="Coming soon" data-social="youtube" aria-label="AURAKIYA on YouTube"
+            class="w-11 h-11 rounded-full bg-white/[0.05] border border-white/10 hover:border-ember hover:text-ember flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Legal Row -->
+      <div class="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.16em] text-white/45">
+        <div>© 2026 AURAKIYA. ALL RIGHTS RESERVED.</div>
+        <div class="flex flex-wrap items-center gap-5">
+          <button type="button" data-open-modal="privacy" class="hover:text-ember transition-colors cursor-pointer uppercase">PRIVACY POLICY</button>
+          <button type="button" data-open-modal="terms" class="hover:text-ember transition-colors cursor-pointer uppercase">TERMS OF USE</button>
+          <button type="button" data-open-modal="cookies" class="hover:text-ember transition-colors cursor-pointer uppercase">COOKIE &amp; TRACKING SETTINGS</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS: PRIVACY, TERMS, COOKIE SETTINGS & WELCOME EMAIL PREVIEW       -->
+  <!-- ===================================================================== -->
+  <div id="modal-backdrop" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[#141214] border border-white/15 p-6 sm:p-8 shadow-2xl relative">
+      <button id="modal-close-btn" type="button" aria-label="Close modal"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-ember hover:text-obsidian flex items-center justify-center text-sm font-bold cursor-pointer transition-colors">
+        ✕
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PRODUCTION ESP, ANALYTICS & INTERACTION SCRIPT                         -->
+  <!-- ===================================================================== -->
+  <script type="module">
+
+    // -----------------------------------------------------------------------
+    // 1. PRODUCTION ESP & ANALYTICS CONFIGURATION
+    // -----------------------------------------------------------------------
+    const AURAKIYA_CONFIG = {
+      brandName: 'AURAKIYA',
+      klaviyoPublicApiKey: '', // Add Klaviyo 6-char Company ID when live
+      klaviyoListId: '',       // Add Edition 001 Founders' Club List ID
+      customWebhookUrl: '',    // Optional serverless webhook (CAPI + ESP)
+      ga4MeasurementId: '',    // e.g. 'G-XXXXXXXXXX'
+      metaPixelId: '',         // e.g. '123456789012345'
+      // Until Klaviyo is connected, every signup is emailed here (FormSubmit sends a one-time activation email first)
+      fallbackEmailEndpoint: 'https://formsubmit.co/ajax/admin@aurakiya.com'
+    };
+
+    const CONSENT_KEY = 'aurakiya_consent_v1';
+    const SUBSCRIBER_KEY = 'aurakiya_founder_v1';
+
+    let consentState = JSON.parse(localStorage.getItem(CONSENT_KEY) || '{"analytics":true,"marketing":true}');
+
+    function captureAttributionParams() {
+      const params = new URLSearchParams(window.location.search);
+      const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid'];
+      const stored = JSON.parse(localStorage.getItem('aurakiya_utm') || '{}');
+      keys.forEach((k) => {
+        if (params.get(k)) stored[k] = params.get(k);
+      });
+      localStorage.setItem('aurakiya_utm', JSON.stringify(stored));
+      return stored;
+    }
+    const attribution = captureAttributionParams();
+
+    function generateEventId(prefix = 'evt') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+    }
+
+    /**
+     * Unified Analytics & Conversion Tracker (GA4 + Meta Pixel + CAPI-ready)
+     */
+    function trackEvent(eventName, params = {}) {
+      const eventId = params.event_id || generateEventId(eventName.toLowerCase());
+      const payload = { ...params, ...attribution, event_id: eventId };
+
+      if (consentState.analytics && typeof window.gtag === 'function') {
+        const gaName = eventName === 'Lead' ? 'generate_lead' : eventName.toLowerCase();
+        window.gtag('event', gaName, payload);
+      }
+
+      if (consentState.marketing && typeof window.fbq === 'function') {
+        const standardMeta = ['PageView', 'ViewContent', 'Lead'];
+        if (standardMeta.includes(eventName)) {
+          window.fbq('track', eventName, payload, { eventID: eventId });
+        } else {
+          window.fbq('trackCustom', eventName, payload, { eventID: eventId });
+        }
+      }
+
+      // Console telemetry for QA verification prior to live pixel IDs
+      console.info(`[AURAKIYA TRACKING] ${eventName}`, payload);
+      return eventId;
+    }
+
+    // Load GA4 and Meta Pixel once their IDs are filled in above
+    (function loadTrackers() {
+      if (AURAKIYA_CONFIG.ga4MeasurementId && consentState.analytics) {
+        const s = document.createElement('script');
+        s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${AURAKIYA_CONFIG.ga4MeasurementId}`;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', AURAKIYA_CONFIG.ga4MeasurementId, { send_page_view: false });
+      }
+      if (AURAKIYA_CONFIG.metaPixelId && consentState.marketing) {
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        window.fbq('init', AURAKIYA_CONFIG.metaPixelId);
+      }
+    })();
+
+    // Fire initial PageView
+    trackEvent('PageView', { page_title: document.title });
+
+    // -----------------------------------------------------------------------
+    // 2. TOAST HELPER
+    // -----------------------------------------------------------------------
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-3');
+      }, 2600);
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. 2D HERO MONOGRAM: DRAW-IN + POINTER TILT
+    // -----------------------------------------------------------------------
+    function initHeroMonogram() {
+      const svg = document.querySelector('#hero-mono .mono');
+      if (!svg) return;
+      svg.querySelectorAll('.mp').forEach((p, i) => {
+        let L = 1200; try { L = Math.ceil(p.getTotalLength()); } catch (e) {}
+        p.style.setProperty('--len', L);
+        p.style.setProperty('--d', `${i * 0.35}s`);
+      });
+      // Extrude the flat mark into a sliced 3D block (stacked layers in CSS 3D space)
+      const wrap = svg.parentElement, NS = 'http://www.w3.org/2000/svg';
+      const paths = [...svg.querySelectorAll('.mp')].map((p) => p.getAttribute('d'));
+      const DEPTH = 16, mix = (a, b, t) => Math.round(a + (b - a) * t);
+      for (let i = DEPTH; i >= 1; i--) {
+        const t = (i - 1) / (DEPTH - 1);
+        const col = i === 1 ? '#C2501A' : `rgb(${mix(58, 8, t)},${mix(52, 7, t)},${mix(50, 7, t)})`;
+        const layer = document.createElementNS(NS, 'svg');
+        layer.setAttribute('viewBox', '140 296 290 206');
+        layer.setAttribute('aria-hidden', 'true');
+        layer.setAttribute('class', 'mono-layer' + (i === DEPTH ? ' is-last' : ''));
+        layer.innerHTML = paths.map((d) => `<path fill="${col}" d="${d}"/>`).join('');
+        layer.style.transform = `translateZ(${-i * 2.1}px)`;
+        wrap.insertBefore(layer, svg);
+      }
+      requestAnimationFrame(() => requestAnimationFrame(() => { svg.classList.add('is-on'); wrap.classList.add('is-on'); }));
+    }
+    initHeroMonogram();
+
+    // -----------------------------------------------------------------------
+    // 3b. TEASER FOCUS PULL: the line-up sharpens a little as it crosses the screen (never fully)
+    // -----------------------------------------------------------------------
+    (function focusPull() {
+      const fig = document.getElementById('teaser'), meter = null;
+      if (!fig) return;
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const r = fig.getBoundingClientRect(), vh = window.innerHeight;
+        const t = Math.max(0, Math.min(1, 1 - Math.abs((r.top + r.height / 2) - vh / 2) / (vh * 0.75)));
+        fig.style.setProperty('--focus', t.toFixed(3));
+        if (meter) meter.textContent = `${Math.round(12 + t * 46)}%`;
+      };
+      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
+    })();
+
+    // -----------------------------------------------------------------------
+    // 4. INTERACTIVE FOUNDERS' CLUB ACCORDION & 3D-TILT PASS
+    // -----------------------------------------------------------------------
+    const clubCards = document.querySelectorAll('[data-club-card]');
+    clubCards.forEach((card) => {
+      const activate = () => {
+        clubCards.forEach((c) => c.classList.remove('is-expanded'));
+        card.classList.add('is-expanded');
+      };
+      card.addEventListener('mouseenter', activate);
+      card.addEventListener('click', activate);
+    });
+
+    const passEl = document.getElementById('founders-pass');
+    if (passEl) {
+      passEl.addEventListener('pointermove', (e) => {
+        const r = passEl.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        const rotY = (x - 0.5) * 16;
+        const rotX = (0.5 - y) * 14;
+        passEl.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        passEl.style.setProperty('--mx', `${x * 100}%`);
+        passEl.style.setProperty('--my', `${y * 100}%`);
+      });
+      passEl.addEventListener('pointerleave', () => {
+        passEl.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. SYNCED EMAIL SIGNUP, ESP DISPATCH & POST-SIGNUP REGISTRY STATE
+    // -----------------------------------------------------------------------
+    let formStarted = false;
+    document.querySelectorAll('input[type="email"]').forEach((inp) => {
+      inp.addEventListener('focus', () => {
+        if (!formStarted) {
+          formStarted = true;
+          trackEvent('FormStart', { form_id: inp.id });
+        }
+      });
+    });
+
+    function renderConfirmedState(subscriber) {
+      // Update Digital Pass
+      document.getElementById('pass-member-state').textContent = 'ON THE LIST';
+      window.__akCardStatus = 'On the list';
+      if (window.__foundersCard) { window.__foundersCard.setStatus('On the list'); if (!subscriber.__restored) window.__foundersCard.celebrate(); }
+
+      const html = `
+        <div class="rounded-2xl bg-[#151214]/95 border border-ember/45 p-5 text-left shadow-xl">
+          <div class="text-[11px] font-mono uppercase tracking-[0.2em] text-ember mb-2">● YOU’RE ON THE LIST</div>
+          <p class="font-display font-bold uppercase text-white text-lg leading-tight mb-4">WELCOME TO THE BEGINNING.</p>
+          <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-white/50 mb-2">OPTIONAL · WHAT MATTERS MOST?</div>
+          <div class="flex flex-wrap gap-2 mb-4">
+            ${['SIMPLICITY', 'SKIN RECOVERY', 'DAILY PERFORMANCE'].map((pref) => `
+              <button type="button" data-pref-chip="${pref}"
+                class="px-3 py-1.5 rounded-full text-[10px] font-mono uppercase tracking-[0.14em] border transition-colors cursor-pointer ${subscriber.preference === pref ? 'bg-ember text-obsidian border-ember font-semibold' : 'bg-white/5 text-white/80 border-white/15 hover:border-ember'}">
+                ${pref}
+              </button>`).join('')}
+          </div>
+          <button type="button" data-copy-invite
+            class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 text-white text-[11px] font-mono uppercase tracking-[0.14em] cursor-pointer transition-colors">
+            INVITE A BROTHER · COPY LINK
+          </button>
+        </div>
+      `;
+
+      document.querySelectorAll('.signup-form-el').forEach((f) => f.classList.add('hidden'));
+      document.querySelectorAll('.signup-confirmed-el').forEach((box) => {
+        box.innerHTML = html;
+        box.classList.remove('hidden');
+      });
+
+      // Bind preference chips & invite copy
+      document.querySelectorAll('[data-pref-chip]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const updated = { ...subscriber, preference: btn.dataset.prefChip };
+          localStorage.setItem(SUBSCRIBER_KEY, JSON.stringify(updated));
+          trackEvent('FounderPreference', { preference: updated.preference });
+          renderConfirmedState(updated);
+          showToast(`Preference saved: ${updated.preference}`);
+        });
+      });
+
+      document.querySelectorAll('[data-copy-invite]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const shareUrl = `${window.location.origin}${window.location.pathname}?utm_source=founder_referral&utm_medium=invite`;
+          const ta = document.createElement('textarea');
+          ta.value = shareUrl;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Private invite link copied');
+          } catch {
+            showToast('Copy failed');
+          }
+          document.body.removeChild(ta);
+        });
+      });
+
+    }
+
+    async function dispatchToEsp(payload) {
+      const props = {
+        signup_source: `Coming soon · ${payload.form_location || 'form'}`,
+        signed_up_at: payload.joinedAt,
+        landing_page: window.location.href.split('?')[0],
+        referrer: document.referrer || 'direct',
+        utm_source: payload.utm_source, utm_medium: payload.utm_medium, utm_campaign: payload.utm_campaign,
+        utm_content: payload.utm_content, fbclid: payload.fbclid, event_id: payload.event_id,
+        routine_preference: payload.preference || undefined
+      };
+      // 1) Klaviyo Client Subscriptions API (adds to the Founders' Club list → triggers the welcome flow)
+      if (AURAKIYA_CONFIG.klaviyoPublicApiKey && AURAKIYA_CONFIG.klaviyoListId) {
+        try {
+          const r = await fetch(`https://a.klaviyo.com/client/subscriptions?company_id=${encodeURIComponent(AURAKIYA_CONFIG.klaviyoPublicApiKey)}`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/vnd.api+json', accept: 'application/vnd.api+json', revision: '2026-10-15' },
+            body: JSON.stringify({ data: { type: 'subscription', attributes: { custom_source: 'AURAKIYA coming soon', profile: { data: { type: 'profile', attributes: { email: payload.email, properties: props } } } }, relationships: { list: { data: { type: 'list', id: AURAKIYA_CONFIG.klaviyoListId } } } } })
+          });
+          if (r.ok) return true;
+        } catch (err) { console.warn('[AURAKIYA ESP] Klaviyo failed, using fallback', err); }
+      }
+      // 2) Fallback: email the signup to AURAKIYA so no lead is lost
+      if (!AURAKIYA_CONFIG.customWebhookUrl && AURAKIYA_CONFIG.fallbackEmailEndpoint) {
+        try {
+          const body = { _subject: `AURAKIYA Founders’ Club: ${payload.email}`, _replyto: payload.email, _template: 'table', _captcha: 'false', email: payload.email };
+          Object.keys(props).forEach((k) => { if (props[k]) body[k] = props[k]; });
+          const r = await fetch(AURAKIYA_CONFIG.fallbackEmailEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+          return r.ok;
+        } catch (err) { console.warn('[AURAKIYA ESP] Fallback failed', err); return false; }
+      }
+      // 3) Optional custom webhook (CAPI + ESP)
+      if (AURAKIYA_CONFIG.customWebhookUrl) {
+        try {
+          await fetch(AURAKIYA_CONFIG.customWebhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          console.warn('[AURAKIYA ESP] Webhook dispatch fallback:', err);
+        }
+      }
+    }
+
+    document.querySelectorAll('[data-signup-form]').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = form.querySelector('.form-error');
+        const honeypot = form.querySelector('input[name="website_url"]').value;
+        if (honeypot) return; // Silently block bots
+
+        const email = form.querySelector('input[name="email"]').value.trim();
+        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+
+        if (!valid) {
+          errEl.textContent = 'PLEASE ENTER A VALID EMAIL ADDRESS.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+
+        const eventId = trackEvent('Lead', {
+          content_name: 'AURAKIYA Founders Club Edition 001',
+          form_location: form.dataset.signupForm
+        });
+
+        const subscriber = {
+          email,
+          form_location: form.dataset.signupForm,
+          preference: null,
+          joinedAt: new Date().toISOString(),
+          event_id: eventId,
+          ...attribution
+        };
+
+        localStorage.setItem(SUBSCRIBER_KEY, JSON.stringify(subscriber));
+        await dispatchToEsp(subscriber);
+        renderConfirmedState(subscriber);
+        showToast('Welcome to the Founders’ Club');
+      });
+    });
+
+    // Restore returning subscriber state
+    const existingSubscriber = JSON.parse(localStorage.getItem(SUBSCRIBER_KEY) || 'null');
+    if (existingSubscriber && existingSubscriber.email) {
+      renderConfirmedState(existingSubscriber);
+    }
+
+    // Track outbound social clicks
+    document.querySelectorAll('[data-social]').forEach((link) => {
+      link.addEventListener('click', () => {
+        trackEvent('SocialClick', { platform: link.dataset.social });
+      });
+    });
+
+    // -----------------------------------------------------------------------
+    // 6. SCROLL REVEAL & VIEWCONTENT TRACKING
+    // -----------------------------------------------------------------------
+    let foundersViewed = false;
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          if (entry.target.closest('#founders-club') && !foundersViewed) {
+            foundersViewed = true;
+            trackEvent('ViewContent', { content_name: 'AURAKIYA Founders Club' });
+          }
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
+
+    // -----------------------------------------------------------------------
+    // 7. MODALS (PRIVACY, TERMS, COOKIE CONSENT, WELCOME EMAIL PREVIEW)
+    // -----------------------------------------------------------------------
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    const modalContent = document.getElementById('modal-content');
+
+    function closeModal() {
+      modalBackdrop.classList.add('hidden');
+      modalBackdrop.classList.remove('flex');
+    }
+
+    function openModal(type) {
+      const sub = JSON.parse(localStorage.getItem(SUBSCRIBER_KEY) || '{"email":"founder@aurakiya.com"}');
+
+      if (type === 'privacy') {
+        modalContent.innerHTML = `
+          <div class="text-[10px] font-mono uppercase tracking-[0.22em] text-ember mb-2">LEGAL // DATA PROTECTION</div>
+          <h3 class="font-display font-bold uppercase text-xl text-white mb-4">PRIVACY POLICY</h3>
+          <div class="space-y-3.5 text-sm text-mineral leading-relaxed">
+            <p><strong class="text-white">1. Information We Collect:</strong> When you join the AURAKIYA® Founders’ Club pre-launch list, we collect your email address, optional skincare routine preferences, and standard campaign attribution parameters (such as UTM tags).</p>
+            <p><strong class="text-white">2. How We Use It:</strong> We use your email exclusively to deliver your automated Founders’ Club confirmation, private formulation dispatches, and priority launch access. We never sell your personal information.</p>
+            <p><strong class="text-white">3. Analytics &amp; Advertising:</strong> With your consent, we use Google Analytics 4 and Meta Pixel / Conversions API to measure site performance and launch campaign relevance.</p>
+            <p><strong class="text-white">4. Your Rights (GDPR &amp; CCPA/CPRA):</strong> You may unsubscribe at any time via the link in any email, or request full data access or deletion by contacting <a href="mailto:admin@aurakiya.com" class="text-ember underline">admin@aurakiya.com</a>.</p>
+          </div>
+        `;
+      } else if (type === 'terms') {
+        modalContent.innerHTML = `
+          <div class="text-[10px] font-mono uppercase tracking-[0.22em] text-ember mb-2">LEGAL // PRE-LAUNCH TERMS</div>
+          <h3 class="font-display font-bold uppercase text-xl text-white mb-4">TERMS OF USE</h3>
+          <div class="space-y-3.5 text-sm text-mineral leading-relaxed">
+            <p>Registration for the AURAKIYA® Founders’ Club grants priority launch notification and eligibility for an undisclosed complimentary gift on qualifying Edition 001 orders, subject to availability at launch.</p>
+            <p>Founders’ Club membership carries no purchase obligation and does not constitute a permanent discount program. All trademarks, vector marks, imagery, and copy are the exclusive property of AURAKIYA®.</p>
+          </div>
+        `;
+      } else if (type === 'cookies') {
+        modalContent.innerHTML = `
+          <div class="text-[10px] font-mono uppercase tracking-[0.22em] text-ember mb-2">PREFERENCES // TRACKING</div>
+          <h3 class="font-display font-bold uppercase text-xl text-white mb-4">COOKIE &amp; TRACKING SETTINGS</h3>
+          <div class="space-y-4 text-sm text-mineral">
+            <label class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.04] border border-white/10 cursor-pointer">
+              <div>
+                <div class="text-white font-semibold uppercase text-xs font-mono tracking-wider">ANALYTICS (GA4)</div>
+                <div class="text-xs text-mineral mt-0.5">Helps us measure page speed and mobile usability.</div>
+              </div>
+              <input id="toggle-analytics" type="checkbox" ${consentState.analytics ? 'checked' : ''} class="accent-ember w-4 h-4 cursor-pointer" />
+            </label>
+            <label class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.04] border border-white/10 cursor-pointer">
+              <div>
+                <div class="text-white font-semibold uppercase text-xs font-mono tracking-wider">MARKETING (META PIXEL)</div>
+                <div class="text-xs text-mineral mt-0.5">Measures pre-launch campaign attribution cleanly.</div>
+              </div>
+              <input id="toggle-marketing" type="checkbox" ${consentState.marketing ? 'checked' : ''} class="accent-ember w-4 h-4 cursor-pointer" />
+            </label>
+            <button id="save-consent-btn" type="button"
+              class="w-full py-3 rounded-full bg-ember hover:bg-emberHover text-obsidian font-display font-semibold text-xs uppercase tracking-[0.12em] cursor-pointer transition-colors">
+              SAVE PREFERENCES
+            </button>
+          </div>
+        `;
+        setTimeout(() => {
+          document.getElementById('save-consent-btn')?.addEventListener('click', () => {
+            consentState = {
+              analytics: document.getElementById('toggle-analytics').checked,
+              marketing: document.getElementById('toggle-marketing').checked
+            };
+            localStorage.setItem(CONSENT_KEY, JSON.stringify(consentState));
+            closeModal();
+            showToast('Tracking preferences updated');
+          });
+        }, 0);
+      } else if (type === 'welcome-email') {
+        modalContent.innerHTML = `
+          <div class="text-[10px] font-mono uppercase tracking-[0.22em] text-ember mb-2">AUTOMATED WELCOME EMAIL PREVIEW</div>
+          <div class="rounded-2xl bg-[#0B0A0B] border border-white/15 p-5 sm:p-6">
+            <div class="text-[11px] font-mono text-white/50 pb-3 mb-4 border-b border-white/10 space-y-1">
+              <div><span class="text-white/35">FROM:</span> AURAKIYA® &lt;admin@aurakiya.com&gt;</div>
+              <div><span class="text-white/35">TO:</span> ${sub.email}</div>
+              <div><span class="text-white/35">SUBJECT:</span> You’re in. Welcome to the AURAKIYA Founders’ Club</div>
+            </div>
+            <div class="space-y-3.5 text-sm text-mineral leading-relaxed">
+              <p class="font-display font-bold uppercase text-white text-base tracking-wide">STRENGTH DESERVES CARE.</p>
+              <p>You’re officially on the Edition 001 private list.</p>
+              <p>We built AURAKIYA for the men who carry responsibilities in silence and rarely put themselves first. We don’t do launch discounts or noisy hype. Instead, your place in the First Circle secures:</p>
+              <ul class="list-disc pl-5 space-y-1 text-white/85">
+                <li>48-hour private launch access before public doors open.</li>
+                <li>An exclusive, undisclosed complimentary founding gift with your qualifying first order.</li>
+                <li>Direct dispatches as our formulations and vessels clear final testing.</li>
+              </ul>
+              <p class="pt-2 text-white/75 italic">Hit reply anytime and tell us one thing you’ve always hated about men’s skincare — we read every note.</p>
+              <p class="font-mono text-xs uppercase tracking-[0.18em] text-ember pt-2">— THE AURAKIYA TEAM</p>
+            </div>
+          </div>
+        `;
+      }
+
+      modalBackdrop.classList.remove('hidden');
+      modalBackdrop.classList.add('flex');
+    }
+
+    document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => openModal(btn.dataset.openModal));
+    });
+    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+  </script>
+  <!-- ===================================================================== -->
+  <!-- MOTION: LENIS SMOOTH SCROLL, PARALLAX, 3D MONOGRAM, MAGNETIC CTAs     -->
+  <!-- ===================================================================== -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      let lenis = null;
+      if (!reduce && window.Lenis) {
+        lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, smoothWheel: true });
+        document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+          const id = a.getAttribute('href'); if (id.length < 2) return;
+          const el = document.querySelector(id); if (!el) return;
+          e.preventDefault(); lenis.scrollTo(el, { offset: -80, duration: 1.4 });
+        }));
+      }
+
+      // Parallax targets
+      const par = [...document.querySelectorAll('[data-parallax]')];
+      const portrait = document.querySelector('.purpose-portrait');
+      const teaserImgs = document.querySelectorAll('#teaser img');
+      const marquee = document.querySelector('.marquee-track') && document.querySelector('.marquee-track').parentElement;
+
+      // 3D monogram: idle float + pointer tilt, eased
+      const mono = document.querySelector('.mono-3d');
+      let px = 0, py = 0, rx = 0, ry = 0;
+      if (finePointer) window.addEventListener('pointermove', (e) => { px = (e.clientX / innerWidth) * 2 - 1; py = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
+
+      let skew = 0;
+      function frame(time) {
+        if (lenis) lenis.raf(time);
+        const y = window.scrollY, vh = window.innerHeight, t = time / 1000;
+
+        if (!reduce) {
+          par.forEach((el) => { el.style.translate = `0 ${(y * parseFloat(el.dataset.parallax)).toFixed(1)}px`; });
+          if (portrait) {
+            const r = portrait.parentElement.getBoundingClientRect();
+            const k = (r.top + r.height / 2 - vh / 2) / vh;
+            portrait.style.transform = `translate3d(0, ${(k * 60).toFixed(1)}px, 0) scale(1.08)`;
+          }
+          teaserImgs.forEach((img) => {
+            const r = img.closest('figure').getBoundingClientRect();
+            const k = (r.top + r.height / 2 - vh / 2) / vh;
+            img.style.transform = `scale(${(1.12 - Math.max(-0.08, Math.min(0.08, -k * 0.08)) ).toFixed(3)}) translate3d(0, ${(k * 24).toFixed(1)}px, 0)`;
+          });
+          if (marquee && lenis) {
+            skew += (Math.max(-8, Math.min(8, lenis.velocity * 0.18)) - skew) * 0.12;
+            marquee.style.transform = `skewX(${(-skew).toFixed(2)}deg)`;
+          }
+          if (mono && y < vh * 1.2) {
+            const tx = -14 * Math.sin(t * 0.45) + px * 22, ty = 6 * Math.cos(t * 0.38) - py * 14;
+            ry += (tx - ry) * 0.06; rx += (ty - rx) * 0.06;
+            mono.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+
+      // Magnetic CTAs
+      if (finePointer && !reduce) {
+        document.querySelectorAll('button[type="submit"], header a[href="#hero-signup"]').forEach((b) => {
+          b.addEventListener('pointermove', (e) => {
+            const r = b.getBoundingClientRect();
+            b.style.translate = `${((e.clientX - r.left) / r.width - 0.5) * 10}px ${((e.clientY - r.top) / r.height - 0.5) * 8}px`;
+          });
+          b.addEventListener('pointerleave', () => { b.style.translate = '0 0'; });
+          b.style.transition = (b.style.transition ? b.style.transition + ',' : '') + 'translate 0.35s cubic-bezier(0.16,1,0.3,1)';
+        });
+      }
+    });
+  </script>
+<script type="module">
+  // Founding member card: 3D, lazy-loaded when its section approaches; the flat card stays as the fallback
+  const host = document.getElementById('founders-card');
+  if (host) {
+    const io = new IntersectionObserver(async (es) => {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      try {
+        const m = await import('./js/founders-card.js');
+        window.__foundersCard = await m.mountFoundersCard(host, { finish: 'ember', status: window.__akCardStatus || 'Awaiting entry' });
+      } catch (e) { /* keep flat card */ }
+    }, { rootMargin: '600px 0px' });
+    io.observe(host);
+  }
+</script>
+</body>
+</html>
