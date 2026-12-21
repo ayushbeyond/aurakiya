@@ -13,9 +13,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preload" as="image" href="../video/v3/film-h.jpg" media="(min-aspect-ratio: 4/5)" />
   <link rel="preload" as="image" href="../video/v3/film-v.jpg" media="(max-aspect-ratio: 4/5)" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../brand-guidelines/fonts/fonts.css" />
+  <link rel="preload" as="image" href="../img/ambient-copper.jpg" />
   <link rel="stylesheet" href="../js/lenis.css" />
   <script src="../js/lenis.min.js" defer></script>
   <style>
@@ -502,9 +501,11 @@
     .wl-next strong { color: var(--bone); font-weight: 500; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
+  <link rel="stylesheet" href="./glass.css" />
   <script>document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'motion');</script>
 </head>
 <body>
+  <div class="site-backdrop" aria-hidden="true"></div>
   <header class="hdr" id="hdr">
     <div class="wrap">
       <a href="#top" class="logo" aria-label="AURAKIYA home"><svg viewBox="140 296 1350 206" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AURAKIYA">
@@ -1075,10 +1076,10 @@
       measure(); req();
     })();
 
-    /* Lenis + slow parallax */
+    /* Smooth content scrolling; backdrop is fixed in CSS */
     addEventListener('DOMContentLoaded', () => {
       let lenis = null;
-      if (!reduce && window.Lenis) {
+      if (!reduce && window.Lenis && matchMedia('(pointer: fine)').matches) {
         lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
         document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -60, duration: 1.8 }); } }));
       }
