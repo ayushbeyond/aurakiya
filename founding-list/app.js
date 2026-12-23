@@ -5,6 +5,7 @@
     klaviyoCompanyId: '',    // Only if there is no sheet: Klaviyo public company ID...
     klaviyoListId: '',       // ...and the ID of the "Founding List" list
     fallbackEmailEndpoint: 'https://formsubmit.co/ajax/admin@aurakiya.com',
+    confirmationEmail: false, // true once the confirmation email is really sending: shows "Check your email" on the thank-you page
     ga4MeasurementId: '',    // 'G-XXXXXXXXXX'
     metaPixelId: '',         // digits only
     tiktokPixelId: ''        // TikTok pixel code
@@ -106,7 +107,7 @@
   const timeout = () => (AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined);
   async function deliver(email, form, id) {
     if (preview) { await new Promise((r) => setTimeout(r, 500)); return true; }
-    const props = { signup_source: 'Founding List · ' + form, traffic_source: trafficSource(), signed_up_at: new Date().toISOString(), landing_page: location.href.split(/[?#]/)[0], referrer: document.referrer || 'direct', event_id: id, ...tags };
+    const props = { signup_source: 'Founding List' + (document.body.dataset.version || '') + ' · ' + form, traffic_source: trafficSource(), signed_up_at: new Date().toISOString(), landing_page: location.href.split(/[?#]/)[0], referrer: document.referrer || 'direct', event_id: id, ...tags };
     if (CONFIG.sheetEndpoint) {
       try {
         const r = await fetch(CONFIG.sheetEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ email, properties: props }), signal: timeout() });
@@ -163,10 +164,12 @@
     });
   }
 
-  /* ── Thank-you page: copy the link ── */
+  /* ── Thank-you page ── */
+  const mail = document.getElementById('mail');
+  if (mail) mail.hidden = !CONFIG.confirmationEmail;
   const copy = document.getElementById('copy');
   if (copy) {
-    const url = (preview ? 'https://aurakiya-ochre.vercel.app' : location.origin) + '/founding-list/';
+    const url = (preview ? 'https://aurakiya-ochre.vercel.app' : location.origin) + '/founding-list/' + (document.body.dataset.version ? 'v2/' : '');
     document.getElementById('url').textContent = url.replace(/^https:\/\/|\/$/g, '');
     copy.onclick = async () => {
       try { await navigator.clipboard.writeText(url); copy.textContent = 'Copied'; }
