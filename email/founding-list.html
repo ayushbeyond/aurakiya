@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!--
+  AURAKIYA · Founding List confirmation (Klaviyo flow: "Added to list → Founding List", send immediately)
+  Subject:   You’re on the list.
+  Preheader: Launching March 2027. Your $10 founding credit and first-access link come before launch.
+  Paste into Klaviyo › Templates › HTML editor. {% unsubscribe_url %} and {{ organization.* }} are Klaviyo tags:
+  the mailing address comes from the Klaviyo account settings and US email law requires it.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<title>You’re on the list.</title>
+</head>
+<body style="margin:0;padding:0;background:#191816;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#191816;">Launching March 2027. Your $10 founding credit and first-access link come before launch.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#191816;">
+<tr><td align="center" style="padding:32px 24px;">
+ <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;">
+  <tr><td><img src="https://aurakiya-ochre.vercel.app/email/logo-plain.png" width="140" alt="AURAKIYA" style="display:block;width:140px;height:auto;border:0;"></td></tr>
+  <tr><td style="padding-top:36px;"><h1 style="margin:0;font-family:Impact,'Arial Narrow Bold',Helvetica,Arial,sans-serif;font-weight:400;font-size:52px;line-height:1.05;text-transform:uppercase;color:#F1E8D8;">You’re on the list.</h1></td></tr>
+  <tr><td style="padding-top:20px;font-family:Helvetica,Arial,sans-serif;font-size:18px;line-height:27px;color:#E3D9C8;">
+   <p style="margin:0 0 16px;">You’re on the AURAKIYA Founding List.</p>
+   <p style="margin:0 0 16px;">We launch in March 2027. Your $10 founding credit (first 100 orders) and your first-access link are coming by email before launch.</p>
+   <p style="margin:0 0 16px;">If the date moves, we’ll tell you straight.</p>
+   <p style="margin:0;font-weight:bold;color:#F1E8D8;">Get it done. See you at launch.</p>
+  </td></tr>
+  <tr><td style="padding-top:40px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:2px solid #5A544C;padding-top:18px;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:21px;color:#CBC0AF;">
+   You’re getting this because you joined the AURAKIYA Founding List.<br>
+   <a href="{% unsubscribe_url %}" style="color:#F1E8D8;">Unsubscribe</a> · <a href="https://aurakiya-ochre.vercel.app/founding-list/privacy.html" style="color:#F1E8D8;">Privacy Policy</a><br>
+   {{ organization.name }} · {{ organization.full_address }}
+  </td></tr></table></td></tr>
+ </table>
+</td></tr>
+</table>
+</body>
+</html>

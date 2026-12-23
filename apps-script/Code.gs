@@ -9,6 +9,8 @@
  * 3. (Optional, when Klaviyo exists) Project Settings → Script properties:
  *      KLAVIYO_PRIVATE_KEY = pk_…      KLAVIYO_LIST_ID = the Founders' Club list ID
  *    The key needs these scopes: lists:write, profiles:write, subscriptions:write.
+ *      KLAVIYO_FOUNDING_LIST_ID = the "Founding List" list ID, for sign-ups from /founding-list/. Use a separate
+ *      list so they get their own confirmation email (email/founding-list.html), not the Founders' Club welcome.
  *    Keep it here only. Never put a private key in index.html, which anyone can read.
  *    If people signed up before Klaviyo was connected, choose syncPending in the toolbar and Run.
  * 4. Deploy → New deployment → Web app → Execute as: Me · Who has access: Anyone → Deploy.
@@ -18,7 +20,8 @@
  * Membership is open to everyone (no cap). Founding gifts are limited by orders at launch, not here.
  */
 const SHEET = 'Founders';
-const HEAD = ['Member No', 'First name', 'Email', 'Signed up (UTC)', 'Source', 'Landing page', 'Referrer', 'UTM source', 'UTM medium', 'UTM campaign', 'Klaviyo', 'Referred by (Nº)', 'UTM content', 'UTM term', 'Click ID'];
+const HEAD = ['Member No', 'First name', 'Email', 'Signed up (UTC)', 'Source', 'Landing page', 'Referrer', 'UTM source', 'UTM medium', 'UTM campaign', 'Klaviyo', 'Referred by (Nº)', 'UTM content', 'UTM term', 'Click ID', 'Traffic source'];
+const SOURCE_COL = HEAD.indexOf('Source') + 1;
 const KLAVIYO_COL = HEAD.indexOf('Klaviyo') + 1;
 
 // GET ?count=1 → how many founding places are taken (for the live 'remaining' line)
@@ -38,7 +41,7 @@ function doPost(e) {
     const p = d.properties || {};
     const m = saveMember(email, String(d.first_name || '').trim().slice(0, 40), p);
     // Klaviyo runs after the lock is released, so a slow reply never holds up the next signup
-    if (m.created) setKlaviyoStatus(email, syncKlaviyo(email, m.name, m.no, p.signup_source));
+    if (m.created || m.joined) setKlaviyoStatus(email, syncKlaviyo(email, m.name, m.no, p.signup_source, p.traffic_source));
     else if (m.named) { try { klaviyoProfile(email, m.name, m.no); } catch (err) { console.error(err); } }
     return out({ ok: true, member_no: pad(m.no), name: m.name, existing: !m.created });
   } catch (err) {
@@ -61,14 +64,18 @@ function saveMember(email, name, p) {
     const i = rows.findIndex((r) => String(r[2]).toLowerCase() === email);
     if (i >= 0) {
       const named = !!name && !rows[i][1];
+      // Already joined through one page (Founders' Club or Founding List) and now the other: tag the same row
+      const source = String(sh.getRange(i + 2, SOURCE_COL).getValue());
+      const joined = !!p.signup_source && (isFoundingList(p.signup_source) ? !isFoundingList(source) : !isClub(source));
+      if (joined) sh.getRange(i + 2, SOURCE_COL).setValue(text(source + ' + ' + p.signup_source));
       if (named) sh.getRange(i + 2, 2).setValue(text(name));
       SpreadsheetApp.flush();
-      return { no: rows[i][0], name: String(rows[i][1] || name), created: false, named: named };
+      return { no: rows[i][0], name: String(rows[i][1] || name), created: false, named: named, joined: joined };
     }
 
     // Highest number + 1, so deleting a row never gives an existing number out twice
     const no = rows.reduce((max, r) => Math.max(max, Number(r[0]) || 0), 0) + 1;
-    sh.appendRow([no, name, email, new Date().toISOString(), p.signup_source, p.landing_page, p.referrer, p.utm_source, p.utm_medium, p.utm_campaign, '', p.ref, p.utm_content, p.utm_term, p.fbclid || p.gclid || p.ttclid].map(text));
+    sh.appendRow([no, name, email, new Date().toISOString(), p.signup_source, p.landing_page, p.referrer, p.utm_source, p.utm_medium, p.utm_campaign, '', p.ref, p.utm_content, p.utm_term, p.fbclid || p.gclid || p.ttclid, p.traffic_source].map(text));
     SpreadsheetApp.flush();
     return { no: no, name: name, created: true, named: false };
   } finally {
@@ -96,14 +103,18 @@ function syncPending() {
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET);
   if (!sh || sh.getLastRow() < 2) return;
   sh.getRange(2, 1, sh.getLastRow() - 1, HEAD.length).getValues().forEach((r) => {
-    if (r[2] && r[KLAVIYO_COL - 1] !== 'synced') setKlaviyoStatus(String(r[2]).toLowerCase(), syncKlaviyo(r[2], r[1], r[0], r[4]));
+    if (r[2] && r[KLAVIYO_COL - 1] !== 'synced') setKlaviyoStatus(String(r[2]).toLowerCase(), syncKlaviyo(r[2], r[1], r[0], r[4], r[HEAD.indexOf('Traffic source')]));
   });
 }
 
+function isFoundingList(source) { return /Founding List/.test(String(source || '')); }
+function isClub(source) { return !source || /Homepage/.test(String(source)); }
+
 function klaviyoSettings() {
   const props = PropertiesService.getScriptProperties();
-  const key = props.getProperty('KLAVIYO_PRIVATE_KEY'), list = props.getProperty('KLAVIYO_LIST_ID');
-  return key && list ? { key: key.trim(), list: list.trim() } : null;
+  const get = (name) => (props.getProperty(name) || '').trim();
+  const k = { key: get('KLAVIYO_PRIVATE_KEY'), club: get('KLAVIYO_LIST_ID'), founding: get('KLAVIYO_FOUNDING_LIST_ID') };
+  return k.key && (k.club || k.founding) ? k : null;
 }
 
 function klaviyoPost(path, data) {
@@ -115,26 +126,34 @@ function klaviyoPost(path, data) {
 }
 
 // Profile with the founder number + name (used by the welcome email)
-function klaviyoProfile(email, name, no, source) {
+function klaviyoProfile(email, name, no, source, traffic) {
   if (!klaviyoSettings()) return 0;
   const properties = { founder_no: pad(no), edition: '001' };
   if (source) properties.signup_source = source;
+  if (traffic) properties.traffic_source = traffic;
   return klaviyoPost('profile-import', { type: 'profile', attributes: { email: email, first_name: name || undefined, properties: properties } });
 }
 
-// Profile first, then the Founders' Club list, which triggers the welcome flow. Returns the sheet's status text.
-function syncKlaviyo(email, name, no, source) {
+// Profile first, then the list for the page used, which triggers that list's email. Returns the sheet's status text.
+function syncKlaviyo(email, name, no, source, traffic) {
   try {
     const k = klaviyoSettings();
     if (!k) return '';
-    const a = klaviyoProfile(email, name, no, source);
+    const lists = [];
+    if (isClub(source)) lists.push(k.club);
+    if (isFoundingList(source)) lists.push(k.founding);
+    if (lists.some((id) => !id)) return 'list ID missing';
+    const a = klaviyoProfile(email, name, no, source, traffic);
     if (a >= 300) return 'error ' + a;
-    const b = klaviyoPost('profile-subscription-bulk-create-jobs', {
-      type: 'profile-subscription-bulk-create-job',
-      attributes: { profiles: { data: [{ type: 'profile', attributes: { email: email, subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } } } }] } },
-      relationships: { list: { data: { type: 'list', id: k.list } } }
-    });
-    return b < 300 ? 'synced' : 'error ' + b;
+    for (const id of lists) {
+      const b = klaviyoPost('profile-subscription-bulk-create-jobs', {
+        type: 'profile-subscription-bulk-create-job',
+        attributes: { profiles: { data: [{ type: 'profile', attributes: { email: email, subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } } } }] } },
+        relationships: { list: { data: { type: 'list', id: id } } }
+      });
+      if (b >= 300) return 'error ' + b;
+    }
+    return 'synced';
   } catch (err) {
     console.error(err);
     return 'error';
