@@ -488,14 +488,15 @@ const act=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('
     /* ── Launch configuration. Blank = off. ── */
     const CONFIG = {
       sheetEndpoint: '',          // Google Apps Script web app URL (apps-script/Code.gs): stores signups + assigns founder numbers
-      klaviyoCompanyId: '', klaviyoListId: '',   // direct Klaviyo signup (used if no sheet endpoint)
+      klaviyoCompanyId: '', klaviyoListId: '',   // only if there is no sheet: public company ID + list ID. With the sheet, Klaviyo is set in Code.gs instead
       fallbackEmailEndpoint: 'https://formsubmit.co/ajax/admin@aurakiya.com',
       contactEmail: 'admin@aurakiya.com',        // switch to concierge@aurakiya.com once the mailbox exists
       tierValues: { first: null, next: null },
       launchDate: null,                          // e.g. '2027-03-01T17:00:00-05:00': shows a countdown to early access
       showMemberCountFrom: 150,                  // show 'Join N founding members' once the count passes this   // USD value of each founding tier: fill in once confirmed
       shareText: 'I’ve joined the AURAKIYA Founders’ Club. Members get early access, and the first 500 complete-ritual orders receive exclusive founding gifts.',
-      ga4MeasurementId: '', metaPixelId: ''
+      ga4MeasurementId: '',                      // Google Analytics 4, 'G-XXXXXXXXXX'
+      metaPixelId: ''                            // Meta Pixel, digits only. Both load only after the visitor accepts cookies
     };
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // tier values (USD): set once confirmed, e.g. first: 120, next: 80
@@ -554,7 +555,7 @@ const act=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('
       const props = { signup_source: 'Homepage · ' + source, signed_up_at: new Date().toISOString(), landing_page: location.href.split('?')[0], referrer: document.referrer || 'direct', event_id: id, ...utm };
       if (CONFIG.sheetEndpoint) {
         try {
-          const r = await fetch(CONFIG.sheetEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ email, first_name: name, properties: props }) });
+          const r = await fetch(CONFIG.sheetEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ email, first_name: name, properties: props }), signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined });
           const j = await r.json();
           if (j.ok) return { ok: true, number: j.member_no || null, name: j.name || name };
         } catch (e) {}

@@ -1,0 +1,144 @@
+@font-face{font-family:Anton;src:url(assets/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Geist;src:url(assets/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--ground:#191816;--lift:#24221F;--paint:#F1E8D8;--text:#E3D9C8;--small:#CBC0AF;--rule:#5A544C;--hivis:#FF6A13;--ink:#14110E;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+html{background:var(--ground);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ground) url(assets/asphalt.webp) 0 0/384px;color:var(--text);font:400 17px/1.45 Geist,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding-inline:var(--pad)}
+h1,h2{font:400 1em/1 Anton,Impact,"Arial Narrow Bold",sans-serif;text-transform:uppercase;color:var(--paint);-webkit-mask:url(assets/wear.webp) 0 0/340px;mask:url(assets/wear.webp) 0 0/340px}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+ul{list-style:none;padding:0}
+:focus-visible{outline:3px solid var(--paint);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* hero */
+.hero{position:relative;display:flex;flex-direction:column;padding-block:14px 32px}
+.logo{display:block;width:128px;height:20px}
+.status{margin-top:12px;font-weight:600;font-size:min(15px,3.84vw);line-height:1.3;color:var(--paint)}
+.lock{container-type:inline-size;margin-top:8px}
+h1 span{display:block;white-space:nowrap;animation:roll .5s cubic-bezier(.5,0,.15,1) both}
+h1 .b{animation-delay:.18s}
+@keyframes roll{from{clip-path:inset(-5% 100% -5% 0)}to{clip-path:inset(-5% 0 -5% 0)}}
+h1 .a{font-size:12.62cqw;line-height:1.08}
+h1 .b{font-size:20.9cqw;line-height:1.06}
+.pitch,.get{display:contents}
+.sub{margin-top:9px;font-size:16px;line-height:1.36}
+.points{margin-top:9px;font-size:16px;line-height:1.32;color:var(--paint)}
+.points li{position:relative;padding-left:20px}
+.points li+li{margin-top:4px}
+.points li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:4px;background:var(--paint)}
+.offer{margin-top:12px;padding:10px 14px 11px;border:2px solid var(--paint);border-radius:8px;background:#0F0E0C;color:var(--paint);font-size:16px;line-height:1.3}
+.offer p{font-weight:700}
+.offer li{margin-top:4px}
+.offer strong{font-weight:700}
+
+/* form */
+form{margin-top:10px}
+input[type=email]{display:block;width:100%;height:50px;padding:0 16px;border:0;border-radius:8px;background:var(--paint);color:var(--ink);font-size:17px}
+input[type=email]::placeholder{color:#5F574C;opacity:1}
+input[aria-invalid=true]{outline:3px solid #FFB08A;outline-offset:2px}
+.btn{display:block;width:100%;height:58px;margin-top:8px;padding:0 20px;border:0;border-radius:8px;background:var(--hivis);color:var(--ink);font:700 19px/1 Geist,Arial,sans-serif;text-align:center;cursor:pointer}
+.btn:hover{background:#FF8237}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{cursor:progress;opacity:.75}
+.msg{margin-top:8px;font-size:16px;font-weight:600;color:#FFB08A}
+.fine{margin-top:10px;font-size:15px;line-height:1.4;color:var(--small)}
+
+/* founder note: the road from the cab. A rendered scene, not a photo */
+.note{position:relative;background:#0A0908 url(assets/road-phone.webp) 50% 0/100% auto no-repeat;padding:calc(100vw*.86) 0 60px}
+.note::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent calc(100vw*.55),#0A0908 calc(100vw*.98))}
+.note .wrap{position:relative}
+.note p{max-width:25em;font-size:21px;line-height:1.4;font-weight:500;color:var(--paint);text-wrap:pretty}
+.note .second{margin-top:20px}
+.note .by{margin-top:20px;font-size:17px;font-weight:400;color:var(--small)}
+
+/* built for the shift */
+.built{padding-block:68px 72px}
+h2{font-size:clamp(50px,9vw,132px);line-height:1.04;text-wrap:balance}
+.built ul{margin-top:24px}
+.built li{padding-block:15px 17px;border-top:2px solid var(--rule);font:400 clamp(26px,3.35vw,45px)/1.2 Anton,Impact,"Arial Narrow Bold",sans-serif;letter-spacing:.006em;color:var(--paint);text-wrap:balance}
+
+/* final sign-up */
+.last{padding-block:64px 68px;background:rgba(10,9,8,.55)}
+.last h2 span{display:block}
+.last .line{margin-top:16px;font-size:18px;color:var(--paint)}
+.last form{margin-top:20px;max-width:560px}
+footer{padding-block:26px 34px;font-size:15px;color:var(--small)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+footer span{margin-left:auto}
+
+/* phone: button that follows, only while neither form is on screen */
+.stick{position:fixed;inset:auto 0 0;z-index:5;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:#0F0E0C;border-top:2px solid var(--rule);transform:translateY(102%);visibility:hidden;transition:transform .22s ease-out,visibility 0s .22s}
+.stick.on{transform:none;visibility:visible;transition:transform .22s ease-out}
+.stick .btn{display:flex;align-items:center;justify-content:center;margin:0;height:54px;text-decoration:none}
+
+/* cookie choice: only appears once a tracking ID is set */
+.consent{position:fixed;inset:auto 0 0;z-index:9;padding:14px var(--pad) calc(14px + env(safe-area-inset-bottom));background:#0F0E0C;border-top:2px solid var(--paint);font-size:15px}
+.consent .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:0}
+.consent p{flex:1 1 300px}
+.consent div div{display:flex;gap:8px;flex:0 0 auto}
+.line-btn{min-height:48px;padding:0 18px;border:2px solid var(--paint);border-radius:8px;background:none;color:var(--paint);font-weight:600;font-size:16px;cursor:pointer}
+.line-btn:hover{background:var(--paint);color:var(--ink)}
+.preview{margin-top:10px;padding:7px 14px;background:var(--paint);color:var(--ink);font-size:14px;font-weight:600;text-align:center}
+
+/* thank you */
+.thanks{min-height:100svh;display:flex;flex-direction:column}
+.thanks main{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:24px 56px}
+.thanks .wrap.top{padding-top:18px}
+.thanks h1{font-size:clamp(66px,15.5vw,210px);line-height:1.02;text-wrap:balance}
+.thanks .body{max-width:34em;margin-top:22px;font-size:clamp(19px,1.7vw,23px);line-height:1.42;color:var(--paint)}
+.thanks .body p+p{margin-top:16px}
+.thanks .body .end{font-weight:700}
+.share{max-width:560px;margin-top:38px;padding-top:20px;border-top:2px solid var(--rule)}
+.share p{font-size:17px}
+.share .url{margin:8px 0 14px;font-weight:600;color:var(--paint);overflow-wrap:anywhere}
+
+/* privacy and terms */
+.legal main{max-width:760px;padding-block:36px 64px;margin:0}
+.legal .wrap.top{padding-top:18px}
+.legal h1{font-size:clamp(46px,8vw,84px)}
+.legal h2{font:700 19px/1.3 Geist,Arial,sans-serif;text-transform:none;margin-top:28px;-webkit-mask:none;mask:none}
+.legal main p{margin-top:8px}
+.legal main .line-btn{margin-top:14px}
+
+/* the button must be on the first screen: shorter phones show two bullets, the shortest get all three below the button. Text never shrinks */
+@media(max-width:859px) and (min-height:656px) and (max-height:709px){.points li:nth-child(3){display:none}}
+@media(max-width:859px) and (max-height:655px){.points{order:5;margin-top:18px}}
+@media(max-width:859px) and (max-height:600px){.hero{padding-top:9px}.status{margin-top:7px}.lock{margin-top:4px}.sub{margin-top:5px}.offer{margin-top:8px;padding-block:6px 7px}.hero form{margin-top:8px}}
+@media(max-width:374px){.offer,.points,.sub{font-size:15.5px}}
+
+@media(min-width:860px){
+ .hero{display:grid;grid-template:"logo status" auto "h h" auto "pitch get" auto/minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,6vw,96px);align-content:space-between;min-height:min(100svh,840px);padding-block:30px 44px}
+ .logo{grid-area:logo;width:184px;height:28px}
+ .status{grid-area:status;margin:0;text-align:right;align-self:center;font-size:18px}
+ .lock{grid-area:h;margin:18px 0 26px;--f:min(12.5cqw,23.5svh)}
+ h1 .a,h1 .b{font-size:var(--f);line-height:1.04}
+ h1 .b{display:flex;align-items:center;gap:0}
+ h1 .b::after{content:"";flex:1;height:.13em;background:linear-gradient(90deg,transparent 28%,var(--paint) 0) 0 0/1.5em 100% round}
+ .pitch{display:block;grid-area:pitch}
+ .get{display:block;grid-area:get}
+ .sub{margin:0;font-size:clamp(18px,1.55vw,22px);line-height:1.42;max-width:34em}
+ .points{margin-top:18px;font-size:18px}.points li+li{margin-top:9px}
+ .offer{margin:0;padding:14px 18px 15px;font-size:18px}
+ .hero form{margin-top:12px}
+ .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .row .btn{margin:0;padding:0 26px;white-space:nowrap}.row input[type=email]{height:58px}
+ .note{display:flex;align-items:center;min-height:min(52vw,860px);padding:80px 0;background:#0A0908 url(assets/road.webp) 50% 40%/cover no-repeat}
+ .note::before{background:linear-gradient(90deg,rgba(10,9,8,.8) 0 24%,rgba(10,9,8,0) 52%)}
+ .note .wrap>div{max-width:min(40%,520px)}
+ .note p{font-size:clamp(20px,1.75vw,25px)}
+ .built{padding-block:112px}
+ .built ul{margin-top:44px}
+ .built li{padding-block:19px 22px;text-wrap:pretty}
+ .last{padding-block:112px}
+ .last .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,6vw,96px);align-items:end}
+ .last h2{font-size:clamp(52px,6.1vw,90px);white-space:nowrap}
+ .last .line{margin:0;font-size:20px}
+ .last form{max-width:none;margin-top:16px}
+ .stick{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stick,.stick.on{transition:none}h1 span{animation:none}}
+.nb{white-space:nowrap}

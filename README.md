@@ -41,9 +41,9 @@ Daud's Dec 2026 direction: matte black and charcoal, aged bronze, raw stone text
 
 1. Create a Google Sheet → Extensions → Apps Script → paste `Code.gs`.
 2. Deploy → New deployment → Web app → Execute as *Me*, access *Anyone* → copy the URL.
-3. Paste it into `CONFIG.sheetEndpoint` at the bottom of `v3/index.html`.
+3. Paste it into `CONFIG.sheetEndpoint` at the bottom of `index.html`.
 
-Each signup gets a row and a sequential founder number (0001, 0002…). Repeat emails keep their number. Optional: add Script Properties `KLAVIYO_PRIVATE_KEY` and `KLAVIYO_LIST_ID` to sync each signup to Klaviyo with `founder_no`, so the welcome email can show it.
+Each signup gets a row and a sequential founder number (0001, 0002…). Repeat emails keep their number. Optional: add Script Properties `KLAVIYO_PRIVATE_KEY` and `KLAVIYO_LIST_ID` to sync each signup to Klaviyo with `founder_no`, so the welcome email can show it. The name is typed just after the email address, so start the Klaviyo welcome flow with a delay of about 10 minutes.
 
 Order of delivery in the page: Sheet → Klaviyo (direct, if configured) → FormSubmit email fallback.
 
