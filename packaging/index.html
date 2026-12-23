@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aurakiya Packaging Studio</title>
+<meta name="description" content="Compare packaging models and designs for the Aurakiya Daily Peptide Serum in 3D.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B0908">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../brand-guidelines/fonts/Geist-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body data-scene="light">
+<header>
+  <span class="logo"><svg viewBox="140 296 1350 206" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AURAKIYA">
+          <g fill="#E6D8C0">
+            <path d="M 285 306 L 418 492 L 372 492 L 285 370 L 198 492 L 152 492 Z" />
+            <path d="M 206 492 L 241 446 L 253 459 L 269 440 L 282 454 L 308 416 L 370 492 L 357 492 L 310 441 L 305 455 L 298 448 L 283 473 L 269 462 L 253 474 L 241 464 L 213 492 Z" />
+            <path d="M 404 353 L 441 353 L 441 422 A 40.5 35 0 0 0 522 422 L 522 353 L 559 353 L 559 422 A 77.5 70 0 0 1 404 422 Z" />
+            <path fill-rule="evenodd" d="M 578 353 L 678 353 A 44 44 0 0 1 684.5 440.5 L 736 492 L 696 492 L 646 441 L 615 441 L 615 492 L 578 492 Z M 615 381 L 674 381 A 15.5 15.5 0 0 1 674 412 L 615 412 Z" />
+            <path d="M 622 446 L 634 446 L 680 492 L 668 492 Z" />
+            <path fill-rule="evenodd" d="M 806 353 L 842 353 L 914 492 L 874 492 L 859 462 L 789 462 L 774 492 L 734 492 Z M 824 387 L 846 434 L 802 434 Z" />
+            <path d="M 922 353 L 959 353 L 959 409 L 1026 353 L 1076 353 L 993 421 L 1082 492 L 1030 492 L 969 441 L 959 449 L 959 492 L 922 492 Z" />
+            <path d="M 1089 353 L 1126 353 L 1126 492 L 1089 492 Z" />
+            <path d="M 1134 353 L 1178 353 L 1225 411 L 1272 353 L 1316 353 L 1244 438 L 1244 492 L 1206 492 L 1206 438 Z" />
+            <path fill-rule="evenodd" d="M 1340 353 L 1376 353 L 1448 492 L 1408 492 L 1393 462 L 1323 462 L 1308 492 L 1268 492 Z M 1358 387 L 1380 434 L 1336 434 Z" />
+          </g>
+        </svg></span>
+  <p>Packaging studio</p>
+  <div class="acts"><span id="say" role="status"></span><button type="button" id="link" class="line">Copy link</button><button type="button" id="save" class="line">Save image</button></div>
+</header>
+<main>
+<section class="studio" aria-label="3D packaging studio">
+  <div id="stage">
+    <canvas id="c" tabindex="0" aria-label="3D view of the pack. Drag, or use the arrow keys, to turn it."></canvas>
+    <div id="labels"></div>
+    <div class="load" aria-hidden="true"></div>
+    <p id="oops" hidden>This option did not load. Check the connection and choose it again.</p>
+    <div class="cap">
+      <h1><span id="name">Summit</span><span id="kind">Refillable metal case</span></h1>
+      <p id="desc"></p><p id="dims"></p>
+    </div>
+    <div class="cams glass" data-k="cam" role="group" aria-label="Camera">
+      <button type="button" data-v="angle">Angle</button><button type="button" data-v="front">Front</button><button type="button" data-v="side">Side</button><button type="button" data-v="top">Top</button>
+      <button type="button" id="spin" class="cut" aria-pressed="false">Rotate</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button><button type="button" id="zin" aria-label="Zoom in">+</button>
+    </div>
+    <div id="swap" class="glass" hidden><p id="step" aria-live="polite"></p><div><button type="button" id="play">Pause</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Refill steps"></div></div>
+  </div>
+  <aside class="glass" aria-label="Options">
+    <div class="seg big" data-k="dir" role="group" aria-label="Direction"><button type="button" data-v="case">Metal case + refill</button><button type="button" data-v="bottle">One-piece bottle</button></div>
+    <div class="seg" data-k="layout" role="group" aria-label="Compare"><button type="button" data-v="one">One</button><button type="button" data-v="models">All models</button><button type="button" data-v="designs">All designs</button></div>
+    <h2>Model</h2><div class="cards" id="models" data-k="model" role="group" aria-label="Model"></div><p id="mNote"></p>
+    <h2>Design</h2><div class="chips" id="designs" data-k="design" role="group" aria-label="Design"></div><p id="dNote"></p>
+    <h2 id="finLabel">Finish</h2><div class="chips fin" id="finishes" data-k="finish" role="group" aria-label="Finish"></div>
+    <h2>View</h2><div class="chips" id="views" data-k="view" role="group" aria-label="View"></div>
+    <h2>Size</h2><div class="row"><div class="seg" data-k="size" role="group" aria-label="Size"><button type="button" data-v="50">50 mL</button><button type="button" data-v="30">30 mL</button><button type="button" data-v="both">Both</button></div></div><div class="row"><button type="button" id="mm" class="tog" aria-pressed="false">Dimensions</button><button type="button" id="carton" class="tog" aria-pressed="false">With box</button></div>
+    <h2>Setting</h2><div class="seg" data-k="scene" role="group" aria-label="Setting"><button type="button" data-v="stone">Stone</button><button type="button" data-v="dark">Obsidian</button><button type="button" data-v="light">Light</button></div>
+    <label class="sl">Light angle<input id="light" type="range" min="-180" max="180" value="0"></label>
+    <p class="fine">Concept models. All sizes are estimates until the manufacturer&rsquo;s drawings arrive, and the locking parts still need a packaging engineer&rsquo;s check.</p>
+  </aside>
+</section>
+<section class="stills" aria-label="Rendered stills">
+<h2>The refillable case</h2><div class="grid">
+<figure class="w"><img src="img/still-steps.webp" width="1600" height="900" loading="lazy" alt="Cap off, turn the ring an eighth, lift the empty cartridge out, drop the new one in and turn to lock."><figcaption>Cap off, turn the ring an eighth, lift the empty cartridge out, drop the new one in and turn to lock.</figcaption></figure>
+<figure><img src="img/still-idea.webp" width="1600" height="900" loading="lazy" alt="One cap, one ring and one cartridge width for both sizes. Only the length of the case changes."><figcaption>One cap, one ring and one cartridge width for both sizes. Only the length of the case changes.</figcaption></figure>
+<figure><img src="img/still-cut.webp" width="1600" height="900" loading="lazy" alt="Inside: the cartridge sits on a soft seat and the ring holds it down, so it cannot move or rattle."><figcaption>Inside: the cartridge sits on a soft seat and the ring holds it down, so it cannot move or rattle.</figcaption></figure>
+<figure><img src="img/still-brand.webp" width="1600" height="900" loading="lazy" alt="Three ways to brand the case: debossed mark, small wordmark and copper ridge."><figcaption>Three ways to brand the case: debossed mark, small wordmark and copper ridge.</figcaption></figure>
+<figure><img src="img/still-pack.webp" width="1600" height="900" loading="lazy" alt="The first purchase ships the case with a cartridge. Later orders are the refill box alone."><figcaption>The first purchase ships the case with a cartridge. Later orders are the refill box alone.</figcaption></figure>
+</div>
+<h2>The one-piece bottles</h2><div class="grid">
+<figure class="w"><img src="img/still-models.webp" width="1600" height="900" loading="lazy" alt="Facet, Smooth and Waist."><figcaption>Facet, Smooth and Waist.</figcaption></figure>
+<figure><img src="img/still-design1.webp" width="1600" height="900" loading="lazy" alt="Signature."><figcaption>Signature.</figcaption></figure>
+<figure><img src="img/still-design2.webp" width="1600" height="900" loading="lazy" alt="Ridge."><figcaption>Ridge.</figcaption></figure>
+<figure><img src="img/still-design3.webp" width="1600" height="900" loading="lazy" alt="Big type."><figcaption>Big type.</figcaption></figure>
+<figure><img src="img/still-design4.webp" width="1600" height="900" loading="lazy" alt="Stealth."><figcaption>Stealth.</figcaption></figure>
+</div>
+<h2>Estimated sizes</h2><table class="specs"><thead><tr><th scope="col">Model</th><th scope="col">Type</th><th scope="col">50 mL</th><th scope="col">30 mL</th></tr></thead><tbody><tr><th scope="row">Monolith</th><td>Refillable case</td><td>46 × 46 × 122</td><td>46 × 46 × 97</td></tr><tr><th scope="row">Summit</th><td>Refillable case</td><td>46 × 46 × 125</td><td>46 × 46 × 100</td></tr><tr><th scope="row">Ingot</th><td>Refillable case</td><td>50 × 50 × 122</td><td>50 × 50 × 97</td></tr><tr><th scope="row">Facet</th><td>One-piece bottle</td><td>42 × 34 × 118</td><td>40 × 32 × 94</td></tr><tr><th scope="row">Smooth</th><td>One-piece bottle</td><td>42 × 31 × 118</td><td>39 × 29 × 94</td></tr><tr><th scope="row">Waist</th><td>One-piece bottle</td><td>45 × 33 × 118</td><td>41 × 31 × 94</td></tr></tbody></table><p>Width × depth × height in mm, cap on. These are design estimates, not manufacturer figures.</p>
+</section>
+</main>
+<script type="module" src="studio.js"></script>
+</body>
+</html>
