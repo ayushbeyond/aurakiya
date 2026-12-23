@@ -51,8 +51,15 @@ const BOT = { A: { 50: [42, 34, 80, 6.5], 30: [40, 32, 60, 6.2] }, B: { 50: [42,
 const BASEY = { A: 3.3, B: .7, C: 3.1 };
 const STEPS = [[0, 'Pull the cap off'], [.15, 'Turn the ring an eighth to unlock'], [.26, 'Lift out the ring, then the empty cartridge'], [.55, 'Drop the new cartridge onto its soft seat'], [.71, 'Refit the ring and turn it to lock'], [.89, 'Cap on, ready to use']];
 
-const S = { dir: 'case', ...DIRS.case.start, size: '50', view: 'closed', layout: 'one', scene: 'stone', carton: 0, mm: 0, cam: 'angle', light: 0, spin: 0 };
-for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k in S) S[k] = typeof S[k] === 'number' ? +v || 0 : v;
+const NEUTRAL = { dir: 'case', ...DIRS.case.start, size: '50', view: 'closed', layout: 'one', scene: 'stone', carton: 0, mm: 0, cam: 'angle', light: 0, spin: 0 };
+// the chosen design: what the page opens on when the address carries no options
+const CHOSEN = { ...NEUTRAL, dir: 'bottle', model: 'C', design: '3', finish: 'copper', size: '30', carton: 1 };
+function fromHash() { // some apps turn & into &amp; when they pass a link on
+  const q = [...new URLSearchParams(location.hash.slice(1).replace(/&amp;/g, '&'))].filter(([k]) => k in NEUTRAL), o = { ...(q.length ? NEUTRAL : CHOSEN) };
+  for (const [k, v] of q) o[k] = typeof NEUTRAL[k] === 'number' ? +v || 0 : v;
+  return o;
+}
+const S = fromHash();
 function valid() {
   if (!DIRS[S.dir]) S.dir = 'case';
   const D = DIRS[S.dir], has = (l, v) => l.some(o => o.id === v);
@@ -434,4 +441,5 @@ new ResizeObserver(resize).observe(stage); new IntersectionObserver(e => { seen 
 canvas.addEventListener('webglcontextrestored', () => { for (const k in envs) delete envs[k]; setScene(); });
 valid(); setScene(); resize(); if (S.view === 'swap') playing = !REDUCED;
 arrange(true).then(() => { ui.dims(); resize(); go(true); requestAnimationFrame(tick); });
+addEventListener('hashchange', () => { Object.assign(S, fromHash()); playing = S.view === 'swap' && !REDUCED; swapT = 0; cur = null; valid(); setScene(); arrange(true).then(() => ui.dims()); }); // a link opened in the same tab
 window.studio = { S, frame, shot, set: async o => { Object.assign(S, o); setScene(); cur = null; await arrange(true); ui.dims(); go(true); frame(.016); }, seek: t => { swapT = t; playing = false; swapUi(); dirty = 3; } };
