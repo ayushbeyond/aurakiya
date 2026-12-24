@@ -14,7 +14,7 @@ Static, no build step. `index.html` (opt-in), `thanks.html` (after submit), `pri
 
 **Klaviyo:** make a separate list named "Founding List" with single opt-in, and a flow "Added to list" that sends `email/founding-list.html` at once, subject "You're on the list." Every sign-up carries `signup_source` (Founding List) and `traffic_source` (TikTok, Instagram, Direct...).
 
-**Version 2** is in `v2/`: same copy, form and settings (`app.js` is shared) in the main website's look. Its sign-ups are tagged "Founding List v2", and search engines are told to skip it. Change copy in both versions.
+**Version 2** is in `v2/`: a simpler page in the main website's copper look, cut back after client feedback: shorter copy, one form, founder note. Form and settings (`app.js`) are shared. Its sign-ups are tagged "Founding List v2", and search engines are told to skip it. Shared facts (date, offer) must be changed in both versions.
 
 **Previews** (any `*.vercel.app` address except the live one, and localhost) show a strip and never send sign-ups.
 
