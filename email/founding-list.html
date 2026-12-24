@@ -3,7 +3,7 @@
   AURAKIYA · Founding List confirmation (Klaviyo flow: "Added to list → Founding List", send immediately)
   Subject:   You’re on the list.
   Preheader: Launching April 2027. Your $10 founding credit and first-access link come before launch.
-  Paste into Klaviyo › Templates › HTML editor. {% unsubscribe_url %} and {{ organization.* }} are Klaviyo tags:
+  Paste into Klaviyo › Templates › HTML editor. {% unsubscribe_link %} and {{ organization.* }} are Klaviyo tags:
   the mailing address comes from the Klaviyo account settings and US email law requires it.
 -->
 <html lang="en">
@@ -27,7 +27,7 @@
   </td></tr>
   <tr><td style="padding-top:40px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:2px solid #5A544C;padding-top:18px;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:21px;color:#CBC0AF;">
    You’re getting this because you joined the AURAKIYA Founding List.<br>
-   <a href="{% unsubscribe_url %}" style="color:#F1E8D8;">Unsubscribe</a> · <a href="https://aurakiya-ochre.vercel.app/founding-list/privacy.html" style="color:#F1E8D8;">Privacy Policy</a><br>
+   <a href="{% unsubscribe_link %}" style="color:#F1E8D8;">Unsubscribe</a> · <a href="https://aurakiya-ochre.vercel.app/founding-list/privacy.html" style="color:#F1E8D8;">Privacy Policy</a><br>
    {{ organization.name }} · {{ organization.full_address }}
   </td></tr></table></td></tr>
  </table>
