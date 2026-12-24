@@ -3,7 +3,7 @@
   AURAKIYA · Founders' Club welcome email (Klaviyo flow: "Added to list → Founders' Club", send immediately)
   Subject:   You’re among the first. Welcome to AURAKIYA.
   Preheader: A more considered approach to everyday care starts here.
-  Paste into Klaviyo › Templates › HTML editor. {% unsubscribe_url %} and {{ organization.* }} are Klaviyo tags.
+  Paste into Klaviyo › Templates › HTML editor. {% unsubscribe_link %} and {{ organization.* }} are Klaviyo tags.
   Images are hosted on thebeyondbranding.com for now; move them to AURAKIYA's own domain/Klaviyo library before launch.
 -->
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
@@ -52,7 +52,7 @@ a{color:#F1E8DC}
   </td></tr>
   <tr><td class="px" style="padding:44px 52px 44px;font-family:Helvetica,Arial,sans-serif;font-size:11px;line-height:18px;color:#8C8276;">
    You’re receiving this because you joined the AURAKIYA Founders’ Club.<br>
-   <a href="{% unsubscribe_url %}" style="color:#BDB2A3;">Unsubscribe</a> · <a href="https://aurakiya-ochre.vercel.app/" style="color:#BDB2A3;">Privacy Policy</a><br>
+   <a href="{% unsubscribe_link %}" style="color:#BDB2A3;">Unsubscribe</a> · <a href="https://aurakiya-ochre.vercel.app/" style="color:#BDB2A3;">Privacy Policy</a><br>
    {{ organization.name }} · {{ organization.full_address }}
   </td></tr>
  </table>
