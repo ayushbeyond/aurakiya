@@ -2,8 +2,8 @@
   /* ── Settings. Blank = off. Use the same values as CONFIG in the homepage's index.html. ── */
   const CONFIG = {
     sheetEndpoint: '',       // Google Apps Script web app URL (apps-script/Code.gs). It also passes sign-ups to Klaviyo
-    klaviyoCompanyId: '',    // Only if there is no sheet: Klaviyo public company ID...
-    klaviyoListId: '',       // ...and the ID of the "Founding List" list
+    klaviyoCompanyId: 'VBwDm2',    // Only if there is no sheet: Klaviyo public company ID...
+    klaviyoListId: 'TiYXrD',       // ...and the ID of the "Founding List" list
     fallbackEmailEndpoint: 'https://formsubmit.co/ajax/admin@aurakiya.com',
     confirmationEmail: false, // true once the confirmation email is really sending: shows "Check your email" on the thank-you page
     ga4MeasurementId: '',    // 'G-XXXXXXXXXX'
