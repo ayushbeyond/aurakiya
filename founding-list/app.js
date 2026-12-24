@@ -6,7 +6,7 @@
     klaviyoListId: 'TiYXrD',       // ...and the ID of the "Founding List" list
     fallbackEmailEndpoint: 'https://formsubmit.co/ajax/admin@aurakiya.com',
     confirmationEmail: false, // true once the confirmation email is really sending: shows "Check your email" on the thank-you page
-    listFull: false,         // true once 100 people have joined: version 5 swaps to the waitlist and drops the $10 credit
+    listFull: false,         // true once 100 people have joined: versions 5 and 6 swap to the waitlist and drops the $10 credit
     ga4MeasurementId: '',    // 'G-XXXXXXXXXX'
     metaPixelId: '',         // digits only
     tiktokPixelId: ''        // TikTok pixel code
@@ -104,7 +104,7 @@
     }
   }
 
-  /* ── List full (version 5): waitlist wording, no credit ── */
+  /* ── List full (versions 5 and 6): waitlist wording, no credit ── */
   const full = (CONFIG.listFull || (preview && qs.has('full'))) && !!document.querySelector('[data-full]');
   if (full) {
     document.querySelectorAll('[data-open]').forEach((e) => { e.hidden = true; });
@@ -112,19 +112,25 @@
     document.querySelectorAll('[data-form] .btn').forEach((b) => { b.textContent = 'Join the Waitlist'; });
   }
 
-  /* ── Hero (version 5): one man slowly fades into the next. Stays on the first for reduced motion ── */
+  /* ── Hero (versions 5 and 6): one man slowly fades into the next. It is only a fade, so it also runs for reduced motion
+        (the slow zoom is what CSS turns off). A photo that fails to load is skipped, so the show never gets stuck. ── */
   const men = [...document.querySelectorAll('.shot .man')];
-  if (men.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let at = 0;
-    const load = (m) => { if (m.dataset.src) { m.srcset = m.dataset.srcset; m.src = m.dataset.src; delete m.dataset.src; } };
-    addEventListener('load', () => load(men[1]));
-    setInterval(() => {
-      const next = men[(at + 1) % men.length], ok = next.complete && next.naturalWidth;
-      if (document.hidden || !ok) return;
-      const old = men[at];
-      old.classList.replace('on', 'under'); next.classList.add('on'); setTimeout(() => old.classList.remove('under'), 2600); // the new man fades in over the old one, so the background never dips
-      at = (at + 1) % men.length; load(men[(at + 1) % men.length]);
-    }, 6000);
+  if (men.length > 1) {
+    let now = men[0], queue = men.slice(1);
+    const load = (m) => { if (m && m.dataset.src) { m.srcset = m.dataset.srcset; m.src = m.dataset.src; delete m.dataset.src; } };
+    men.slice(1).forEach((m) => m.addEventListener('error', () => { queue = queue.filter((q) => q !== m); load(queue[0]); }));
+    load(queue[0]);
+    const step = () => {
+      const next = queue[0], ready = next && next.complete && next.naturalWidth;
+      if (document.hidden || !ready) return setTimeout(step, 700);
+      const old = now;
+      queue.push(old); queue.shift(); now = next;
+      old.classList.replace('on', 'under'); next.classList.add('on'); // the new man fades in over the old one, so the background never dips
+      setTimeout(() => old.classList.remove('under'), 2600);
+      load(queue[0]);
+      setTimeout(step, 5500);
+    };
+    setTimeout(step, 4000);
   }
 
   /* ── Sign-up: Google Sheet, then Klaviyo, then email. Success only once one of them has it. ── */
