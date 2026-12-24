@@ -18,7 +18,7 @@ Static, no build step. `index.html` (opt-in), `thanks.html` (after submit), `pri
 
 **Version 3** is in `v3/`: one screen with shorter copy, one form and the founder note, tagged "Founding List v3". The logo, headline and ridge line animate once on load.
 
-**Version 4** is in `v4/`: Daud's final copy of 24 Dec 2026. Words and sign-up in the dark on the left, four real men in hi-vis on the right fading slowly from one to the next (`assets/man1..4.webp`, plus `-900` for phones), a glimpse of the bottle, the founder note and a second sign-up. Photos: Pexels, free licence, IDs 7788241, 28196526, 15200454, 37556452. The four share one background, so only the man changes; brand marks on clothing were removed. Tagged "Founding List v4".
+**Version 4** is in `v4/`: Daud's final copy of 24 Dec 2026. Words and sign-up in the dark on the left, four real men in hi-vis on the right fading slowly from one to the next (`assets/man1..4.webp`, plus `-800` for phones), a glimpse of the bottle, the founder note and a second sign-up. Photos: Pexels, free licence, IDs 7788241, 35390341, 37556452, 15200454. Whole photos with their real backgrounds, only cropped and evened in brightness; a company name and phone number on one helmet sticker are blanked. Tagged "Founding List v4".
 
 **When 100 people have joined**, set `listFull: true` in `app.js`. Version 4 then shows "Founding list is full. Join the waitlist for first access.", drops the credit lines and tags sign-ups "waitlist". See it on a preview by adding `?full` to the address. Versions 1 to 3 don't have this state and still carry the older offer.
 
