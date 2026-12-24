@@ -18,6 +18,8 @@ Static, no build step. `index.html` (opt-in), `thanks.html` (after submit), `pri
 
 **Version 3** is in `v3/`: one screen with shorter copy, one form and the founder note, tagged "Founding List v3". The logo, headline and ridge line animate once on load.
 
+**Version 4** is in `v4/`: Daud's layout of 24 Dec 2026. A real working man on the right (the mechanic shot from our film, `assets/shift.mp4` and `shift.webp`), words and sign-up in the dark on the left, then a glimpse of the bottle (`assets/tease.webp`, a studio render, so the page says final packaging may differ). This version uses the word "serum" because Daud's mock-up does. Tagged "Founding List v4".
+
 **Previews** (any `*.vercel.app` address except the live one, and localhost) show a strip and never send sign-ups.
 
 **Before publishing:** no photo until there is a real one. No testimonials, guarantee or ingredient claims until they are real and documented.

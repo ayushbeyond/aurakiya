@@ -43,7 +43,8 @@ h1 .b{font-size:10.25cqw}
 .hero h1 .b{animation-delay:.36s}
 .hero h1 .a{color:transparent;background:linear-gradient(100deg,var(--ivory) 0 42%,#D9824A 49%,#FFF6E6 53%,var(--ivory) 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:rise .8s .25s cubic-bezier(.16,1,.3,1) both,light 1.7s 1.1s cubic-bezier(.4,0,.3,1) both}
 .ridge{display:block;width:100vw;height:46px;margin-inline:calc(50% - 50vw);overflow:visible;flex:none}
-.ridge path{fill:none;stroke:var(--ember);stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:1;animation:draw 2.8s .6s cubic-bezier(.45,0,.2,1) both}
+.ridge path{fill:none;stroke:var(--ember);stroke-width:2;vector-effect:non-scaling-stroke;animation:wipe 2.8s .6s cubic-bezier(.45,0,.2,1) both}
+@keyframes wipe{from{clip-path:inset(-9px 100% -9px 0)}to{clip-path:inset(-9px 0 -9px 0)}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes fillin{from{fill-opacity:0}to{fill-opacity:1}}
 @keyframes lift{from{transform:translateY(150px);opacity:0}to{transform:none;opacity:1}}
