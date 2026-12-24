@@ -112,7 +112,7 @@
     document.querySelectorAll('[data-form] .btn').forEach((b) => { b.textContent = 'Join the Waitlist'; });
   }
 
-  /* ── Hero (versions 5 and 6): one man slowly fades into the next. It is only a fade, so it also runs for reduced motion
+  /* ── Hero (versions 5 to 7): one man slowly fades into the next. It is only a fade, so it also runs for reduced motion
         (the slow zoom is what CSS turns off). A photo that fails to load is skipped, so the show never gets stuck. ── */
   const men = [...document.querySelectorAll('.shot .man')];
   if (men.length > 1) {
@@ -131,6 +131,16 @@
       setTimeout(step, 5500);
     };
     setTimeout(step, 4000);
+  }
+
+  /* ── Bottle (version 7): it starts caked in cement, and one swipe wipes it clean once it is well in view.
+        Without this script, or with reduced motion, it simply shows wiped. ── */
+  const peel = document.getElementById('peel');
+  if (peel && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    peel.classList.add('caked');
+    const wipe = () => Promise.all([...peel.querySelectorAll('img')].map((i) => i.decode().catch(() => {}))).then(() => requestAnimationFrame(() => peel.classList.remove('caked')));
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); wipe(); } }, { threshold: .6 });
+    io.observe(peel);
   }
 
   /* ── Sign-up: Google Sheet, then Klaviyo, then email. Success only once one of them has it. ── */

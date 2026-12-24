@@ -24,6 +24,8 @@ Static, no build step. `index.html` (opt-in), `thanks.html` (after submit), `pri
 
 **Version 6** is in `v6/`: version 5 with Daud's feedback of 24 Dec 2026. Version 4's first-screen words and two-line headline in the logo colour, the credit note in brackets, the white mechanic first (also in `assets/share-v6.jpg`), cement, paint and serum swipes instead of the bottle (`assets/swipe.webp`, our own 3D render, so the serum colour is only an illustration), and the founder story in Daud's words over a truck photo (`assets/truck.webp`, Pexels 40650628, company name painted out). Tagged "Founding List v6".
 
+**Version 7** is in `v7/`: version 6 with the bottle back and a stronger founder story. The bottle is caked in cement and one swipe wipes it clean as it scrolls into view (`assets/cement.webp` before, `assets/reveal.webp` after, our own 3D render of the chosen concept; both pictures share one camera, so replace them together). The truck photo now fills the whole founder section under a dark overlay (`assets/truck-wide.webp`, `assets/truck-tall.webp`, same Pexels photo). Tagged "Founding List v7".
+
 **When 100 people have joined**, set `listFull: true` in `app.js`. Versions 5 and 6 then show "Founding list is full. Join the waitlist for first access.", drop the credit lines and tag sign-ups "waitlist". See it on a preview by adding `?full` to the address. Versions 1 to 4 don't have this state and still carry the older offer.
 
 **Previews** (any `*.vercel.app` address except the live one, and localhost) show a strip and never send sign-ups.
