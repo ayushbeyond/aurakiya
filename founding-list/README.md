@@ -16,6 +16,8 @@ Static, no build step. `index.html` (opt-in), `thanks.html` (after submit), `pri
 
 **Version 2** is in `v2/`: same copy, form and settings (`app.js` is shared) in the main website's look. Its sign-ups are tagged "Founding List v2", and search engines are told to skip it. Change copy in both versions.
 
+**Version 3** is in `v3/`: one screen with shorter copy, one form and the founder note, tagged "Founding List v3". The logo, headline and ridge line animate once on load.
+
 **Previews** (any `*.vercel.app` address except the live one, and localhost) show a strip and never send sign-ups.
 
 **Before publishing:** no photo until there is a real one. No testimonials, guarantee or ingredient claims until they are real and documented.

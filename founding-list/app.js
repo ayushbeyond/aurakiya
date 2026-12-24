@@ -169,7 +169,7 @@
   if (mail) mail.hidden = !CONFIG.confirmationEmail;
   const copy = document.getElementById('copy');
   if (copy) {
-    const url = (preview ? 'https://aurakiya-ochre.vercel.app' : location.origin) + '/founding-list/' + (document.body.dataset.version ? 'v2/' : '');
+    const url = (preview ? 'https://aurakiya-ochre.vercel.app' : location.origin) + '/founding-list/' + (document.body.dataset.version ? document.body.dataset.version.trim() + '/' : '');
     document.getElementById('url').textContent = url.replace(/^https:\/\/|\/$/g, '');
     copy.onclick = async () => {
       try { await navigator.clipboard.writeText(url); copy.textContent = 'Copied'; }
