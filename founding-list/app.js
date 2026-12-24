@@ -6,6 +6,7 @@
     klaviyoListId: 'TiYXrD',       // ...and the ID of the "Founding List" list
     fallbackEmailEndpoint: 'https://formsubmit.co/ajax/admin@aurakiya.com',
     confirmationEmail: false, // true once the confirmation email is really sending: shows "Check your email" on the thank-you page
+    listFull: false,         // true once 100 people have joined: version 5 swaps to the waitlist and drops the $10 credit
     ga4MeasurementId: '',    // 'G-XXXXXXXXXX'
     metaPixelId: '',         // digits only
     tiktokPixelId: ''        // TikTok pixel code
@@ -103,11 +104,34 @@
     }
   }
 
+  /* ── List full (version 5): waitlist wording, no credit ── */
+  const full = (CONFIG.listFull || (preview && qs.has('full'))) && !!document.querySelector('[data-full]');
+  if (full) {
+    document.querySelectorAll('[data-open]').forEach((e) => { e.hidden = true; });
+    document.querySelectorAll('[data-full]').forEach((e) => { e.hidden = false; });
+    document.querySelectorAll('[data-form] .btn').forEach((b) => { b.textContent = 'Join the Waitlist'; });
+  }
+
+  /* ── Hero (version 5): one man slowly fades into the next. Stays on the first for reduced motion ── */
+  const men = [...document.querySelectorAll('.shot .man')];
+  if (men.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let at = 0;
+    const load = (m) => { if (m.dataset.src) { m.srcset = m.dataset.srcset; m.src = m.dataset.src; delete m.dataset.src; } };
+    addEventListener('load', () => load(men[1]));
+    setInterval(() => {
+      const next = men[(at + 1) % men.length], ok = next.complete && next.naturalWidth;
+      if (document.hidden || !ok) return;
+      const old = men[at];
+      old.classList.replace('on', 'under'); next.classList.add('on'); setTimeout(() => old.classList.remove('under'), 2600); // the new man fades in over the old one, so the background never dips
+      at = (at + 1) % men.length; load(men[(at + 1) % men.length]);
+    }, 6000);
+  }
+
   /* ── Sign-up: Google Sheet, then Klaviyo, then email. Success only once one of them has it. ── */
   const timeout = () => (AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined);
   async function deliver(email, form, id) {
     if (preview) { await new Promise((r) => setTimeout(r, 500)); return true; }
-    const props = { signup_source: 'Founding List' + (document.body.dataset.version || '') + ' · ' + form, traffic_source: trafficSource(), signed_up_at: new Date().toISOString(), landing_page: location.href.split(/[?#]/)[0], referrer: document.referrer || 'direct', event_id: id, ...tags };
+    const props = { signup_source: 'Founding List' + (document.body.dataset.version || '') + (full ? ' waitlist' : '') + ' · ' + form, traffic_source: trafficSource(), signed_up_at: new Date().toISOString(), landing_page: location.href.split(/[?#]/)[0], referrer: document.referrer || 'direct', event_id: id, ...tags };
     if (CONFIG.sheetEndpoint) {
       try {
         const r = await fetch(CONFIG.sheetEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ email, properties: props }), signal: timeout() });
@@ -146,7 +170,7 @@
       if (!ok) { say('That didn’t go through. Check your signal and try again.'); return; }
       store(session, 'ak_lead', { id, form: form.dataset.form, source: trafficSource() });
       form.reset();
-      location.href = 'thanks.html';
+      location.href = 'thanks.html' + (preview && full ? '?full' : '');
     });
   });
 
