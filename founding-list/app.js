@@ -6,7 +6,7 @@
     klaviyoListId: 'TiYXrD',       // ...and the ID of the "Founding List" list
     fallbackEmailEndpoint: 'https://formsubmit.co/ajax/admin@aurakiya.com',
     confirmationEmail: false, // true once the confirmation email is really sending: shows "Check your email" on the thank-you page
-    listFull: false,         // true once 100 people have joined: version 4 swaps to the waitlist and drops the $10 credit
+    listFull: false,         // true once 100 people have joined: version 5 swaps to the waitlist and drops the $10 credit
     ga4MeasurementId: '',    // 'G-XXXXXXXXXX'
     metaPixelId: '',         // digits only
     tiktokPixelId: ''        // TikTok pixel code
@@ -104,7 +104,7 @@
     }
   }
 
-  /* ── List full (version 4): waitlist wording, no credit ── */
+  /* ── List full (version 5): waitlist wording, no credit ── */
   const full = (CONFIG.listFull || (preview && qs.has('full'))) && !!document.querySelector('[data-full]');
   if (full) {
     document.querySelectorAll('[data-open]').forEach((e) => { e.hidden = true; });
@@ -112,7 +112,7 @@
     document.querySelectorAll('[data-form] .btn').forEach((b) => { b.textContent = 'Join the Waitlist'; });
   }
 
-  /* ── Hero (version 4): one man slowly fades into the next. Stays on the first for reduced motion ── */
+  /* ── Hero (version 5): one man slowly fades into the next. Stays on the first for reduced motion ── */
   const men = [...document.querySelectorAll('.shot .man')];
   if (men.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let at = 0;
