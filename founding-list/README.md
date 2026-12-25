@@ -30,6 +30,8 @@ Static, no build step. `index.html` (opt-in), `thanks.html` (after submit), `pri
 
 **Version 9** is in `v9/`: version 8 with Daud's tweaks of 25 Dec 2026. New hero photo (`assets/crew-pouch.webp`: both vest shoulders restored, the bottle standing in a tool pouch, which is our own 3D render), the exact logo on the bottle with a softer glow, "Face care for working men" above the headline, a shorter photo on phones, "Not made for your face" under the soap, and a second button after the comparison. Tagged "Founding List v9".
 
+**Version 10** is in `v10/`: a UI pass on version 9. From 740 px wide (tablets upright included) the first screen puts the words on the left and the man on the right; below that it stays stacked. "Face care for working men" is set to the same width as the headline. The hero (`assets/crew-v10.webp`) has a new tool pouch render lit from the same side as the man, a table with its real grain and a bottle with no visible patch. The thank-you page has the same footer as the main page. Tagged "Founding List v10".
+
 **When 100 people have joined**, set `listFull: true` in `app.js`. Versions 5 and 6 then show "Founding list is full. Join the waitlist for first access.", drop the credit lines and tag sign-ups "waitlist". See it on a preview by adding `?full` to the address. Versions 1 to 4 don't have this state and still carry the older offer.
 
 **Previews** (any `*.vercel.app` address except the live one, and localhost) show a strip and never send sign-ups.
