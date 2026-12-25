@@ -2,6 +2,8 @@
 
 Static, no build step. `index.html` (opt-in), `thanks.html` (after submit), `privacy.html`, `terms.html`, `style.css`, `app.js`.
 
+**Main page (25 Dec 2026):** the site's main address (`/index.html`) and `/founding-list/` (`index.html`) are copies of `v10-story/index.html`. Edit `v10-story/` first, then make the same change in both copies. Only their canonical, `og:url` and robots tags differ. The earlier homepage is `/home-previous.html`; version 1 of this page is `v1/`.
+
 **Settings** are in `CONFIG` at the top of `app.js`. Blank = off.
 
 | What | Field | Notes |
