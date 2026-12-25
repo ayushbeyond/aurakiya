@@ -28,6 +28,8 @@ Static, no build step. `index.html` (opt-in), `thanks.html` (after submit), `pri
 
 **Version 8** is in `v8/`: the changes from Ayush's call with Daud on 25 Dec 2026. Four dark chrome sections: one still hero photo (AI-made, chosen by Ayush, `assets/crew.webp`; its label is removed and the glowing monogram is an SVG placed over the bottle in percentages, so replace the photo and the `.scene .mono` position together), a three-shelf comparison (`assets/shelf-*.webp`, our own 3D render), the founder story over a driver silhouette (`assets/driver-*.webp`, Pexels 3325651, background replaced), and the sign-up. No "serum" anywhere. Tagged "Founding List v8".
 
+**Version 9** is in `v9/`: version 8 with Daud's tweaks of 25 Dec 2026. New hero photo (`assets/crew-pouch.webp`: both vest shoulders restored, the bottle standing in a tool pouch, which is our own 3D render), the exact logo on the bottle with a softer glow, "Face care for working men" above the headline, a shorter photo on phones, "Not made for your face" under the soap, and a second button after the comparison. Tagged "Founding List v9".
+
 **When 100 people have joined**, set `listFull: true` in `app.js`. Versions 5 and 6 then show "Founding list is full. Join the waitlist for first access.", drop the credit lines and tag sign-ups "waitlist". See it on a preview by adding `?full` to the address. Versions 1 to 4 don't have this state and still carry the older offer.
 
 **Previews** (any `*.vercel.app` address except the live one, and localhost) show a strip and never send sign-ups.
