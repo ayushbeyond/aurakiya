@@ -39,3 +39,5 @@ Static, no build step. `index.html` (opt-in), `thanks.html` (after submit), `pri
 **Previews** (any `*.vercel.app` address except the live one, and localhost) show a strip and never send sign-ups.
 
 **Before publishing:** no photo until there is a real one. No testimonials, guarantee or ingredient claims until they are real and documented.
+
+**Type options (27 Dec 2026)** are in `type/`: `index.html` shows six options side by side, `page.html#1` to `#6` shows each on the full story version (`#0` is the current type). Options 1 to 3 are BEYOND's directions (Archivo, Bitter, Hanken Grotesk with copper treatments), 4 to 6 are ours (Barlow Condensed, Archivo Expanded, Anton with Oswald). All fonts are free under the Open Font License. These pages run in preview mode and send no sign-ups. `page.html` is a copy of `v10-story/index.html`; once one option is chosen, move its rules into `v10-story/style.css`.
