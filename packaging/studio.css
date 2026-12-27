@@ -81,7 +81,7 @@ figure{margin:0}figure.w{grid-column:1/-1}figure img{display:block;width:100%;he
  aside{position:relative;z-index:1;inset:auto;width:auto;border-radius:0;border-width:1px 0;padding:14px 16px 28px;overflow:visible;-webkit-backdrop-filter:none;backdrop-filter:none;background:#120F0D}
  .seg button,.chips button{height:44px}.cards img{height:118px}.cards em{top:92px}
  #swap{top:58px;left:12px;right:12px;width:auto;transform:none;padding:10px 14px}#step{font-size:15px}#swap div{margin-top:0}#mNote{display:block}.tag span{display:none}[data-view=swap] #stage{height:66svh}
- .pick b{font-size:14px;margin-top:8px}.pick span{display:none}.tag{font-size:12.5px;padding-left:24px}.tag::before{left:4px;width:15px}
+ .pick b{font-size:14px;margin-top:8px}#labels:has(.pick:nth-of-type(6)) .pick b{font-size:12px}.pick span{display:none}.tag{font-size:12.5px;padding-left:24px}.tag::before{left:4px;width:15px}
  #oops{left:16px;right:16px}
  .grid{grid-template-columns:1fr}
 }
