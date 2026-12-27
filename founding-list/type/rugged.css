@@ -1,0 +1,80 @@
+/* Options 7 to 12: Daud's reference of 27 Dec 2026 (heavy sans, stamped monogram, rugged hand lettering, clean spacing) */
+@font-face{font-family:Tomorrow;src:url(tomorrow-bi.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:Stencil;src:url(stencil.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Brush;src:url(brush.woff2) format("woff2");font-display:swap}
+@font-face{font-family:BarlowN;src:url(barlow-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:BarlowN;src:url(barlow-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:BarlowN;src:url(barlow-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:BarlowCB;src:url(barlow-c-bi.woff2) format("woff2");font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:SairaB;src:url(saira-bi.woff2) format("woff2");font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:Saira;src:url(saira.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:ArchivoN;src:url(archivo-n-bi.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
+.stamp{display:none}
+.r{--body:BarlowN,Arial,sans-serif;--copper:#C98352;font-family:var(--body);font-weight:500}
+.o7{--head:italic 700 1em/1.04 Tomorrow,Impact,sans-serif;--h1:15.6cqw;--look:14.2cqw;--shelf:9.2cqw;--join:7.2cqw;--s2:11.4cqw}
+.o11{--head:400 1em/1 Stencil,Impact,sans-serif;--h1:22.2cqw;--look:20.2cqw;--shelf:13.1cqw;--join:10.1cqw;--s2:15.3cqw}
+.o12{--head:400 1em/1.02 Brush,Impact,sans-serif;--h1:20.1cqw;--look:18cqw;--shelf:11.7cqw;--join:8.8cqw;--s2:14.3cqw}
+/* 8 to 10: Ayush's three slanted directions */
+.o8{--head:italic 800 1em/1 BarlowCB,Impact,sans-serif;--h1:23.9cqw;--look:21.4cqw;--shelf:14cqw;--join:10.9cqw;--s2:17.2cqw}
+.o9{--head:italic 800 1em/1.02 SairaB,Impact,sans-serif;--h1:27cqw;--look:25cqw;--shelf:16cqw;--join:12.5cqw;--s2:19.3cqw}
+.o10{--head:italic 700 1em/1.02 ArchivoN,Impact,sans-serif;--h1:18.9cqw;--look:17.6cqw;--shelf:11.6cqw;--join:9cqw;--s2:14.1cqw}
+.o9.r{--body:Saira,Arial,sans-serif}.o10.r{--body:Archivo,Arial,sans-serif}
+.r :is(.btn,.eyebrow,.bar,.fine,.pair,.msg,footer,input,.shelf>p,.ledge ol,.by){font-family:var(--body)}
+.r .a,.r .s2,.r .shelf h3,.r .big{font:var(--head)}
+/* worn stone face on every headline */
+.r .a,.r .s2,.r .big span,.r .shelf h3,.r .hero h1 .a{color:transparent;background:url(stone.webp) 30% 40%/900px;-webkit-background-clip:text;background-clip:text;-webkit-mask:none;mask:none}
+.r .a,.r .s2,.r .big span{padding-inline:.06em .1em;margin-inline:-.06em -.1em}
+.r .hero h1 .a{animation:rise .8s .25s cubic-bezier(.16,1,.3,1) both}
+.r :is(.a,.s2){filter:brightness(1.12)}
+.r .hero h1 .a{font-size:min(var(--h1),15svh)}
+.r .look h2 .a{font-size:var(--look)}.r .shelves h2 .a{font-size:var(--shelf)}.r .join h2 .a{font-size:var(--join)}
+.r .s2{font-size:var(--s2);margin:10px 0 14px}
+/* support lines: small, wide, quiet */
+.r .b{font:600 1em/1.5 var(--body);letter-spacing:.16em;color:#D9CDBA}
+.r .hero h1 .b{margin-top:12px;font-size:min(4.5cqw,20px);line-height:1.6}
+.r h2 .b{margin-top:10px;font-size:min(5.2cqw,24px)}
+.r :is(.s1,.s3,.lead){font-weight:500;font-size:clamp(14px,4.15cqw,19px);line-height:1.6;letter-spacing:.11em;text-transform:uppercase;color:#DDD2C1}
+.r .s3 span{display:block}
+.r .lead{font-size:15px}
+.r .btn{font-weight:700;font-size:17px;letter-spacing:.06em;text-transform:uppercase}
+.r .bar{letter-spacing:.04em}.r .bar b{font-weight:700}
+.r .deal strong{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:16px}
+.r .story .by{letter-spacing:.1em;text-transform:uppercase;font-size:13px}.r .story .by b{font:700 14px/1.7 var(--body);letter-spacing:.14em;color:var(--copper)}
+.r .shelf>p{letter-spacing:.03em}
+.r .shelf h3{font-size:21px}.r .him h3{font-size:30px}.r .big{font-size:min(29px,7.4vw);line-height:1.2}
+.r .big span+span,.r .him h3{background:linear-gradient(100deg,rgba(201,120,66,.92),rgba(240,178,131,.8)),url(stone.webp) 30% 40%/900px;background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text}
+/* slanted copper tag */
+.r .eyebrow{font-weight:600;letter-spacing:.12em;color:#D9CDBA;white-space:nowrap}
+.r .eyebrow .t{display:inline-block;margin-right:.5em;padding:6px 16px 5px;font-weight:700;letter-spacing:.1em;color:#140C07;background:linear-gradient(100deg,#A9683F,#D69A6C 45%,#B9774A);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.r .hero .eyebrow{font-size:min(13px,3.1vw)}.r .look .eyebrow{font-size:12.5px}
+.r .hero h1{margin-top:12px}
+/* rock behind the lower half */
+.r :is(.shelves,.join){background:linear-gradient(rgba(5,5,5,.5),rgba(5,5,5,.3) 40%,rgba(5,5,5,.62)),url(rock.webp) 70% 50%/cover #0b0b0c;border-color:rgba(201,131,82,.34)}
+.r .rack{border-color:rgba(201,131,82,.42)}
+/* thin copper brackets */
+.r .deal{padding:4px 0 4px 18px;background:linear-gradient(var(--copper),var(--copper)) 0 0/1.5px 100% no-repeat,linear-gradient(var(--copper),var(--copper)) 0 0/12px 1.5px no-repeat,linear-gradient(var(--copper),var(--copper)) 0 100%/12px 1.5px no-repeat}
+.r .deal li,.r .deal li:last-child{padding:9px 0;border:0}
+/* 7: a short copper bar under the founder's headline, as on the bottles */
+:is(.o7,.o8,.o9,.o10) .s2::after{content:"";display:block;width:64px;height:4px;margin:16px auto 0;background:var(--copper);transform:skewX(-24deg)}
+/* 11: the monogram becomes the founder's stamp */
+.o11 .stamp{display:block;width:124px;height:124px;margin:18px auto 0;color:var(--copper);transform:rotate(-11deg);-webkit-mask:url(../assets/grit.webp) 40% 30%/420px;mask:url(../assets/grit.webp) 40% 30%/420px}
+.o11 .s2{letter-spacing:.01em}
+/* 12: brush lettering, copper on the line that matters */
+.o12 .s2{background:linear-gradient(100deg,#B06A3C,#EDB285 48%,#C17B4B);-webkit-background-clip:text;background-clip:text}
+.o12 .hero .cu{color:transparent;background:linear-gradient(100deg,#B06A3C,#EDB285 48%,#C17B4B);-webkit-background-clip:text;background-clip:text}
+@media(min-width:740px){
+ .r .shelf h3{font-size:25px}.r .him h3{font-size:38px}.r .big{font-size:clamp(34px,3.9vw,54px)}.r .lead{font-size:17px}
+ .r .hero .eyebrow{font-size:14px}.r .hero h1 .b{font-size:min(3.7cqw,20px)}.r h2 .b{font-size:min(4cqw,24px)}
+ .r .story :is(.s1,.s3){font-size:clamp(14px,1.25vw,18px)}
+ .r .deal{padding:14px 22px}:is(.o7,.o8,.o9,.o10) .story .s2::after,.o11 .story .stamp{margin-inline:0}
+}
+/* 8 to 10 keep Michroma for the second line, with the second half of each headline in brushed copper */
+:is(.o8,.o9,.o10).r .b{font-family:Michroma,Arial,sans-serif;font-weight:400;letter-spacing:.02em;color:var(--ember)}
+:is(.o8,.o10).r :is(.a,.big span),:is(.o8,.o10).r .hero h1 .a,:is(.o8,.o10).r .shelf h3{background:linear-gradient(#E9DCC6,#E2D3BA);-webkit-background-clip:text;background-clip:text}
+:is(.o8,.o9,.o10).r :is(.cu,.s2,.big span+span),:is(.o8,.o9,.o10).r .him h3{color:transparent;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,rgba(20,8,2,.05) 1px 2px,transparent 2px 4px),linear-gradient(108deg,#9C5F3C,#E6B38B 30%,#BE7E54 55%,#E6B38B 76%,#A9683F);-webkit-background-clip:text;background-clip:text}
+.o9.r :is(.cu,.s2,.big span+span){background:linear-gradient(108deg,rgba(188,112,66,.95),rgba(240,186,142,.85) 45%,rgba(196,122,76,.95)),url(stone.webp) 30% 40%/700px;background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text}
+:is(.o8,.o10).r :is(.a,.s2){filter:none}
+.o7.r .big{font-size:min(25px,6.3vw)}
+@media(max-width:739px){.o11 .story{min-height:clamp(760px,200vw,1000px)}}
+@media(max-width:359px){.r .bar{letter-spacing:0;font-size:12px}.r .hero .eyebrow{letter-spacing:.07em}.r .eyebrow .t{padding-inline:12px}}
+@media(min-width:740px){.o7.r .big{font-size:clamp(30px,3.4vw,46px)}}
