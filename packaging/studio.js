@@ -35,7 +35,8 @@ const DIRS = {
       { id: '1', name: 'Signature', text: 'Logo, stacked product name and a short copper bar.' },
       { id: '2', name: 'Ridge', text: 'Copper mountain contours rising from the base.' },
       { id: '3', name: 'Big type', text: 'The product name set large, readable from across the room.' },
-      { id: '4', name: 'Stealth', text: 'Gloss black mark on matte black, with small print.' }],
+      { id: '4', name: 'Stealth', text: 'Gloss black mark on matte black, with small print.' },
+      { id: '5', name: 'Rugged', text: 'Slanted, worn capitals, a streak of rock and a copper tag. Three print colours, no engraving.' }],
     finishes: [
       { id: 'copper', name: 'Copper', sw: 'linear-gradient(135deg,#9C623D,#E2A67E)' },
       { id: 'black', name: 'Black', sw: 'linear-gradient(135deg,#0c0b0a,#3a3632)' },
@@ -398,7 +399,7 @@ function ui() {
   for (const g of $$('[data-k]')) for (const b of $$('button[data-v]', g)) b.setAttribute('aria-pressed', String(S[g.dataset.k]) === b.dataset.v);
   $('[data-k=size] [data-v=both]').disabled = S.layout !== 'one';
   $('#mm').disabled = S.view !== 'closed'; $('#mm').setAttribute('aria-pressed', !!S.mm); lab.classList.toggle('mm', !!S.mm); $('#carton').disabled = S.layout !== 'one' || S.view !== 'closed'; $('#carton').setAttribute('aria-pressed', !!S.carton); $('#spin').setAttribute('aria-pressed', !!S.spin); $('#light').value = S.light;
-  $('#name').textContent = S.layout === 'one' ? m.name : S.layout === 'models' ? 'Three models' : 'Four designs';
+  $('#name').textContent = S.layout === 'one' ? m.name : S.layout === 'models' ? 'Three models' : 'All designs';
   $('#kind').textContent = D.kind; $('#desc').textContent = S.layout === 'one' ? m.text : 'Select a name to see it on its own.';
   $('#swap').hidden = S.view !== 'swap'; document.body.dataset.cap = topCap() ? 'top' : ''; document.body.dataset.layout = S.layout; document.body.dataset.view = S.view; swapUi(true);
   const dm = () => { const q = s => dims[[S.dir, S.model, s]], f = (s, v) => v ? `${s} mL: ${v[0]} × ${v[1]} × ${v[2]} mm` : ''; $('#dims').textContent = S.layout !== 'one' ? '' : S.size === 'both' ? [f(50, q('50')), f(30, q('30'))].filter(Boolean).join('  /  ') : f(S.size, q(S.size)); }; dm(); ui.dims = dm;
