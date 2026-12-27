@@ -36,7 +36,7 @@ const DIRS = {
       { id: '2', name: 'Ridge', text: 'Copper mountain contours rising from the base.' },
       { id: '3', name: 'Big type', text: 'The product name set large, readable from across the room.' },
       { id: '4', name: 'Stealth', text: 'Gloss black mark on matte black, with small print.' },
-      { id: '5', name: 'Rugged', text: 'Slanted, worn capitals, a streak of rock and a copper tag. Three print colours, no engraving.' }],
+      { id: '5', name: 'Rugged', text: 'Slanted, worn capitals in stone and copper, with a streak of rock. Three print colours, no engraving.' }],
     finishes: [
       { id: 'copper', name: 'Copper', sw: 'linear-gradient(135deg,#9C623D,#E2A67E)' },
       { id: 'black', name: 'Black', sw: 'linear-gradient(135deg,#0c0b0a,#3a3632)' },
