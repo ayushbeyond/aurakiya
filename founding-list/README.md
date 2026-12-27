@@ -46,4 +46,4 @@ Static, no build step. `index.html` (opt-in), `thanks.html` (after submit), `pri
 
 **Version 11 is the homepage** (27 Dec 2026): `v11/`, with copies at `/index.html` and `founding-list/index.html`. It is version 10 story with the type Daud picked (option 9, Machined): Saira slanted headlines in worn stone and copper, Michroma second line, Saira for everything else. Edit `v11/index.html` first, then both copies. Its styles and fonts no longer depend on `type/`. The previous homepage stays at `v10-story/`. Sign-ups are tagged "Founding List v11". Share picture: `assets/share-v11.jpg`. Checked in Chromium and in WebKit, the engine iPhones use.
 
-`v11-bottle/` is a preview of version 11 with the rugged packaging concept in First Look (`assets/glimpse-rugged.webp`, our own render). It sends no sign-ups.
+`v11-bottle/` is a preview of version 11 with the rugged packaging concept in First Look and on the shelf (`assets/glimpse-rugged.webp`, `assets/shelf-him-rugged.webp`, our own renders). `v11-bottle-noname/` is the same with the product name left off (`-noname.webp`). Neither sends sign-ups.
