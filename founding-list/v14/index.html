@@ -17,6 +17,8 @@
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="../app.js" defer></script>
+<link rel="preload" href="points.bin" as="fetch" crossorigin>
+<script src="dust.js" defer></script>
 <script src="page.js" defer></script>
 </head>
 <body data-version=" v14">
@@ -53,13 +55,13 @@
  <div class="title"><p class="eyebrow">The difference</p>
  <h2><span class="stone">Hard work.</span> <span class="ore">Simple skincare.</span></h2></div>
  <div class="rows">
-  <div class="row-a many"><div class="tag"><h3>A multi-step routine</h3><p>Several separate products</p></div>
-   <img src="../v13/her.webp" width="1600" height="620" loading="lazy" alt="Six skincare products lined up: a pump bottle, a tall bottle, a dropper, a small jar, a tube and a cream jar"></div>
-  <div class="row-a soap"><div class="tag"><h3>Just a bar of soap</h3><p>A wash, not a <span class="nb">leave-on</span> serum</p></div>
-   <img src="../v13/soap.webp" width="1040" height="560" loading="lazy" alt="One bar of soap"></div>
-  <div class="ours"><img src="open.webp" width="1000" height="1550" loading="lazy" alt="The AURAKIYA bottle with its cap lifted off the pump">
-   <div class="tag"><h3>AURAKIYA</h3><p>Daily face serum</p>
-   <p class="big"><span class="stone">One step.</span> <span class="ore">30 seconds.</span></p></div></div>
+  <figure class="many"><img src="../v13/her.webp" width="1600" height="620" loading="lazy" alt="Six skincare products lined up: a pump bottle, a tall bottle, a dropper, a small jar, a tube and a cream jar">
+   <figcaption><h3>A multi-step routine</h3><p>Several separate products</p></figcaption></figure>
+  <figure class="soap"><img src="../v13/soap.webp" width="1040" height="560" loading="lazy" alt="One bar of soap">
+   <figcaption><h3>Just a bar of soap</h3><p>A wash, not a <span class="nb">leave-on</span> serum</p></figcaption></figure>
+  <figure class="ours"><img src="open.webp" width="1000" height="1550" loading="lazy" alt="The AURAKIYA bottle with its cap lifted off the pump">
+   <figcaption><h3>AURAKIYA</h3><p>Daily face serum</p>
+   <p class="big"><span class="stone">One step.</span> <span class="ore">30 seconds.</span></p></figcaption></figure>
  </div>
  <p class="fine">Shows how simple the routine is, not equal skincare benefits. It does not replace sunscreen or other skincare you need.</p>
 </div></section>

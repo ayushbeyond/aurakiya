@@ -26,7 +26,7 @@ h1,h2,.motto,.big{font:italic 800 1em/1 SairaHead,Impact,sans-serif;text-transfo
 h2{font-size:clamp(50px,7.4vw,104px)}h2>span{line-height:.94}
 .eyebrow{font:400 12px/1.4 Michroma,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ember)}
 .lead{font-size:18px;line-height:1.45;color:var(--hi);text-wrap:pretty}
-.fine{font-size:14px;line-height:1.45;color:var(--soft)}.fine span{display:block}
+.fine{text-wrap:pretty;font-size:14px;line-height:1.45;color:var(--soft)}.fine span{display:block}
 .offer strong{color:var(--hi)}
 
 /* form: label always visible, big targets */
@@ -43,15 +43,16 @@ input[aria-invalid=true]{border-color:#FFB08A;box-shadow:0 0 0 1px #FFB08A}
 .line-btn:hover{background:var(--bone);color:#14110E}
 
 /* first screen, phone: logo, bottle, then the words over its dark base. The email button stays above the browser bar */
-.hero{position:relative;overflow:clip}
+.hero{position:relative;isolation:isolate;overflow:clip}
 .hero>.wrap{position:relative;display:flex;flex-direction:column;align-items:center;min-height:100svh;padding-block:18px 14px;text-align:center;--b:clamp(230px,calc(100svh - 212px - 38vw),600px)}
 /* --f is the height of the picture: the bottle stands on 87% of it, and the lifted cap (7%) stays clear of the logo */
+.dust{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
 .hero header{position:relative;z-index:3}.logo{display:block;width:148px;height:22px;overflow:visible}.logo path{fill:url(#sheen)}
 .bottle{position:relative;flex:none;width:100%;height:calc(var(--b) - 22px)}
 .bottle video,.bottle img{position:absolute;left:50%;--f:calc(var(--b)*1.25 - 78px);bottom:calc(36px - var(--f)*.13);height:var(--f);width:auto;aspect-ratio:1200/1860;transform:translateX(-50%);pointer-events:none}
 .js .bottle img{opacity:0;transition:opacity .5s}.js .bottle.done img{opacity:1}
 .bottle video{opacity:0}.bottle.live video{opacity:1}
-.head{position:relative;z-index:2;margin-top:-24px;container-type:inline-size;width:100%;max-width:440px}
+.head{position:relative;z-index:2;margin-top:-14px;container-type:inline-size;width:100%;max-width:440px}
 .hero .eyebrow{font-size:min(11.5px,3vw)}
 h1{margin-top:8px;font-size:min(21cqw,10.2svh);display:grid;justify-items:center}
 h1 span{line-height:.92}h1 .stone{font-size:1.02em}
@@ -63,14 +64,18 @@ h1 span{line-height:.92}h1 .stone{font-size:1.02em}
 /* comparison: two rows on thin lines, then ours, large */
 section:not(.hero){padding-top:var(--gap)}
 .title{margin-bottom:30px}.title h2{margin-top:12px}
-.tag h3{font:italic 800 24px/1.1 SairaHead,Impact,sans-serif;text-transform:uppercase;color:var(--bone)}
-.tag p{margin-top:3px;font-size:15px;color:var(--soft)}
-.row-a{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:12px;align-items:center;min-height:132px;border-top:1px solid var(--rule)}
-.row-a img{display:block;width:100%;height:auto;filter:contrast(1.3) brightness(.95);transform:scale(1.12);-webkit-mask:radial-gradient(52% 50% at 50% 50%,#000 40%,transparent);mask:radial-gradient(52% 50% at 50% 50%,#000 40%,transparent)}
-.ours{position:relative;border-top:1px solid var(--copper);text-align:center}
-.ours img{mix-blend-mode:lighten;display:block;width:auto;height:480px;max-width:none;margin:0 auto;position:relative;left:50%;transform:translateX(-50%);-webkit-mask:linear-gradient(#000 84%,transparent 95%);mask:linear-gradient(#000 84%,transparent 95%)}
-.ours .tag{margin-top:-34px;position:relative}.ours h3{font-size:34px;color:var(--ember)}
-.tag .big{display:flex;justify-content:center;gap:0 .3em;margin-top:14px;font-size:min(10.4vw,52px);color:transparent}.big span{line-height:1}
+/* the two old ways share one column, ours stands beside them at full height. Pictures keep their shape; captions sit on one line */
+.rows{display:grid;grid-template-columns:1fr 1.12fr;border-bottom:1px solid var(--rule)}
+figure{display:flex;flex-direction:column;overflow:hidden}
+figcaption{position:relative}figcaption h3{font:italic 800 24px/1.1 SairaHead,Impact,sans-serif;text-transform:uppercase;color:var(--bone)}
+figcaption p{margin-top:4px;font-size:15px;line-height:1.35;color:var(--soft)}
+.many,.soap{border-top:1px solid var(--rule);padding:0 12px 20px 0;justify-content:flex-end}
+.many img,.soap img{display:block;width:100%;height:auto;margin-block:auto;aspect-ratio:16/8;object-fit:cover;object-position:50% 80%;filter:contrast(1.3) brightness(1.05);-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 70%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 70%,transparent);mask-composite:intersect}
+.many img{object-fit:contain;transform:scale(1.14)}.soap img{object-position:50% 70%;aspect-ratio:16/9;width:88%;margin-inline:auto}
+.ours{grid-area:1/2/3/3;border-top:1px solid var(--copper);border-left:1px solid var(--rule);align-items:center;justify-content:flex-end;padding-bottom:22px;text-align:center}
+.ours img{display:block;flex:none;height:auto;width:min(150%,430px);mix-blend-mode:lighten}
+.ours figcaption{margin-top:-7%}.ours h3{font-size:32px;color:var(--ember)}
+figcaption .big{display:flex;flex-direction:column;align-items:center;margin-top:12px;font-size:min(10.4vw,52px);color:transparent}.big span{line-height:.98}
 .diff .fine{margin-top:26px;max-width:62em}
 
 .founder h2,.faq h2{font-size:clamp(46px,6.4vw,88px)}
@@ -115,7 +120,8 @@ footer{padding-block:56px calc(96px + env(safe-area-inset-bottom))}
 
 @media(min-width:560px) and (max-width:899px){
  .hero>.wrap{--b:clamp(280px,calc(100svh - 420px),760px)}.head,.ask{max-width:560px}h1{font-size:min(18.4cqw,11svh)}
- .row{grid-template-columns:minmax(0,1fr) auto}.row-a{min-height:190px}.ours img{height:640px}.tag .big{font-size:64px}.ask .lead span{display:inline}
+ .row{grid-template-columns:minmax(0,1fr) auto}figcaption h3{font-size:30px}figcaption p{font-size:17px}.many,.soap{padding:0 32px 28px 0}.ours{padding-bottom:30px}.ours img{width:min(118%,520px)}.ours h3{font-size:42px}figcaption .big{font-size:52px;margin-top:16px}
+ .road img{aspect-ratio:16/11;object-position:40% 62%}.founder .tell{margin-top:-90px}.founder h2{font-size:88px}.tell{font-size:20px}.loud{font-size:27px}.tell p{max-width:33em}.stick{display:grid;justify-content:center;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;pointer-events:none}.stick .btn{width:320px;pointer-events:auto;box-shadow:0 8px 30px rgba(0,0,0,.7)}.ask .lead span{display:inline}
 }
 @media(min-width:900px){
  .hero>.wrap{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto 1fr;column-gap:32px;align-items:start;justify-items:start;min-height:min(100svh,1080px);padding-block:32px 40px;text-align:left;--b:min(100svh,1080px)}
@@ -129,9 +135,7 @@ footer{padding-block:56px calc(96px + env(safe-area-inset-bottom))}
  .row{grid-template-columns:minmax(0,1fr) auto}
  .note{position:absolute;right:var(--pad);bottom:14px;padding:0}
  .title{margin-bottom:44px}
- .rows{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1fr;gap:0 48px;border-bottom:1px solid var(--rule)}
- .row-a{grid-template-columns:1fr 1.9fr;min-height:320px}.tag h3{font-size:30px}.tag p{font-size:16px}
- .ours{grid-area:1/2/3/3}.ours img{height:640px;margin-top:-20px}.ours .tag{margin:-52px 0 34px}.ours h3{font-size:42px}.tag .big{font-size:clamp(42px,4vw,58px)}
+ figcaption h3{font-size:32px}figcaption p{font-size:17px}.many,.soap{padding:0 48px 32px 0}.ours{padding-bottom:36px}.ours img{width:min(100%,500px)}.ours h3{font-size:46px}figcaption .big{flex-direction:row;gap:0 .3em;font-size:clamp(40px,4.4vw,64px);margin-top:16px}
  .founder .wrap{position:relative}.founder .split{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;min-height:680px}
  .road{position:absolute;inset:0 42% 0 0;margin:0}.road img{height:100%;aspect-ratio:auto;object-position:46% 50%;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 70%,transparent)}
  .founder .tell{grid-column:2;margin:0;padding:40px 0}.founder h2{font-size:clamp(54px,5.8vw,84px)}.tell{font-size:19px}.loud{font-size:26px}
