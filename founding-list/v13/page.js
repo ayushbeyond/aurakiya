@@ -1,0 +1,69 @@
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* ── Bottle. Frames of our own 3D model: 6-19 the room lights up as it turns in, 20-23 fully lit.
+        u20-u23 are the same as 20-23 with the A mark switched off, so it can fade up. It ends on the still image, which is sharper and is also the fallback. ── */
+  const box = document.getElementById('bottle');
+  if (box) {
+    const cv = box.querySelector('canvas'), still = () => box.classList.add('still');
+    const saver = navigator.connection && navigator.connection.saveData;
+    if (calm || saver || !cv.getContext) still();
+    else {
+      const big = box.clientHeight * 1.33 * Math.min(devicePixelRatio, 2) > 800;
+      const dir = box.dataset.base + (big ? 'l/' : 's/'), REST = 23, START = 6, FIRST = 20, imgs = {};
+      cv.width = big ? 640 : 440; cv.height = big ? 992 : 682;
+      const c = cv.getContext('2d');
+      const load = (n) => { const i = new Image(); i.src = dir + n + '.webp'; imgs[n] = i; return i.decode(); };
+      const intro = []; for (let i = START; i < FIRST; i++) intro.push(i); for (let i = FIRST; i <= REST; i++) intro.push('u' + i, i);
+      const draw = (list) => { // blend neighbours, so few frames still look like a smooth turn
+        c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.clearRect(0, 0, cv.width, cv.height); c.globalCompositeOperation = 'lighter';
+        list.forEach(([n, a]) => { const i = imgs[n]; if (a > .003 && i && i.complete && i.naturalWidth) { c.globalAlpha = a; c.drawImage(i, 0, 0, cv.width, cv.height); } });
+      };
+      const at = (p, off) => { const a = Math.floor(p), f = p - a, nm = (n) => (off && n >= FIRST ? 'u' + n : n); return f < .01 ? [[nm(a), 1]] : [[nm(a), 1 - f], [nm(a + 1), f]]; };
+      // the A mark warms up: one faint catch, then a slow rise
+      const spark = (t) => (t <= 0 ? 0 : t < .16 ? t / .16 * .3 : t < .26 ? .3 - (t - .16) / .1 * .14 : t < 1 ? .16 + .84 * (1 - (1 - (t - .26) / .74) ** 2) : 1);
+      const slow = new Promise((_, no) => setTimeout(no, 5000));
+      Promise.race([Promise.all(intro.map(load)), slow]).then(() => {
+        box.classList.add('live'); let t0 = 0;
+        const step = (now) => {
+          t0 = t0 || now; const t = (now - t0) / 1000, TURN = 2.3, k = clamp(t / TURN, 0, 1);
+          if (k < 1) draw(at(k < .8 ? START + k / .8 * (FIRST - START) : 20 + (1 - (1 - (k - .8) / .2) ** 2) * 3, true));
+          else { const s = spark((t - TURN) / 1.4); draw([['u' + REST, 1 - s], [REST, s]]); if (s >= 1) { box.classList.add('done'); return; } }
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }).catch(still);
+    }
+  }
+
+  /* ── The light runs over the metal as the section scrolls by ── */
+  const join = document.querySelector('.join');
+  if (join && !calm) {
+    const run = () => { const r = join.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) join.style.setProperty('--s', clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1).toFixed(3)); };
+    addEventListener('scroll', run, { passive: true }); run();
+  }
+
+  /* ── Film: plays silently once in view (its words are on screen), restarts with sound on a tap ── */
+  const film = document.getElementById('film');
+  if (film) {
+    const v = film.querySelector('video'), hold = document.getElementById('hold'); let stopped = calm;
+    const label = () => { hold.textContent = v.paused ? 'Play' : 'Pause'; };
+    v.addEventListener('play', () => { hold.hidden = film.classList.contains('on'); label(); }); v.addEventListener('pause', label);
+    hold.onclick = () => { stopped = !v.paused; if (v.paused) v.play(); else v.pause(); };
+    document.getElementById('sound').onclick = () => { film.classList.add('on'); v.controls = true; v.muted = false; v.loop = false; v.currentTime = 0; v.play(); document.getElementById('sound').hidden = true; hold.hidden = true; v.focus(); };
+    v.loop = true;
+    if (!(navigator.connection && navigator.connection.saveData)) new IntersectionObserver((es) => {
+      if (film.classList.contains('on')) { if (!es[0].isIntersecting) v.pause(); return; }
+      if (es[0].isIntersecting && !stopped) v.play().catch(() => {}); else if (!v.paused) v.pause();
+    }, { threshold: .45 }).observe(film);
+  }
+
+  /* ── VIP step on the thank-you page: a design to look at. It stays hidden on the live addresses until terms and payments are agreed ── */
+  const vip = document.getElementById('vip');
+  if (vip) {
+    const live = /(^|\.)aurakiya\.com$/.test(location.hostname) || location.hostname === 'aurakiya-ochre.vercel.app';
+    vip.hidden = live;
+    document.getElementById('vip-go').onclick = () => { document.getElementById('vip-msg').hidden = false; };
+  }
+})();
