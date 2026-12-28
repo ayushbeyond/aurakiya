@@ -2,8 +2,8 @@
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  /* ── Bottle. Frames of our own 3D model: 6-19 the room lights up as it turns in, 20-30 fully lit, 2 degrees apart.
-        u20-u23 are the same as 20-23 with the name switched off, so it can fade up. The still image is the fallback. ── */
+  /* ── Bottle. Frames of our own 3D model: 6-19 the room lights up as it turns in, 20-23 fully lit.
+        u20-u23 are the same as 20-23 with the A mark switched off, so it can fade up. It ends on the still image, which is sharper and is also the fallback. ── */
   const box = document.getElementById('bottle');
   if (box) {
     const cv = box.querySelector('canvas'), still = () => box.classList.add('still');
@@ -11,7 +11,7 @@
     if (calm || saver || !cv.getContext) still();
     else {
       const big = box.clientHeight * 1.33 * Math.min(devicePixelRatio, 2) > 800;
-      const dir = box.dataset.base + (big ? 'l/' : 's/'), REST = 23, START = 6, FIRST = 20, LAST = 30, imgs = {};
+      const dir = box.dataset.base + (big ? 'l/' : 's/'), REST = 23, START = 6, FIRST = 20, imgs = {};
       cv.width = big ? 640 : 440; cv.height = big ? 992 : 682;
       const c = cv.getContext('2d');
       const load = (n) => { const i = new Image(); i.src = dir + n + '.webp'; imgs[n] = i; return i.decode(); };
@@ -21,37 +21,15 @@
         list.forEach(([n, a]) => { const i = imgs[n]; if (a > .003 && i && i.complete && i.naturalWidth) { c.globalAlpha = a; c.drawImage(i, 0, 0, cv.width, cv.height); } });
       };
       const at = (p, off) => { const a = Math.floor(p), f = p - a, nm = (n) => (off && n >= FIRST ? 'u' + n : n); return f < .01 ? [[nm(a), 1]] : [[nm(a), 1 - f], [nm(a + 1), f]]; };
-      // the name warms up: one faint catch, then a slow rise
+      // the A mark warms up: one faint catch, then a slow rise
       const spark = (t) => (t <= 0 ? 0 : t < .16 ? t / .16 * .3 : t < .26 ? .3 - (t - .16) / .1 * .14 : t < 1 ? .16 + .84 * (1 - (1 - (t - .26) / .74) ** 2) : 1);
-      let pos = REST, want = REST, raf = 0, seen = true, full = false;
-      const follow = () => {
-        raf = 0; const d = want - pos; if (Math.abs(d) < .02) return;
-        pos += d * .06; draw(at(pos)); if (seen) raf = requestAnimationFrame(follow);
-      };
-      const turn = (p) => { if (!full) return; want = clamp(p, FIRST, LAST); if (!raf && seen) raf = requestAnimationFrame(follow); };
-      const free = () => {
-        const rest = []; for (let i = REST + 1; i <= LAST; i++) rest.push(load(i));
-        Promise.all(rest).then(() => {
-          full = true;
-          let drag = null, byHand = REST, from = 0;
-          const scrolled = () => clamp(scrollY / innerHeight, 0, 1) * 4;
-          addEventListener('scroll', () => { if (drag === null) turn(byHand + scrolled()); }, { passive: true });
-          if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelector('.hero').addEventListener('pointermove', (e) => { byHand = REST + (e.clientX / innerWidth - .5) * 6; turn(byHand + scrolled()); });
-          else {
-            box.addEventListener('pointerdown', (e) => { drag = e.clientX; from = want; });
-            addEventListener('pointermove', (e) => { if (drag !== null) { byHand = from + (e.clientX - drag) / 20; turn(byHand); } });
-            ['pointerup', 'pointercancel'].forEach((k) => addEventListener(k, () => { if (drag !== null) { byHand = clamp(want - scrolled(), FIRST, LAST); drag = null; } }));
-          }
-          new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen) turn(want); }).observe(box);
-        }).catch(() => {});
-      };
       const slow = new Promise((_, no) => setTimeout(no, 5000));
       Promise.race([Promise.all(intro.map(load)), slow]).then(() => {
         box.classList.add('live'); let t0 = 0;
         const step = (now) => {
           t0 = t0 || now; const t = (now - t0) / 1000, TURN = 2.3, k = clamp(t / TURN, 0, 1);
           if (k < 1) draw(at(k < .8 ? START + k / .8 * (FIRST - START) : 20 + (1 - (1 - (k - .8) / .2) ** 2) * 3, true));
-          else { const s = spark((t - TURN) / 1.4); draw([['u' + REST, 1 - s], [REST, s]]); if (s >= 1) { free(); return; } }
+          else { const s = spark((t - TURN) / 1.4); draw([['u' + REST, 1 - s], [REST, s]]); if (s >= 1) { box.classList.add('done'); return; } }
           requestAnimationFrame(step);
         };
         requestAnimationFrame(step);

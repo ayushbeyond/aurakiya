@@ -12,13 +12,15 @@
 <link rel="preload" href="../assets/saira-bi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/michroma.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="../assets/stone.webp">
+<link rel="preload" as="image" href="type-stone.webp">
+<link rel="preload" as="image" href="type-copper.webp">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="../app.js" defer></script>
 <script src="page.js" defer></script>
 </head>
 <body data-version=" v13">
+<div class="noise" aria-hidden="true"></div>
 <div class="back" aria-hidden="true"></div>
 <main>
 <section class="hero" id="top">
@@ -29,7 +31,7 @@
    <h1><span class="stone">Skincare in</span> <span class="ore">30 seconds.</span></h1>
   </div>
   <div class="bottle" id="bottle" data-base="bottle/">
-   <img src="bottle/still.webp" width="1000" height="1550" fetchpriority="high" alt="A matte black bottle with a copper collar, the AURAKIYA name glowing on the front">
+   <img src="bottle/still.webp" width="1000" height="1550" fetchpriority="high" alt="A matte black bottle with a copper collar, the copper A mark glowing on the front and the AURAKIYA name near the base">
    <canvas aria-hidden="true"></canvas>
   </div>
   <div class="ask">
@@ -64,11 +66,13 @@
 </div></section>
 
 <section class="founder"><div class="wrap"><div class="glass">
- <svg class="ridge" viewBox="0 0 1440 66" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 90 48 150 54 240 30 300 46 410 34 480 58 600 40 700 22 790 48 880 36 960 52 1090 30 1200 8 1290 34 1360 26 1440 50"/></svg>
- <h2><span class="stone">Built from</span> <span class="ore">experience.</span></h2>
- <div class="tell"><p class="loud">I was a trucker for years.</p>
- <p>Long days on the road meant looking after myself often came last. I wanted something simple enough to fit into the life I actually lived.</p>
- <p>That’s why I’m building AURAKIYA. For men who work hard and rarely put themselves first.</p>
+ <div class="road"><picture><source media="(min-width:900px)" srcset="../assets/driver-wide.webp"><img src="../assets/driver-tall.webp" width="1000" height="958" loading="lazy" alt="A driver at the wheel of a truck at dusk, seen only as a silhouette"></picture></div>
+ <div class="tell"><p class="eyebrow">The reason behind AURAKIYA</p>
+ <h2><span class="stone">I spent years</span> <span class="ore">on the road.</span></h2>
+ <p class="loud">Taking care of myself was never a priority.</p>
+ <p>Years behind the wheel. Long shifts. Early mornings. By the end of the day, skincare was the last thing on my mind.</p>
+ <p>I didn’t want a complicated routine or a bathroom full of products. I wanted something simple that could fit into my life.</p>
+ <p>That’s why I’m building AURAKIYA. For hardworking men who spend their lives taking care of everything but themselves.</p>
  <p class="by"><b>The Founder</b> Former trucker</p></div>
 </div></div></section>
 
@@ -83,7 +87,7 @@
 </div></div></section>
 
 <section class="join" id="join"><i class="shine" aria-hidden="true"></i><div class="wrap">
- <h2><span class="stone">Be there from</span> <span class="ore">day one.</span></h2>
+ <h2>Be there from<br>day one.</h2>
  <p class="lead">Get first access and launch updates.</p>
  <p class="offer" data-full hidden><strong>The Founding List is full.</strong> Join the waitlist for first access.</p>
    <form data-form="bottom" method="post" novalidate>
