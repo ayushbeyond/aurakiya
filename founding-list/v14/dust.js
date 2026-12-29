@@ -26,15 +26,15 @@ void main() {
   vec3 p = aPos, n = aNrm.xyz;
   if (abs(aNrm.w - 1.) < .1) { p.xy = spin(p.xy, uCap); n.xy = spin(n.xy, uCap); p.z += uLift; }
   p.xy = spin(p.xy, uTurn); n.xy = spin(n.xy, uTurn);
-  vec3 e = p - vec3(0., -34., 6.4);
-  float d = dot(e, vec3(0., .99976, -.02205));
-  vec2 b = uFrame.xy + vec2(e.x, -dot(e, vec3(0., .02205, .99976))) / d * 2.3333 * uFrame.z;
+  vec3 e = p - vec3(0., -33., 12.5);
+  float d = dot(e, vec3(0., .99377, -.11142));
+  vec2 b = uFrame.xy + (vec2(e.x, -dot(e, vec3(0., .11142, .99377))) / d * 2.16667 - vec2(.06, .258)) * uFrame.z;
   float face = .06 + .94 * smoothstep(-.02, .3, -dot(n, normalize(e)));
   // loose dust: most of it stays around the bottle, and it rises
   float life = fract(aSeed.y + uTime * (.012 + .02 * aSeed.w));
   float wide = step(.62, aSeed.z);
   float side = (aSeed.x + fract(aSeed.x * 7.13) + fract(aSeed.x * 31.7)) / 1.5 - 1.;
-  vec2 f = vec2(mix(uFrame.x + side * uFrame.z * uSpread, aSeed.x * uRes.x, wide), mix(uFrame.y + uFrame.z * (.52 - 1.04 * life), uRes.y * (1.04 - 1.08 * life), wide));
+  vec2 f = vec2(mix(uFrame.x + (side * uSpread - .06) * uFrame.z, aSeed.x * uRes.x, wide), mix(uFrame.y + uFrame.z * (.52 - 1.04 * life), uRes.y * (1.04 - 1.08 * life), wide));
   f += vec2(sin(uTime * .21 + aSeed.w * 40.), cos(uTime * .17 + aSeed.z * 40.)) * 14.;
   float loose = sin(life * 3.14159) * (.25 + .75 * aSeed.w);
   // gather, hold, let go: each point in its own time, along a curved way
@@ -42,8 +42,8 @@ void main() {
   vec2 q = mix(f, b, k), w = q * .0052 + aSeed.xy * .6;
   q += arc * uFrame.z * .07 * vec2(sin(w.y * 2.3 + uTime * .7 + aSeed.z * 5.), cos(w.x * 2.1 - uTime * .6 + aSeed.x * 5.));
   float near = uPtrOn * smoothstep(150., 0., distance(q, uPtr));
-  vec2 c = abs(f - uFrame.xy - vec2(0., uFrame.z * .055)) / uFrame.z;
-  float clear = smoothstep(.12, .19, c.x) + smoothstep(.31, .37, c.y); // hardly any passes in front of the bottle
+  vec2 c = abs(f - uFrame.xy - vec2(-.055, .02) * uFrame.z) / uFrame.z;
+  float clear = smoothstep(.14, .21, c.x) + smoothstep(.32, .38, c.y); // hardly any passes in front of the bottle
   float kept = mix(1., step(.62, aSeed.x * .5 + aSeed.w * .5) * (.08 + .92 * min(clear, 1.)), ease(uOut)); // about a quarter stays in the air
   vA = uShow * mix(loose * .55 * kept, face * uGlow * (.45 + .55 * aSeed.w), k) * (1. + near * .9);
   vWarm = clamp(max(near, max(arc * .6, step(1.5, aNrm.w) * k)) + .35 * aSeed.z, 0., 1.);
