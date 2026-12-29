@@ -48,7 +48,7 @@ input[aria-invalid=true]{border-color:#FFB08A;box-shadow:0 0 0 1px #FFB08A}
 .hero>.wrap{position:relative;display:flex;flex-direction:column;align-items:center;min-height:calc(100svh + 26px);padding-block:16px 14px;text-align:center}
 .hero header{position:relative;z-index:3}.logo{display:block;width:148px;height:22px;overflow:visible}.logo path{fill:url(#sheen)}
 /* the picture fills the first screen, placed from the gap between the words and the form: the bottle and serum are 34% to 69% of its height */
-.scene{position:relative;z-index:-1;flex:1 1 0;width:100%;min-height:150px;margin:2px 0 4px;pointer-events:none}
+.scene{position:relative;z-index:-1;flex:1 1 0;width:100%;min-height:150px;margin:2px 0 clamp(22px,4svh,46px);pointer-events:none}
 .scene picture{position:absolute;left:50%;top:0;height:max(300%,156vw);aspect-ratio:1250/1900;transform:translate(-50%,-34.4%)}
 .scene img{display:block;width:100%;height:100%;-webkit-mask:linear-gradient(#000 72%,transparent 88%);mask:linear-gradient(#000 72%,transparent 88%)}
 .scene .l1,.scene .l2{mix-blend-mode:screen;opacity:0}
@@ -61,7 +61,7 @@ input[aria-invalid=true]{border-color:#FFB08A;box-shadow:0 0 0 1px #FFB08A}
 @keyframes front{0%,72%,100%{opacity:0}30%{opacity:.78}}
 @keyframes side{0%,18%,100%{opacity:0}56%{opacity:.85}}
 
-.ask::before{content:"";position:absolute;inset:-14px -40px -30px;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.72) 45%,transparent)}
+.ask::before{content:"";position:absolute;inset:-26px -50vw -14px;z-index:-1;background:linear-gradient(transparent,rgba(0,0,0,.74) 34px,rgba(0,0,0,.8) 70%,transparent)}
 /* the same rock behind the rest of the page, still while you scroll */
 .rock{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-2;pointer-events:none;background:#000 url(rock.webp) center/cover}
 .rock::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,0,0,.5) 26% 74%,transparent)}
@@ -89,7 +89,7 @@ figcaption p{font-size:16px;line-height:1.3;color:var(--soft)}
 .many img,.soap img{justify-self:center;filter:contrast(1.3) brightness(1.05);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 14%,#000 74%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 14%,#000 74%,transparent);mask-composite:intersect}
 .many img{width:min(100%,430px);margin:-6px 0 -10px}.soap img{width:min(44%,220px);margin:-14px 0 -8px}
 .ours{grid-template-columns:1fr 46%;padding-left:16px;--h:clamp(196px,54vw,320px);height:var(--h);text-align:left}.frame .ours{border-top-color:var(--copper)}
-.ours img{grid-area:1/2;justify-self:center;height:calc(var(--h)*1.12);width:auto;max-width:none;margin-top:4px;mix-blend-mode:lighten}
+.ours img{grid-area:1/2;justify-self:center;height:calc(var(--h)*.92);width:auto;max-width:none;margin-top:4px;mix-blend-mode:lighten}
 .ours figcaption{grid-area:1/1}.ours h3{font-size:clamp(34px,9vw,54px);color:var(--ember)}.ours p{margin-top:4px}
 figcaption .big{display:grid;margin-top:12px;font-size:clamp(30px,8.4vw,54px);color:transparent}.big span{line-height:.98}
 
@@ -98,7 +98,7 @@ figcaption .big{display:grid;margin-top:12px;font-size:clamp(30px,8.4vw,54px);co
 .road img{position:absolute;--w:clamp(700px,180vw,1500px);left:calc(50% - var(--w)*.535);top:50%;width:var(--w);max-width:none;height:auto;transform:translateY(-52%);filter:contrast(1.14);-webkit-mask:linear-gradient(90deg,#000 80%,transparent);mask:linear-gradient(90deg,#000 80%,transparent)}
 .tell{position:relative;max-width:35em;margin:-44px auto 0;font-size:18px;line-height:1.55;text-wrap:balance}
 .tell h2{margin-bottom:20px}.tell p+p{margin-top:14px}
-.loud{text-wrap:balance;font-size:22px;line-height:1.35;font-weight:600;color:var(--hi)}
+.loud{text-wrap:balance;font-size:22px;line-height:1.35;font-weight:600;color:var(--hi)}.tell p.loud:not(:nth-of-type(2)){margin-top:22px}
 .by{font-size:15px;color:var(--soft)}.by b{display:block;margin-bottom:2px;font:400 13px/1.6 Michroma,Arial,sans-serif;color:var(--ember)}.tell .by{margin-top:26px}
 
 /* silver metal */
@@ -127,7 +127,7 @@ footer{padding-block:64px calc(96px + env(safe-area-inset-bottom));text-align:ce
 
  .stick{display:grid;justify-content:center;padding-top:56px;background:linear-gradient(transparent,#000 62%);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;pointer-events:none}.stick .btn{width:320px;pointer-events:auto;box-shadow:0 8px 30px rgba(0,0,0,.7)}
 }
-@media(max-width:559px){.hero label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:559px){.hero input[type=email]{height:50px}.hero .btn{height:54px}.head .lead{margin-top:9px}.hero label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(min-width:560px){
  .perk{font-size:16px}
  .title{margin-bottom:36px}.many,.soap{padding:20px 26px 0}.ours{padding-left:26px}figcaption h3{font-size:34px}figcaption p{font-size:18px}
@@ -148,7 +148,7 @@ footer{padding-block:64px calc(96px + env(safe-area-inset-bottom));text-align:ce
  .frame{display:grid;grid-template-columns:1fr 1fr 1.15fr;max-width:none}figure+figure{border-top:0;border-left:1px solid var(--rule)}.frame .ours{border-left-color:var(--copper)}
  .many,.soap,.ours{height:540px;padding:30px 20px 26px;grid-template:auto 1fr/100%;text-align:center}.many figcaption,.soap figcaption{display:block}.many figcaption p,.soap figcaption p{margin-top:6px}
  .many img{width:118%;margin:0 0 40px}.soap img{width:120%;margin:0 0 40px}
- .ours img{grid-area:1/1/3/2;height:370px;margin:66px 0 0;align-self:start}.ours figcaption{grid-area:1/1/3/2;align-self:stretch;display:flex;flex-direction:column;align-items:center}.ours h3{font-size:44px}figcaption .big{justify-items:center;margin-top:auto;font-size:46px}
+ .ours img{grid-area:1/1/3/2;height:345px;margin:58px 0 0;align-self:start}.ours figcaption{grid-area:1/1/3/2;align-self:stretch;display:flex;flex-direction:column;align-items:center}.ours h3{font-size:44px}figcaption .big{justify-items:center;margin-top:auto;font-size:46px}
  section.join{padding-block:120px}
  footer{padding-block:96px 48px}
  .stick{display:none}
