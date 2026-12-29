@@ -28,21 +28,6 @@
     addEventListener('scroll', run, { passive: true }); run();
   }
 
-  /* ── Film: plays silently once in view (its words are on screen), restarts with sound on a tap ── */
-  const film = document.getElementById('film');
-  if (film) {
-    const v = film.querySelector('video'), hold = document.getElementById('hold'); let stopped = calm;
-    const label = () => { hold.textContent = v.paused ? 'Play' : 'Pause'; };
-    v.addEventListener('play', () => { hold.hidden = film.classList.contains('on'); label(); }); v.addEventListener('pause', label);
-    hold.onclick = () => { stopped = !v.paused; if (v.paused) v.play(); else v.pause(); };
-    document.getElementById('sound').onclick = () => { film.classList.add('on'); v.controls = true; v.muted = false; v.loop = false; v.currentTime = 0; v.play(); document.getElementById('sound').hidden = true; hold.hidden = true; v.focus(); };
-    v.loop = true;
-    if (!(navigator.connection && navigator.connection.saveData)) new IntersectionObserver((es) => {
-      if (film.classList.contains('on')) { if (!es[0].isIntersecting) v.pause(); return; }
-      if (es[0].isIntersecting && !stopped) v.play().catch(() => {}); else if (!v.paused) v.pause();
-    }, { threshold: .45 }).observe(film);
-  }
-
   /* ── VIP step on the thank-you page: a design to look at. It stays hidden on the live addresses until terms and payments are agreed ── */
   const vip = document.getElementById('vip');
   if (vip) {
