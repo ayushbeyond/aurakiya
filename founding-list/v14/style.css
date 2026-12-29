@@ -45,17 +45,13 @@ input[aria-invalid=true]{border-color:#FFB08A;box-shadow:0 0 0 1px #FFB08A}
 
 /* first screen, phone: logo, bottle, then the words over its dark base. The email button stays above the browser bar */
 .hero{position:relative;isolation:isolate;overflow:clip}
-.hero>.wrap{position:relative;display:flex;flex-direction:column;align-items:center;min-height:100svh;padding-block:18px 14px;text-align:center;--b:clamp(230px,calc(100svh - 272px - 38vw),600px)}
-/* --f is the height of the picture: the bottle stands on 87% of it, and the lifted cap (7%) stays clear of the logo */
+.hero>.wrap{position:relative;display:flex;flex-direction:column;align-items:center;min-height:100svh;padding-block:18px 14px;text-align:center;--b:clamp(230px,calc(100svh - 262px - 38vw),600px)}
+/* one scene, 1:1: the lifted cap reaches 3% from the top, the serum ends at 93%. --f is its size */
 .dust{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
 .hero header{position:relative;z-index:3}.logo{display:block;width:148px;height:22px;overflow:visible}.logo path{fill:url(#sheen)}
-.bottle{position:relative;flex:none;width:100%;height:calc(var(--b) - 22px);--f:calc(var(--b)*1.25 - 78px);--x:calc(50% - var(--f)*.06)}
-.bottle video,.bottle img{position:absolute;left:var(--x);bottom:calc(36px - var(--f)*.13);height:var(--f);width:auto;aspect-ratio:1200/1860;transform:translateX(-50%);pointer-events:none}
+.bottle{position:relative;flex:none;width:100%;height:calc(var(--b) - 22px);--f:calc((var(--b) - 38px)*1.1)}
+.bottle video,.bottle img{position:absolute;left:50%;top:calc(var(--f)*-.02);width:var(--f);height:var(--f);max-width:none;transform:translateX(-50%);pointer-events:none}
 .js .bottle img{opacity:0;transition:opacity .5s}.js .bottle.done img{opacity:1}
-/* the swipe stands on the bottle's own ground line, just off its lit edge */
-.bottle .swipe{left:calc(var(--x) + var(--f)*.165);bottom:36px;height:calc(var(--f)*.46);aspect-ratio:auto;transform:none}
-.js .bottle .swipe{opacity:1;animation:wipe .9s 2.3s cubic-bezier(.3,.7,.2,1) both}
-@keyframes wipe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
 .bottle video{opacity:0}.bottle.live video{opacity:1}
 .head{position:relative;z-index:2;margin-top:-14px;container-type:inline-size;width:100%;max-width:440px}
 .hero .eyebrow{font-size:min(11.5px,3vw);text-wrap:balance}
@@ -129,7 +125,7 @@ footer{padding-block:64px calc(96px + env(safe-area-inset-bottom));text-align:ce
  .hero>.wrap{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto 1fr;column-gap:32px;align-items:start;justify-items:start;min-height:min(100svh,1080px);padding-block:32px 40px;text-align:left;--b:min(100svh,1080px)}
  .hero header{grid-column:1/-1;justify-self:center}.logo{width:182px;height:27px}
  .bottle{position:absolute;inset:0 0 0 auto;width:54%;height:auto}
- .bottle{--f:calc(var(--b)*1.12);--x:calc(50% - var(--f)*.07)}.bottle video,.bottle img{bottom:calc(var(--b)*-.06)}.bottle .swipe{bottom:calc(var(--b)*.09);height:calc(var(--f)*.4)}
+ .bottle{--f:var(--b)}.bottle video,.bottle img{top:calc(var(--b)*-.02)}
  .head{grid-area:3/1;max-width:600px;margin:0}.hero .eyebrow{font-size:13px}
  h1{justify-items:start;margin-top:14px;font-size:min(21.5cqw,17svh)}
  .ask{grid-area:4/1;max-width:560px;margin:22px 0 0;padding:0}.ask .lead{font-size:20px;line-height:1.45}
