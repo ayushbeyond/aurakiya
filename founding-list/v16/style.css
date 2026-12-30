@@ -48,8 +48,8 @@ input[aria-invalid=true]{border-color:#FFB08A;box-shadow:0 0 0 1px #FFB08A}
 .hero>.wrap{position:relative;display:flex;flex-direction:column;align-items:center;min-height:calc(100svh + 26px);padding-block:16px 14px;text-align:center}
 .hero header{position:relative;z-index:3}.logo{display:block;width:148px;height:22px;overflow:visible}.logo path{fill:url(#sheen)}
 /* the picture fills the first screen, placed from the gap between the words and the form: the bottle and serum are 34% to 69% of its height */
-.scene{position:relative;z-index:-1;flex:1 1 0;width:100%;min-height:150px;margin:clamp(10px,2.4svh,30px) 0 clamp(26px,calc(9svh - 34px),76px);pointer-events:none}
-.scene picture{position:absolute;left:50%;top:0;height:300%;aspect-ratio:1250/1900;transform:translate(-50%,-34.4%)}
+.scene{position:relative;z-index:-1;flex:1 1 0;width:100%;min-height:150px;margin:clamp(10px,2.4svh,30px) 0 clamp(28px,calc(12svh - 56px),80px);pointer-events:none}
+.scene picture{-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);position:absolute;left:50%;top:0;height:300%;aspect-ratio:1250/1900;transform:translate(-50%,-34.4%)}
 .scene img{display:block;width:100%;height:100%;-webkit-mask:linear-gradient(#000 72%,transparent 88%);mask:linear-gradient(#000 72%,transparent 88%)}
 .scene .l1,.scene .l2{mix-blend-mode:screen;opacity:0}
 /* the light: left to front to right and back, slowly */
@@ -91,7 +91,7 @@ figcaption p{font-size:16px;line-height:1.3;color:var(--soft)}
 .many img{width:min(100%,430px);margin:-6px 0 -10px}.soap img{width:min(44%,220px);margin:-14px 0 -8px}
 .ours{grid-template-columns:1fr 46%;padding-left:16px;--h:clamp(196px,54vw,320px);height:var(--h);text-align:left}.frame .ours{border-top-color:var(--copper)}
 .ours img{grid-area:1/2;justify-self:center;height:calc(var(--h)*.92);width:auto;max-width:none;margin-top:4px;mix-blend-mode:lighten}
-.ours figcaption{grid-area:1/1}.ours h3{font-size:clamp(34px,9vw,54px);color:var(--ember)}.ours p{margin-top:4px}
+.ours figcaption{grid-area:1/1}.ours h3{line-height:0}.mark{fill:#E6D8C0;display:block;width:min(100%,clamp(150px,41vw,250px));height:auto;margin-bottom:12px}.ours p{margin-top:4px}
 figcaption .big{display:grid;margin-top:12px;font-size:clamp(30px,8.4vw,54px);color:transparent}.big span{line-height:.98}
 
 /* founder: the driver's window sits on the centre line, the words start in the dark below it */
@@ -138,7 +138,7 @@ footer{padding-block:64px calc(96px + env(safe-area-inset-bottom));text-align:ce
  .hero>.wrap{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto 1fr;column-gap:32px;align-items:start;justify-items:start;min-height:min(100svh,1080px);padding-block:32px 40px;text-align:left}
  .hero header{grid-column:1/-1;justify-self:center}.logo{width:182px;height:27px}
  .hero>.wrap{position:static}
- .scene{position:absolute;inset:0;margin:0;min-height:0}.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 20%,transparent 58%)}.scene picture{inset:0;left:0;top:0;width:100%;height:100%;aspect-ratio:auto;transform:none}
+ .scene{position:absolute;inset:0;margin:0;min-height:0}.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 20%,transparent 58%)}.scene picture{-webkit-mask:none;mask:none;inset:0;left:0;top:0;width:100%;height:100%;aspect-ratio:auto;transform:none}
  .scene img{object-fit:cover;object-position:100% 45%;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
  .head{grid-area:3/1;max-width:580px;margin:0}.hero .eyebrow{font-size:13px}
  h1{justify-items:start;margin-top:14px;font-size:min(21.5cqw,17svh)}
@@ -149,7 +149,7 @@ footer{padding-block:64px calc(96px + env(safe-area-inset-bottom));text-align:ce
  .frame{display:grid;grid-template-columns:1fr 1fr 1.15fr;max-width:none}figure+figure{border-top:0;border-left:1px solid var(--rule)}.frame .ours{border-left-color:var(--copper)}
  .many,.soap,.ours{height:540px;padding:30px 20px 26px;grid-template:auto 1fr/100%;text-align:center}.many figcaption,.soap figcaption{display:block}.many figcaption p,.soap figcaption p{margin-top:6px}
  .many img{width:118%;margin:0 0 40px}.soap img{width:120%;margin:0 0 40px}
- .ours img{grid-area:1/1/3/2;height:345px;margin:58px 0 0;align-self:start}.ours figcaption{grid-area:1/1/3/2;align-self:stretch;display:flex;flex-direction:column;align-items:center}.ours h3{font-size:44px}figcaption .big{justify-items:center;margin-top:auto;font-size:46px}
+ .ours img{grid-area:1/1/3/2;height:345px;margin:58px 0 0;align-self:start}.ours figcaption{grid-area:1/1/3/2;align-self:stretch;display:flex;flex-direction:column;align-items:center}.mark{width:230px;margin:6px auto 0}figcaption .big{justify-items:center;margin-top:auto;font-size:46px}
  section.join{padding-block:120px}
  footer{padding-block:96px 48px}
  .stick{display:none}
