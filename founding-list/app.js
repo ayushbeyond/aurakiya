@@ -5,7 +5,7 @@
     klaviyoCompanyId: 'VBwDm2',    // Only if there is no sheet: Klaviyo public company ID...
     klaviyoListId: 'TiYXrD',       // ...and the ID of the "Founding List" list
     fallbackEmailEndpoint: 'https://formsubmit.co/ajax/admin@aurakiya.com',
-    confirmationEmail: false, // true once the confirmation email is really sending: shows "Check your email" on the thank-you page
+    confirmationEmail: true,  // the Klaviyo welcome series is live: shows "Check your email" on the thank-you page, only when Klaviyo took the sign-up
     listFull: false,         // true once 100 people have joined: versions 5 and 6 swap to the waitlist and drops the $10 credit
     ga4MeasurementId: '',    // 'G-XXXXXXXXXX'
     metaPixelId: '',         // digits only
@@ -146,7 +146,7 @@
   /* ── Sign-up: Google Sheet, then Klaviyo, then email. Success only once one of them has it. ── */
   const timeout = () => (AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined);
   async function deliver(email, form, id) {
-    if (preview) { await new Promise((r) => setTimeout(r, 500)); return true; }
+    if (preview) { await new Promise((r) => setTimeout(r, 500)); return 'klaviyo'; }
     const props = { signup_source: 'Founding List' + (document.body.dataset.version || '') + (full ? ' waitlist' : '') + ' · ' + form, traffic_source: trafficSource(), signed_up_at: new Date().toISOString(), landing_page: location.href.split(/[?#]/)[0], referrer: document.referrer || 'direct', event_id: id, ...tags };
     if (CONFIG.sheetEndpoint) {
       try {
@@ -161,7 +161,7 @@
           method: 'POST', headers: { 'content-type': 'application/vnd.api+json', accept: 'application/vnd.api+json', revision: '2026-10-15' }, signal: timeout(),
           body: JSON.stringify({ data: { type: 'subscription', attributes: { custom_source: 'Founding List', profile: { data: { type: 'profile', attributes: { email, properties: props } } } }, relationships: { list: { data: { type: 'list', id: CONFIG.klaviyoListId } } } } })
         });
-        if (r.ok) return true;
+        if (r.ok) return 'klaviyo';
       } catch (e) {}
     }
     const r = await fetch(CONFIG.fallbackEmailEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: timeout(),
@@ -185,6 +185,7 @@
       btn.disabled = false; btn.textContent = label;
       if (!ok) { say('That didn’t go through. Check your signal and try again.'); return; }
       store(session, 'ak_lead', { id, form: form.dataset.form, source: trafficSource() });
+      store(session, 'ak_mail', ok === 'klaviyo'); // the backup route sends no welcome email
       form.reset();
       location.href = 'thanks.html' + (preview && full ? '?full' : '');
     });
@@ -206,7 +207,7 @@
 
   /* ── Thank-you page ── */
   const mail = document.getElementById('mail');
-  if (mail) mail.hidden = !CONFIG.confirmationEmail;
+  if (mail) mail.hidden = !(CONFIG.confirmationEmail && store(session, 'ak_mail'));
   const copy = document.getElementById('copy');
   if (copy) {
     const v = (document.body.dataset.version || '').trim();
