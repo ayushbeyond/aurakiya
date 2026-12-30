@@ -6,7 +6,7 @@
   const scene = document.querySelector('.scene'), cv = document.querySelector('.smoke');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   if (scene && cv && !calm.matches) {
-    const wide = matchMedia('(min-width:900px)');
+    const wide = matchMedia('(min-width:900px) and (min-aspect-ratio:1001/1000)');
     const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: 'low-power' });
     const VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
     const FS = `precision highp float;varying vec2 v;uniform sampler2D pic,map;uniform float t,asp;
@@ -37,7 +37,7 @@ void main(){
     const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
     const draw = (now) => {
       raf = requestAnimationFrame(draw);
-      if (now - last < 32) return;                      // 30 pictures a second is plenty for smoke
+      if (now - last < 40) return;                      // 24 pictures a second is plenty for slow smoke
       clock += Math.min(now - last, 66) / 1000; last = now;
       gl.uniform1f(ut, clock); gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
@@ -47,7 +47,7 @@ void main(){
       try {
         const [p, m] = await Promise.all([load(k + '.webp'), load(k + '-smoke.webp')]);
         if (me !== job) return;
-        const [w, hh] = wide.matches ? [1200, 675] : [700, 1064];
+        const [w, hh] = wide.matches ? [960, 540] : [560, 701];
         cv.width = w; cv.height = hh; gl.viewport(0, 0, w, hh);
         tex(0, p); tex(1, m); gl.uniform1f(ua, w / hh); ready = true; run();
       } catch (_) { /* the still picture stays */ }
@@ -65,6 +65,15 @@ void main(){
         wide.addEventListener('change', fit); addEventListener('load', fit, { once: true }); if (document.readyState === 'complete') fit();
       } else console.warn('smoke off', gl.getProgramInfoLog(pr));
     }
+  }
+
+  /* ── The glint on each glass panel's top edge follows how far the panel has come up the screen ── */
+  const glass = [...document.querySelectorAll('.glass')];
+  if (glass.length && !calm.matches) {
+    let due = 0;
+    const glint = () => { due = 0; const H = innerHeight; for (const g of glass) { const r = g.getBoundingClientRect(); if (r.bottom > -80 && r.top < H + 80) g.style.setProperty('--x', (108 - 116 * Math.max(0, Math.min(1, (r.top + r.height * .3) / H))).toFixed(1) + '%'); } };
+    const ask = () => { if (!due) due = requestAnimationFrame(glint); };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); glint();
   }
 
   /* ── VIP step on the thank-you page: a design to look at. It stays hidden on the live addresses until terms and payments are agreed ── */
