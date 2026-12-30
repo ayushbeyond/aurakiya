@@ -210,7 +210,7 @@
   const copy = document.getElementById('copy');
   if (copy) {
     const v = (document.body.dataset.version || '').trim();
-    const url = v === 'v11' ? 'https://www.aurakiya.com/' // version 11 is the homepage
+    const url = v === 'v16' || v === 'v11' ? 'https://www.aurakiya.com/' // version 16 is the homepage since 30 Dec 2026 (version 11 before it)
       : (preview ? 'https://aurakiya-ochre.vercel.app' : location.origin) + '/founding-list/' + (v ? v + '/' : '');
     document.getElementById('url').textContent = url.replace(/^https:\/\/|\/$/g, '');
     copy.onclick = async () => {
