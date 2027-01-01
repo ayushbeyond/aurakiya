@@ -145,7 +145,7 @@
 
   /* ── Sign-up: Google Sheet, then Klaviyo, then email. Success only once one of them has it. ── */
   const timeout = () => (AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined);
-  async function deliver(email, form, id) {
+  async function deliver(email, form, id, firstName) {
     if (preview) { await new Promise((r) => setTimeout(r, 500)); return true; }
     const props = { signup_source: 'Founding List' + (document.body.dataset.version || '') + (full ? ' waitlist' : '') + ' · ' + form, traffic_source: trafficSource(), signed_up_at: new Date().toISOString(), landing_page: location.href.split(/[?#]/)[0], referrer: document.referrer || 'direct', event_id: id, ...tags };
     if (CONFIG.sheetEndpoint) {
@@ -159,7 +159,7 @@
       try {
         const r = await fetch('https://a.klaviyo.com/client/subscriptions?company_id=' + encodeURIComponent(CONFIG.klaviyoCompanyId), {
           method: 'POST', headers: { 'content-type': 'application/vnd.api+json', accept: 'application/vnd.api+json', revision: '2026-10-15' }, signal: timeout(),
-          body: JSON.stringify({ data: { type: 'subscription', attributes: { custom_source: 'Founding List', profile: { data: { type: 'profile', attributes: { email, properties: props } } } }, relationships: { list: { data: { type: 'list', id: CONFIG.klaviyoListId } } } } })
+          body: JSON.stringify({ data: { type: 'subscription', attributes: { custom_source: 'Founding List', profile: { data: { type: 'profile', attributes: { email, ...(firstName ? { first_name: firstName } : {}), properties: props } } } }, relationships: { list: { data: { type: 'list', id: CONFIG.klaviyoListId } } } } })
         });
         if (r.ok) return true;
       } catch (e) {}
@@ -169,6 +169,7 @@
     const j = await r.json().catch(() => ({}));
     return r.ok && (j.success === true || j.success === 'true');
   }
+  window.AK = { preview, deliver, trafficSource, store, tags }; // used by version 18's page.js
   document.querySelectorAll('[data-form]').forEach((form) => {
     const input = form.email, msg = form.querySelector('.msg'), btn = form.querySelector('.btn'), label = btn.textContent;
     const say = (t) => { msg.textContent = t; msg.hidden = !t; };
