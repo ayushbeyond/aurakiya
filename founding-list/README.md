@@ -2,6 +2,8 @@
 
 Static, no build step. `index.html` (opt-in), `thanks.html` (after submit), `privacy.html`, `terms.html`, `style.css`, `app.js`.
 
+**Version 18 (1 Jan 2027): staging, NOT approved.** Daud's pre-launch brief: $1 founding-customer reservation first, free list second. Page in `v18/`, three server functions in `/api`. Hosted for review at /founding-list/v18/ (noindex, `AK_PREVIEW` set in every page head, so nothing is sent or charged even on aurakiya.com; remove that line when approved). It must not replace the homepage or take payments before Daud approves the terms. It needs these Vercel environment variables: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` (events: checkout.session.completed, checkout.session.expired, charge.refunded, sent to `/api/stripe-webhook`), `KLAVIYO_PRIVATE_KEY`, `KLAVIYO_FOUNDING_LIST_ID`, and `RESERVATIONS_LIVE=yes`, without which live keys are refused. With no keys, the review copy shows a demo checkout. Free sign-ups still go to the Founding List in Klaviyo; only the webhook can mark someone as paid.
+
 **Main page (30 Dec 2026): version 16.** `/index.html` and `/founding-list/index.html` are copies of `v16/index.html` without its noindex line. Edit `v16/` first, then make the same change in both copies. To go back, copy `v11/index.html` over both the same way.
 
 **Main page before that (25 Dec 2026):** the site's main address (`/index.html`) and `/founding-list/` (`index.html`) are copies of `v10-story/index.html`. Edit `v10-story/` first, then make the same change in both copies. Only their canonical, `og:url` and robots tags differ. The earlier homepage is `/home-previous.html`; version 1 of this page is `v1/`.
