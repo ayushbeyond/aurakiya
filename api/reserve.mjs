@@ -13,7 +13,7 @@ export async function POST(request) {
     'line_items[0][quantity]': '1', 'line_items[0][price_data][currency]': 'usd', 'line_items[0][price_data][unit_amount]': '100',
     'line_items[0][price_data][product_data][name]': 'AURAKIYA founding-customer reservation',
     'line_items[0][price_data][product_data][description]': 'One-time $1 reservation. Not an order or a subscription.',
-    'payment_intent_data[description]': 'Founding-customer reservation', 'custom_text[submit][message]': 'One-time $1 reservation. No subscription. No obligation to purchase.',
+    'payment_intent_data[description]': 'Founding-customer reservation', 'custom_text[submit][message]': 'One-time $1 reservation, 100% refundable. It comes off your final price. No subscription. No obligation to purchase.',
     success_url: origin + '/founding-list/v18/reserved.html?session_id={CHECKOUT_SESSION_ID}', cancel_url: origin + '/founding-list/v18/?reservation=cancelled#founding',
     expires_at: String(Math.floor(Date.now() / 1000) + 2 * 3600)
   };
