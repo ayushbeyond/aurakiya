@@ -2,7 +2,7 @@
   const AK = window.AK, $ = (s) => document.querySelector(s), page = document.body.dataset.page;
   const scene = $('.scene');
   if (scene) new IntersectionObserver((es) => scene.classList.toggle('rest', !es[0].isIntersecting)).observe(scene);
-  if (AK.preview) { const t = document.createElement('p'); t.className = 'stagetag'; t.textContent = 'Staging. Nothing is sent or charged'; document.body.append(t); }
+  if (AK.preview) { const t = document.createElement('p'); t.className = 'stagetag'; t.textContent = 'Demo page'; document.body.append(t); }
 
   /* ── Tracking. Silent until the IDs in app.js are filled in and he allowed cookies. A $1 reservation is never reported as a product purchase ── */
   const track = (name, data = {}) => {
@@ -30,7 +30,7 @@
       track('reserve_click', { form_location: where });
       if (!valid()) return;
       say(''); busy(true); btn.textContent = 'Opening checkout…';
-      const who = { email: email.value.trim(), first_name: form.first_name.value.trim(), source: where, traffic_source: AK.trafficSource(), campaign: AK.tags.utm_campaign || '' };
+      const who = { email: email.value.trim(), first_name: (form.first_name ? form.first_name.value.trim() : ''), source: where, traffic_source: AK.trafficSource(), campaign: AK.tags.utm_campaign || '' };
       let to = '';
       try {
         const r = await fetch('/api/reserve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(who) });
@@ -49,7 +49,7 @@
       say(''); busy(true);
       const id = 'lead_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
       let ok = false;
-      try { ok = await AK.deliver(email.value.trim(), where, id, form.first_name.value.trim()); } catch (e) {}
+      try { ok = await AK.deliver(email.value.trim(), where, id, (form.first_name ? form.first_name.value.trim() : '')); } catch (e) {}
       busy(false);
       if (!ok) { say('That didn’t go through. Check your signal and try again.'); return; }
       AK.store(() => sessionStorage, 'ak_lead', { id, form: where, source: AK.trafficSource() });
@@ -70,11 +70,11 @@
     if (!AK.preview) { location.replace('./'); return; }
     $('#demo-mail').textContent = AK.store(() => sessionStorage, 'ak_demo') || 'name@example.com';
     $('[data-demo=paid]').onclick = () => { location.href = 'reserved.html?session_id=demo'; };
-    $('[data-demo=cancel]').onclick = () => { location.href = './?reservation=cancelled#founding'; };
+    $('[data-demo=cancel]').onclick = () => { location.href = './?reservation=cancelled#join'; };
   }
   if (new URLSearchParams(location.search).get('reservation') === 'cancelled') {
     track('reservation_checkout_cancelled');
-    const m = $('#what-msg'); m.textContent = 'You left checkout and nothing was charged. You can reserve whenever you’re ready.'; m.hidden = false;
+    const m = $('#final-email-msg'); m.textContent = 'You left checkout and nothing was charged. You can reserve whenever you’re ready.'; m.hidden = false;
   }
 
   /* ── Confirmation: shown only once our server has asked Stripe and the answer is paid ── */
