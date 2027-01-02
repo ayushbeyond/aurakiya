@@ -24,3 +24,15 @@ form>.free{display:flex;margin:4px auto 0}
 @media(max-width:559px){.v18 .scene{min-height:132px}}
 @media(max-width:559px) and (max-height:640px){.v18 .scene{min-height:96px;margin-block:6px 22px}.v18 h1{font-size:min(17cqw,9.4svh);margin-top:4px}.v18 .head .lead{margin-top:7px}.v18 .ask{margin-top:7px}.v18 .ask form{margin-top:8px}.v18 .perk{font-size:13px}.v18 .perk strong{font-size:17px}}
 @media(min-width:900px) and (min-aspect-ratio:1001/1000) and (max-height:820px){.v18 h1{font-size:min(19.4cqw,10.5svh)}.v18 .head .lead{margin-top:12px}.v18 .ask{margin-top:14px}.v18 .ask form{margin-top:12px}}
+/* comparison, after the call of 2 Jan 2027: the AURAKIYA part follows the same order as the other two (name on the same line, picture, words), with a copper edge and a warm glow so it leads */
+.v18 .frame{overflow:visible}
+.v18 .frame .ours{display:flex;flex-direction:column;height:auto;margin:0 -1px -1px;padding:14px 16px 16px;border:1px solid var(--copper);border-radius:0 0 12px 12px;text-align:center;background:#000;box-shadow:0 0 48px rgba(201,131,82,.22),inset 0 0 52px rgba(201,131,82,.26)}
+.v18 .ours figcaption{display:contents}.v18 .ours h3{order:0;align-self:flex-start}.v18 .mark{width:150px;margin:0}
+.v18 .ours img{order:1;align-self:center;height:clamp(160px,46vw,300px);margin:4px 0 0}
+.v18 .ours .big{order:2;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .22em;margin-top:10px;font-size:clamp(29px,8.6vw,46px)}
+@media(min-width:560px){.v18 .frame .ours{padding:24px 26px 28px}.v18 .mark{width:200px}}
+@media(min-width:900px){
+ .v18 .frame .ours{height:auto;margin:-1px -1px -1px 0;padding:30px 20px 26px;border-radius:0 12px 12px 0}
+ .v18 .ours h3{align-self:center;height:34px;display:flex;align-items:center}.v18 .mark{width:226px}
+ .v18 .ours img{height:345px;margin:20px 0 auto}.v18 .ours .big{font-size:40px;flex-wrap:nowrap}
+}
