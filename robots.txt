@@ -1,0 +1,6 @@
+# Old and review pages are kept out of search by a noindex line in each page.
+# Do not add Disallow rules for them: Google must be able to read that line.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.aurakiya.com/sitemap.xml
